@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const anchor = require("@anchor-lang/core");
+const { createRpcFetch } = require("./rpc-fetch");
 
 let context;
 
@@ -23,7 +24,7 @@ function loadContext() {
   const connection = new anchor.web3.Connection(RPC_URL || "https://api.devnet.solana.com", {
     commitment: "confirmed",
     disableRetryOnRateLimit: true,
-    fetch: (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(15000) }),
+    fetch: createRpcFetch(),
   });
   const provider = new anchor.AnchorProvider(connection, new anchor.Wallet(keypair), {
     commitment: "confirmed",
@@ -73,8 +74,10 @@ const explorerTx = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devne
 
 // Ginagawang malinaw na error ang mga error ng blockchain
 function wrap(e) {
+  if (["PUBLICATION_MISMATCH", "PUBLICATION_NOT_PENDING", "CHAIN_DATA_MISMATCH"].includes(e?.code)) return e;
   const text = [e?.message, e?.error?.errorCode?.code, ...(e?.logs ?? [])].join(" ");
   const err = (status, message) => Object.assign(new Error(message), { status });
+  if (/\b429\b|Too Many Requests/i.test(text)) return Object.assign(err(429, "Solana RPC rate limit reached."), { code: "RPC_RATE_LIMITED" });
   if (text.includes("already in use")) return err(409, "This token has already been used.");
   if (text.includes("AccountNotInitialized")) return err(403, "The token is not registered.");
   if (text.includes("ElectionNotOpen")) return err(403, "The election is not open.");
@@ -103,15 +106,40 @@ const balance = () => {
 };
 
 // ---------- mga operasyon ----------
+const publicationMismatch = () => Object.assign(new Error("Election setup does not match Solana."), {
+  status: 409, code: "PUBLICATION_MISMATCH",
+});
+
 async function createElection(electionId, title, positions) {
   try {
     const { program, authority, sys } = loadContext();
-    const el = derivedElectionPda(electionId);
-    await program.methods
-      .createElection(new anchor.BN(electionId), title)
-      .accountsPartial({ election: el, authority, systemProgram: sys })
-      .rpc();
-    for (let i = 0; i < positions.length; i++) {
+    const el = electionPda(electionId);
+    // Only a successful null read proves absence. An RPC failure must not start
+    // a replacement election. Deterministic PDAs also protect uncertain retries.
+    const existing = await program.account.election.fetchNullable(el, "confirmed");
+    if (existing) {
+      if (!existing.authority.equals(authority) || existing.title !== title || existing.positionCount > positions.length) {
+        throw publicationMismatch();
+      }
+      if (existing.status !== 0) throw Object.assign(new Error("Election is no longer pending."), {
+        status: 409, code: "PUBLICATION_NOT_PENDING",
+      });
+      // Validate every existing position before submitting any new instruction.
+      for (let i = 0; i < existing.positionCount; i++) {
+        const saved = await program.account.position.fetch(positionPda(el, i), "confirmed");
+        const expected = positions[i];
+        if (!saved.election.equals(el) || saved.index !== i || saved.name !== expected.name ||
+            saved.candidates.length !== expected.candidates.length ||
+            saved.candidates.some((name, k) => name !== expected.candidates[k])) throw publicationMismatch();
+      }
+    } else {
+      if (!el.equals(derivedElectionPda(electionId))) throw publicationMismatch();
+      await program.methods
+        .createElection(new anchor.BN(electionId), title)
+        .accountsPartial({ election: el, authority, systemProgram: sys })
+        .rpc();
+    }
+    for (let i = existing?.positionCount ?? 0; i < positions.length; i++) {
       await program.methods
         .addPosition(positions[i].name, positions[i].candidates)
         .accountsPartial({ election: el, position: positionPda(el, i), authority, systemProgram: sys })
@@ -125,14 +153,35 @@ async function createElection(electionId, title, positions) {
 
 async function registerTokens(electionId, tokens, onProgress = () => {}) {
   try {
-    const { program, authority, sys } = loadContext();
+    const { program, authority, sys, connection } = loadContext();
     const el = electionPda(electionId);
-    const CHUNK = 6;
+    const election = await program.account.election.fetch(el, "confirmed");
+    if (!election.authority.equals(authority)) throw publicationMismatch();
+    if (election.status !== 0) throw Object.assign(new Error("Election is no longer pending."), {
+      status: 409, code: "PUBLICATION_NOT_PENDING",
+    });
+    const missing = [];
     let done = 0;
-    for (let i = 0; i < tokens.length; i += CHUNK) {
+    // Reconcile the whole roster before writing. Counts alone cannot prove
+    // that the correct tokens were registered by an earlier partial attempt.
+    for (let i = 0; i < tokens.length; i += 100) {
+      const chunk = tokens.slice(i, i + 100).map((token) => ({ hash: hashToken(token) }));
+      const accounts = await connection.getMultipleAccountsInfo(chunk.map(({ hash }) => tokenPda(el, hash)), "confirmed");
+      if (accounts.length !== chunk.length) throw publicationMismatch();
+      accounts.forEach((account, index) => {
+        if (!account) return missing.push(chunk[index].hash);
+        if (!account.owner.equals(program.programId)) throw publicationMismatch();
+        // Decode with the real discriminator; an arbitrary funded PDA is not a token.
+        program.coder.accounts.decode("tokenRecord", account.data);
+        done++;
+      });
+    }
+    if (done !== election.tokenCount) throw publicationMismatch();
+    onProgress(done);
+    const CHUNK = 6;
+    for (let i = 0; i < missing.length; i += CHUNK) {
       const ixs = [];
-      for (const t of tokens.slice(i, i + CHUNK)) {
-        const h = hashToken(t);
+      for (const h of missing.slice(i, i + CHUNK)) {
         ixs.push(
           await program.methods
             .registerToken(h)
@@ -220,19 +269,25 @@ async function vote(electionId, token, selections, onPrepared = () => {}) {
 
 async function results(electionId) {
   try {
-    const { program } = loadContext();
+    const { program, connection } = loadContext();
     const el = electionPda(electionId);
     const e = await program.account.election.fetch(el);
-    const positions = await Promise.all(
-      Array.from({ length: e.positionCount }, async (_, i) => {
-        const p = await program.account.position.fetch(positionPda(el, i));
-        return {
-          index: i,
-          name: p.name,
-          candidates: p.candidates.map((name, k) => ({ name, votes: p.votes[k].toNumber() })),
-        };
-      })
-    );
+    const positions = [];
+    // One batch replaces a parallel RPC call for every office (13 in the
+    // current ballot). Keep batches within Solana's 100-account limit.
+    for (let start = 0; start < e.positionCount; start += 100) {
+      const addresses = Array.from({ length: Math.min(100, e.positionCount - start) }, (_, i) => positionPda(el, start + i));
+      const accounts = await connection.getMultipleAccountsInfo(addresses, "confirmed");
+      if (accounts.length !== addresses.length) throw Object.assign(new Error("Incomplete position batch."), { status: 503, code: "CHAIN_DATA_MISMATCH" });
+      accounts.forEach((account, offset) => {
+        if (!account || !account.owner.equals(program.programId)) throw Object.assign(new Error("Invalid position account."), { status: 503, code: "CHAIN_DATA_MISMATCH" });
+        const p = program.coder.accounts.decode("position", account.data);
+        const index = start + offset;
+        if (!p.election.equals(el) || p.index !== index) throw Object.assign(new Error("Position belongs to another election."), { status: 503, code: "CHAIN_DATA_MISMATCH" });
+        positions.push({ index, name: p.name,
+          candidates: p.candidates.map((name, k) => ({ name, votes: p.votes[k].toNumber() })) });
+      });
+    }
     return {
       title: e.title,
       status: e.status,

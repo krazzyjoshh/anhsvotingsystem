@@ -36,6 +36,13 @@ function isPublished() {
   return Boolean(settings.get("election_address")) || ["published", "open", "closed"].includes(status);
 }
 
+const publishingIncomplete = () => settings.get("publishing") === "1";
+function publishingJob() {
+  return !job.running && publishingIncomplete()
+    ? { ...job, error: settings.get("publishing_error") || "Publishing was interrupted. Resume publishing to check Solana and complete the remaining steps." }
+    : job;
+}
+
 function electionId() {
   const existing = Number(settings.get("election_id"));
   if (Number.isSafeInteger(existing) && existing > 0) return existing;
@@ -69,18 +76,19 @@ function localPositions() {
   }));
 }
 
-function unusedTokens() {
+function unusedTokenRows() {
   return db
     .prepare(
-      `SELECT t.code
+      `SELECT t.id, t.code
        FROM voting_tokens t
        JOIN students s ON s.id = t.student_id AND s.active = 1
        WHERE t.used = 0
        ORDER BY t.id`
     )
-    .all()
-    .map((row) => row.code);
+    .all();
 }
+
+const unusedTokens = () => unusedTokenRows().map((row) => row.code);
 
 function tokenCount() {
   return db
@@ -126,9 +134,10 @@ function buildFallback(setupError = "") {
     totalTokens: expectedTokenCount(),
     tokensRegistered: null,
     published,
+    publishingIncomplete: publishingIncomplete(),
     chainStatus: localChainStatus(),
     electionAddress: settings.get("election_address", ""),
-    job: setupError ? { ...job, error: setupError } : job,
+    job: setupError ? { ...publishingJob(), error: setupError } : publishingJob(),
   };
 }
 
@@ -166,9 +175,10 @@ router.get(
       totalTokens: expectedTokenCount(),
       tokensRegistered: null,
       published,
+      publishingIncomplete: publishingIncomplete(),
       chainStatus: localChainStatus(),
       electionAddress: settings.get("election_address", ""),
-      job: connectionError ? { ...job, error: connectionError } : job,
+      job: connectionError ? { ...publishingJob(), error: connectionError } : publishingJob(),
     };
 
     if (published) {
@@ -188,7 +198,7 @@ router.get(
           };
         }
       } catch (error) {
-        data.job = { ...job, error: cleanError(error) };
+        data.job = { ...publishingJob(), error: cleanError(error) };
       }
     }
 
@@ -198,7 +208,10 @@ router.get(
 
 router.post("/blockchain/publish", (req, res, next) => {
   if (job.running) return fail(res, 409, "A publishing job is already running.");
-  if (isPublished() || settings.get("publishing") === "1") return fail(res, 409, "The election is already published or a previous publishing job is incomplete. Contact COMELEC.");
+  const resume = publishingIncomplete();
+  if ((isPublished() && !resume) || ["open", "closed"].includes(settings.get("status"))) {
+    return fail(res, 409, "The election is already published. Refresh the page to manage its status.");
+  }
 
   let chain;
   try {
@@ -208,19 +221,39 @@ router.post("/blockchain/publish", (req, res, next) => {
   }
 
   const positions = localPositions();
-  const tokens = unusedTokens();
+  const tokenRows = unusedTokenRows();
+  const tokens = tokenRows.map((row) => row.code);
   if (!positions.length) return fail(res, 400, "Add a position first.");
   if (positions.some((position) => position.candidates.length === 0)) {
     return fail(res, 400, "Each position requires at least one candidate.");
   }
   if (!tokens.length) return fail(res, 400, "Generate unused voting tokens first.");
 
+  // A recovery must keep the original ID, ballot order and token roster. Never
+  // clear the lock or generate another ID to get around an uncertain RPC result.
+  if (resume && (!Number.isSafeInteger(Number(settings.get("election_id"))) || Number(settings.get("election_id")) <= 0)) {
+    return fail(res, 409, "The interrupted election ID is missing. Contact COMELEC; do not reset the election.");
+  }
   const id = electionId();
-  models.saveChainMap();
-  settings.set("publishing", "1");
-  settings.set("expected_token_count", tokens.length);
   const title = settings.get("title", "SSLG Election 2026");
-  job = { running: true, step: "Creating election", done: 0, total: tokens.length, error: "" };
+  const plan = { electionId: id, title, positions, tokenIds: tokenRows.map((row) => row.id) };
+  if (resume) {
+    const savedPlan = settings.get("publishing_plan");
+    const savedMap = models.chainMap();
+    if (expectedTokenCount() !== tokens.length || !savedMap ||
+        JSON.stringify(savedMap) !== JSON.stringify(models.localMap()) ||
+        (savedPlan && savedPlan !== JSON.stringify(plan))) {
+      return fail(res, 409, "The ballot or eligible token roster changed after publishing started. Contact COMELEC to reconcile the original setup.");
+    }
+  }
+  db.transaction(() => {
+    if (!resume) models.saveChainMap();
+    settings.set("publishing", "1");
+    settings.set("publishing_plan", JSON.stringify(plan));
+    settings.set("publishing_error", "");
+    settings.set("expected_token_count", tokens.length);
+  })();
+  job = { running: true, step: resume ? "Checking existing election" : "Creating election", done: 0, total: tokens.length, error: "" };
   res.status(202).json({ ok: true, job });
 
   setImmediate(async () => {
@@ -233,12 +266,25 @@ router.post("/blockchain/publish", (req, res, next) => {
         job = { ...job, done: count };
       });
 
-      settings.set("status", "published");
-      settings.set("publishing", "0");
+      job = { ...job, step: "Verifying election" };
+      const result = await chain.results(id);
+      const verified = await chain.verifyTokens(id, tokens);
+      if (result.status !== 0 || result.authority !== chain.authority.toBase58() ||
+          result.title !== title || result.tokensRegistered !== tokens.length || !verified.complete) {
+        throw Object.assign(new Error("Publication verification failed."), { status: 409, code: "PUBLICATION_MISMATCH" });
+      }
+      await models.verifiedChainMap(result);
+      db.transaction(() => {
+        settings.set("status", "published");
+        settings.set("publishing", "0");
+        settings.set("publishing_error", "");
+      })();
       election.invalidate();
       job = { running: false, step: "Done", done, total: tokens.length, error: "" };
     } catch (error) {
-      job = { ...job, running: false, error: cleanError(error) };
+      const message = cleanError(error);
+      settings.set("publishing_error", message);
+      job = { ...job, running: false, error: message };
     }
   });
 });
@@ -292,6 +338,8 @@ router.post(
       settings.set("expected_token_count", "");
       settings.set("chain_map", "");
       settings.set("publishing", "0");
+      settings.set("publishing_plan", "");
+      settings.set("publishing_error", "");
     })();
 
     election.invalidate();
@@ -310,6 +358,9 @@ router.post(
     const status = String(req.body?.status ?? "");
     const nextStatus = { open: 1, closed: 2 }[status];
     if (!nextStatus) return fail(res, 400, "Invalid status.");
+    if (job.running || (status === "open" && publishingIncomplete())) {
+      return fail(res, 409, "Complete publishing before changing the election status.");
+    }
     if (!isPublished()) return fail(res, 409, "The election has not been published yet.");
 
     const chain = loadChain();
