@@ -16,7 +16,9 @@ require.cache[mailPath] = { id: mailPath, filename: mailPath, loaded: true, expo
 const positions = [{ name: "President", candidates: [{ name: "Local Candidate", votes: 0 }] }];
 const chainPath = require.resolve("../src/chain");
 const fakeChain = {
-  results: async () => ({ title: "Local Election", status: chainStatus, tokensRegistered: registered.size, positions, electionAddress: "local-election-address" }),
+  authority: { toBase58: () => "local-authority" }, programId: { toBase58: () => "local-program" },
+  estimate: () => ({ publish: 0.1, perVoter: 0.01, allVoters: 0.01 }), balance: async () => 1000000000,
+  results: async () => ({ title: "Local Election", authority: "local-authority", status: chainStatus, tokensRegistered: registered.size, positions, electionAddress: "local-election-address" }),
   ensureRegisteredTokens: async (_id, tokens) => { tokens.forEach((t) => registered.add(t.hash)); return { complete: true, registered: tokens.length, total: tokens.length }; },
   verifyTokens: async (_id, tokens) => ({ complete: tokens.every((t) => registered.has(t.hash)), registered: tokens.filter((t) => registered.has(t.hash)).length, total: tokens.length }),
   setStatus: async (_id, value) => { chainStatus = value; },
@@ -65,6 +67,50 @@ async function open() {
   settings.set("status", "published"); settings.set("election_address", "local-election-address"); election.invalidate();
   assert.equal((await request("/admin/status", { status: "open" }, admin)).status, 200);
 }
+
+test("email publishing resumes with the same credential hashes and preserves student records", async () => {
+  fixture(); const originalCode = await verified();
+  const before = db.prepare("SELECT * FROM voting_credentials").all();
+  const accountBefore = db.prepare("SELECT * FROM student_accounts").get();
+  const hashes = before.map((row) => row.chain_hash), attempts = [];
+  fakeChain.createElection = async (id) => { assert.equal(id, 501); return "local-election-address"; };
+  fakeChain.registerTokens = async (_id, tokens) => {
+    attempts.push(tokens.map((token) => token.hash));
+    tokens.forEach((token) => registered.add(token.hash));
+    if (attempts.length === 1) throw Object.assign(new Error("Simulated lost publication response"), { status: 502 });
+    return registered.size;
+  };
+  const wait = async () => {
+    for (let i = 0; i < 100; i++) {
+      const response = await request("/admin/blockchain", undefined, admin);
+      assert.equal(response.status, 200);
+      if (!response.data.job.running) return response.data;
+    }
+    assert.fail("Local publishing did not finish");
+  };
+  try {
+    assert.equal((await request("/admin/blockchain/publish", {}, admin)).status, 202);
+    const failed = await wait(); assert.equal(failed.publishingIncomplete, true);
+    // Replacing an issued code changes its login secret, not its chain identity.
+    assert.equal((await request("/student/resend-voting-code", { email: registration().email, password })).status, 202);
+    assert.notEqual(votingCode(), originalCode);
+    assert.equal((await request("/vote/login", { token: originalCode })).status, 401);
+    const replacement = db.prepare("SELECT * FROM voting_credentials").all();
+    assert.equal(replacement.length, 1);
+    for (const field of ["id", "student_id", "election_id", "chain_hash", "created_at", "used_at"]) assert.equal(replacement[0][field], before[0][field]);
+    assert.notEqual(replacement[0].code_hash, before[0].code_hash);
+    const plan = settings.get("publishing_plan");
+    assert.deepEqual(JSON.parse(plan).credentialHashes, hashes);
+    assert.equal((await request("/admin/blockchain/publish", {}, admin)).status, 202);
+    const complete = await wait(); assert.equal(complete.publishingIncomplete, false);
+    assert.equal(complete.job.error, ""); assert.equal(settings.get("status"), "published");
+    assert.equal(settings.get("publishing_plan"), plan); assert.deepEqual(attempts, [hashes, hashes]);
+    assert.deepEqual(db.prepare("SELECT * FROM voting_credentials").all(), replacement);
+    assert.deepEqual(db.prepare("SELECT * FROM student_accounts").get(), accountBefore);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM receipts").get().n, 0);
+    assert.equal(settings.get("email_access_active"), "1");
+  } finally { delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
 after(async () => {
   await new Promise((resolve) => server.close(resolve)); db.close();
   for (const name of fs.readdirSync(directory)) fs.unlinkSync(path.join(directory, name)); fs.rmdirSync(directory);

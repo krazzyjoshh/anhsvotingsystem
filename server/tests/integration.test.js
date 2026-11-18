@@ -404,6 +404,93 @@ test("blockchain information survives balance RPC failures and retains election 
   } finally { fakeChain.balance = original; }
 });
 
+async function waitForPublishing() {
+  for (let i = 0; i < 50; i++) {
+    const response = await request("/admin/blockchain", { token: admin });
+    if (!response.data.job.running) return response.data;
+  }
+  assert.fail("Publishing did not finish");
+}
+
+test("an interrupted legacy publishing job resumes with its saved ID and preserves election records", async () => {
+  fixture();
+  settings.set("status", "pending"); settings.set("election_address", ""); settings.set("publishing", "1");
+  settings.set("expected_token_count", 2); models.saveChainMap(); chainStatus = 0;
+  const before = db.prepare("SELECT * FROM voting_tokens ORDER BY id").all();
+  const originalResults = fakeChain.results;
+  const calls = [];
+  fakeChain.createElection = async (id) => { calls.push(id); return "public-election-address"; };
+  fakeChain.registerTokens = async (_id, tokens, progress) => { progress(tokens.length); return tokens.length; };
+  fakeChain.results = async () => ({ ...await originalResults(), authority: fakeChain.authority.toBase58() });
+  try {
+    const state = await request("/admin/blockchain", { token: admin });
+    assert.equal(state.data.publishingIncomplete, true);
+    assert.match(state.data.job.error, /interrupted/);
+    const response = await request("/admin/blockchain/publish", { token: admin, method: "POST" });
+    assert.equal(response.status, 202);
+    const completed = await waitForPublishing();
+    assert.equal(completed.publishingIncomplete, false); assert.equal(completed.job.error, "");
+    assert.equal(settings.get("status"), "published"); assert.equal(settings.get("election_id"), "101");
+    assert.deepEqual(calls, [101]); assert.deepEqual(db.prepare("SELECT * FROM voting_tokens ORDER BY id").all(), before);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM election_archive").get().n, 0);
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  } finally { fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
+test("failed publication remains recoverable and blocks concurrent publish, eligibility changes and opening voting", async () => {
+  fixture(); settings.set("status", "pending"); settings.set("election_address", ""); chainStatus = 0;
+  const originalResults = fakeChain.results;
+  let release;
+  let started;
+  const begun = new Promise((resolve) => { started = resolve; });
+  fakeChain.createElection = async () => { started(); await new Promise((resolve) => { release = resolve; }); return "public-election-address"; };
+  fakeChain.registerTokens = async () => { throw Object.assign(new Error("PRIVATE RPC PAYLOAD"), { status: 502 }); };
+  fakeChain.results = async () => ({ ...await originalResults(), authority: fakeChain.authority.toBase58() });
+  try {
+    assert.equal((await request("/admin/blockchain/publish", { method: "POST" })).status, 401);
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    await begun;
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+    assert.equal((await request("/admin/students/1/active", { token: admin, method: "PATCH", body: { active: false } })).status, 409);
+    assert.equal((await request("/admin/status", { token: admin, method: "POST", body: { status: "open" } })).status, 409);
+    release();
+    const failed = await waitForPublishing();
+    assert.equal(failed.publishingIncomplete, true); assert.equal(settings.get("publishing"), "1");
+    assert.equal(settings.get("publishing_error"), "Unable to get a response from the blockchain.");
+    assert.ok(!JSON.stringify(failed).includes("PRIVATE RPC PAYLOAD"));
+    assert.equal((await request("/admin/status", { token: admin, method: "POST", body: { status: "open" } })).status, 409);
+    const plan = settings.get("publishing_plan");
+    fakeChain.createElection = async () => "public-election-address";
+    fakeChain.registerTokens = async (_id, tokens) => tokens.length;
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    const completed = await waitForPublishing();
+    assert.equal(completed.publishingIncomplete, false); assert.equal(completed.job.error, "");
+    assert.equal(settings.get("publishing_plan"), plan);
+  } finally { release?.(); fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
+test("recovery refuses changed rosters or ballots and keeps the lock when final verification fails", async () => {
+  fixture(); settings.set("status", "pending"); settings.set("election_address", ""); settings.set("publishing", "1");
+  settings.set("expected_token_count", 2); models.saveChainMap(); chainStatus = 0;
+  db.prepare("UPDATE students SET active = 0 WHERE id = 2").run();
+  assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  db.prepare("UPDATE students SET active = 1 WHERE id = 2").run();
+  db.prepare("UPDATE candidates SET full_name = 'Changed' WHERE id = 11").run();
+  assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  db.prepare("UPDATE candidates SET full_name = 'Ana 1' WHERE id = 11").run();
+  const originalResults = fakeChain.results;
+  fakeChain.createElection = async () => "public-election-address";
+  fakeChain.registerTokens = async (_id, tokens) => tokens.length;
+  fakeChain.results = async () => ({ ...await originalResults(), authority: "wrong-authority" });
+  try {
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    const failed = await waitForPublishing();
+    assert.equal(failed.publishingIncomplete, true); assert.match(failed.job.error, /authority wallet/);
+    assert.match(settings.get("publishing_error"), /does not match Solana/);
+    assert.equal(settings.get("publishing"), "1");
+  } finally { fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
 test("closed elections archive results and prepare a new election without losing receipts", async () => {
   fixture(); const receipt = await submit(); chainStatus = 2; election.invalidate();
   const response = await request("/admin/blockchain/new-election", { token: admin, method: "POST" });

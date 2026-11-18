@@ -211,6 +211,7 @@ router.post("/students/upload", (req, res) => {
 });
 
 router.patch("/students/:id/active", (req, res) => {
+  if (settings.get("publishing") === "1") return fail(res, 409, "Student eligibility is locked until publishing is complete.");
   const active = activeValue(req.body?.active);
   if (active === null) return fail(res, 400, "Select a valid active status.");
   const info = db.prepare("UPDATE students SET active = ? WHERE id = ?").run(active, Number(req.params.id));

@@ -77,7 +77,7 @@ The backup must be a separate file, less than 15 minutes old, with private Unix 
 
 ## Production deployment on alwaysdata
 
-**Reconcile deployed source before replacing it.** The audited live JS bundle contains a Resume publishing control absent from this repository and lacks the latest unused-token PDF filter. Retrieve the deployed source privately, compare it with this patch, and preserve its publishing recovery changes. The bundle alone cannot establish its backend revision. This remains a deployment prerequisite.
+The deployed publishing recovery and RPC changes have been reconciled through `reconcile/publishing-recovery` and integrated with the email feature locally. Recovery keeps the saved election, ballot and credential identities, verifies existing accounts, and registers only missing tokens. See [the release readiness report](EMAIL_ACCESS_RELEASE.md) for provenance, merge decisions and remaining deployment gates. Recheck deployed source before installation if production changes after this snapshot.
 
 1. Schedule maintenance outside active voting. Stop the managed Node site and every other writer. Confirm the actual account name, source revision, database location and wallet. Default database: `/home/ACCOUNT/anhs-vote-data/data.sqlite`.
 2. Create and verify a consistent database backup using the old working Node environment. Do not copy only an active WAL database's main file. Keep a separate private backup of the deployment source, environment and wallet, and test restoration on a protected copy. Example from the prepared source:
@@ -102,7 +102,7 @@ SMTP_PASSWORD="SET_PRIVATELY"
 TZ=Asia/Manila
 ```
 
-For STARTTLS use port 587 and `SMTP_SECURE=false`; TLS remains required. Configure sender authorization and SPF/DKIM/DMARC as appropriate to the actual sender. Never commit the mailbox password. Alwaysdata supports [SMTP on 465/587](https://help.alwaysdata.com/en/docs/e-mails/use-an-e-mail-address/). Its [general sending policy](https://help.alwaysdata.com/en/docs/e-mails/misc/) specifies no fixed count limit but [restricted profiles](https://help.alwaysdata.com/en/docs/admin-billing/profile/restricted-mode/) may have quantity/time restrictions. Confirm your account's actual restrictions and approved sender with the host before enrollment. No SMTP delivery from this account was tested during the audit.
+For STARTTLS use port 587 and `SMTP_SECURE=false`; TLS remains required. Configure sender authorization and SPF/DKIM/DMARC as appropriate to the actual sender. Never commit the mailbox password. Alwaysdata supports [SMTP on 465/587](https://help.alwaysdata.com/en/docs/emails/use-an-email-address/). Its [general sending policy](https://help.alwaysdata.com/en/docs/emails/misc/) specifies no fixed count limit but [restricted profiles](https://help.alwaysdata.com/en/docs/admin-billing/profile/restricted-mode/) may have quantity/time restrictions. The host documents an authentication exemption for applications on its servers; relay permission and actual delivery still require a normal test to an approved recipient. A TLS connection/EHLO from this account succeeded during preparation, without authentication or sending a message. No test recipient has been supplied and no real email has been sent.
 
 5. Enable alwaysdata's [Force HTTPS redirect](https://help.alwaysdata.com/en/docs/web-hosting/sites/ssl-tls/redirect-http-to-https/) before accepting logins. The app adds security headers, including HSTS in production; HSTS does not replace the initial HTTP redirect. Configure `TRUST_PROXY` only with the actual proxy address/CIDRs supplied by the host. Do not set it to `true` or a hop count. Verify real client IP handling and rejection of spoofed forwarding headers before enabling public rate-limited endpoints.
 6. Install dependencies, build assets and migrate with the site stopped:
@@ -133,6 +133,7 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `docs/DOCKHOSTING.md`
 - `docs/STUDENT_CSV.md`
 - `docs/STUDENT_REGISTRATION.md`
+- `docs/EMAIL_ACCESS_RELEASE.md`
 - `docs/sample-students.csv`
 - `scripts/package-dockhosting.ps1`
 - `server/.env.example`
@@ -148,12 +149,14 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `server/src/chain.js`
 - `server/src/db.js`
 - `server/src/database.js`
+- `server/src/errors.js`
 - `server/src/index.js`
 - `server/src/mail.js`
 - `server/src/migrations.js`
 - `server/src/schema.js`
 - `server/src/pairing-import.js`
 - `server/src/rate-limit.js`
+- `server/src/rpc-fetch.js`
 - `server/src/registration-validation.js`
 - `server/src/routes/admin.js`
 - `server/src/routes/blockchain.js`
@@ -169,6 +172,7 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `server/tests/mail.test.js`
 - `server/tests/pairing-import.test.js`
 - `server/tests/registration-migration.test.js`
+- `server/tests/rpc-fetch.test.js`
 - `server/tests/student-access.test.js`
 - `server/tests/student-csv.test.js`
 - `web/public/student-template.csv`
@@ -185,3 +189,4 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `web/src/token-pdf.js`
 - `web/src/vote.css`
 - `web/tests/student-access-browser.cjs`
+- `web/tests/publishing-browser.cjs`

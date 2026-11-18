@@ -89,6 +89,39 @@ Account renaming changes the home directory and service hostnames and can interr
 
 Open your HTTPS address and check `/api/health`, `/`, `/admin/login`, and a read-only blockchain page. Confirm the expected admin, election address and record counts before enabling writes. Restart the site and confirm its saved data remains present. Keep only one writable instance when continuing an existing election.
 
+### Resume interrupted blockchain publishing
+
+If the Blockchain page reports that a previous publishing job is incomplete,
+install the reviewed release using the [backup and migration procedure](STUDENT_REGISTRATION.md).
+The email-access release adds dependencies and explicit migrations; copying a
+recovery patch and restarting is insufficient. Do not pull over uncommitted live
+changes or restart before the deployment gates and backup rehearsal pass.
+
+Restart the existing Node.js site in **Web > Sites**, sign in again if needed,
+and refresh **Admin > Blockchain**. Select **Resume publishing**. Recovery keeps
+the original election ID, checks the authority and existing ballot against
+Solana, and registers only missing voting tokens. It supports jobs interrupted
+before the election address was saved, during position creation, or during token
+registration. In email mode, recovery uses the credential's stable chain hash;
+replacing an emailed login code does not change that identity or roster.
+
+Do not delete `publishing`, change `election_id`, reset the database, or start a
+new election to bypass an interrupted job. The original setup stays locked until
+the complete ballot and token roster have been verified. A mismatched wallet,
+ballot, roster, or an already open/closed on-chain election stops recovery.
+
+If recovery reports a blockchain connection error, run the read-only diagnostic
+from the same installation with its existing private configuration:
+
+```sh
+npm --prefix server run diagnose
+```
+
+Check the configured RPC network, RPC connectivity, wallet balance, and program
+availability before retrying **Resume publishing**. A failed RPC read does not
+prove that an account or transaction is missing. Recovery leaves voting closed;
+open voting separately after it succeeds.
+
 The Free plan has limited memory and CPU and is advertised for personal use; check eligibility and capacity before an actual school election. Monitor disk usage and keep database-aware backups. alwaysdata's [backup documentation](https://help.alwaysdata.com/en/docs/web-hosting/backups/) describes its account backups.
 
 | Startup message | Action |
