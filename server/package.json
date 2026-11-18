@@ -8,6 +8,7 @@
     "diagnose": "node scripts/diagnose.js",
     "migrate": "node scripts/migrate.js",
     "db:backup": "node scripts/backup.js",
+    "import:pairings": "node scripts/import-pairings.js",
     "dev": "node --watch src/index.js"
   },
   "keywords": [],

@@ -15,6 +15,7 @@ $relativeFiles = @(
     'server/package.json', 'server/package-lock.json', 'server/.env.example',
     'server/scripts/start-production.js', 'server/scripts/start-alwaysdata.js', 'server/scripts/reset-admin.js', 'server/scripts/diagnose.js',
     'server/scripts/migrate.js', 'server/scripts/backup.js',
+    'server/scripts/import-pairings.js',
     'web/package.json', 'web/package-lock.json', 'web/index.html', 'web/vite.config.js',
     'chain/target/idl/voting_system.json',
     'docs/DOCKHOSTING.md', 'docs/ALWAYSDATA.md', 'docs/WINDOWS_TRANSFER.md', 'docs/STUDENT_REGISTRATION.md'

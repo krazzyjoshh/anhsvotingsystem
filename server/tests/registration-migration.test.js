@@ -23,7 +23,7 @@ test("additive migration preserves legacy identities and policy and is repeatabl
     assert.equal(db.prepare("SELECT approved_placeholder FROM students WHERE id=1").get().approved_placeholder, "preserved");
     assert.equal(db.prepare("SELECT id FROM voting_tokens").get().id, 9);
     assert.equal(db.prepare("SELECT value FROM settings WHERE key='voting_access'").get().value, "legacy");
-    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get().n, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get().n, 3);
     assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
   } finally { db.close(); }
 });

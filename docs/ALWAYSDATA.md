@@ -42,7 +42,7 @@ Alternatively, privately upload the existing wallet to `/home/ACCOUNT/anhs-vote-
 
 Remove copied `HOST`, `IP`, `PORT`, `DB_PATH`, `STORAGE_PATH`, and `REQUIRE_PERSISTENT_STORAGE` entries from a local or Docker environment file. The launcher uses the site's assigned address and port and defaults to the account's data directory. You may specify a different database filename directly inside `/home/ACCOUNT/anhs-vote-data`; other database locations are rejected.
 
-For a new setup, an empty data directory creates a new database and initial admin. To continue an existing election, stop the old writable instance first and privately transfer the original database and remaining WAL/SHM files to the data directory **before starting the site**. Preserve the wallet, token pepper, RPC network, IDL and saved election address. Setting an admin password does not change credentials in a transferred database.
+For a new setup, explicitly initialize the selected absolute database path with `node server/scripts/migrate.js --db /home/ACCOUNT/anhs-vote-data/data.sqlite --create` before starting the site. Startup never creates or migrates a database; it creates the initial admin from private environment settings only if no admin exists. To continue an existing election, stop all writers and transfer a verified consistent SQLite backup before applying the explicit migration. Copying only an active WAL database's main file can lose data. Preserve the wallet, token pepper, RPC network, IDL and saved election address. Setting an admin password does not change credentials in a transferred database.
 
 ## Configure the Node.js site
 

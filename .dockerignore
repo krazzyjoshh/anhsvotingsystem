@@ -17,6 +17,7 @@
 !server/scripts/diagnose.js
 !server/scripts/migrate.js
 !server/scripts/backup.js
+!server/scripts/import-pairings.js
 !web/
 !web/package.json
 !web/package-lock.json

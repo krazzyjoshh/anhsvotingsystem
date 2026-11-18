@@ -4,7 +4,9 @@ This feature is implemented locally. It has not been deployed to alwaysdata.
 
 ## Access policy and compatibility
 
-New installations use verified email access. Upgrading an existing database preserves its current election's legacy code policy. A new election automatically uses verified email access. On an unpublished election with no votes, Admin > Tokens > Enable verified email access switches explicitly; this blocks legacy printed codes for that election. The switch cannot be made after publication.
+New installations use verified email access with enrollment paused. Upgrading an existing database preserves its current election's legacy code policy. A new election selects verified email access but requires explicit activation. On an unpublished election with no votes, Admin > Tokens > Enable verified email access switches explicitly; this blocks legacy printed codes for that election.
+
+Admin > Tokens shows the active/paused state and recent changes. Activation and pausing require an administrator and a reason, recorded with the election, administrator and timestamp. They work only before voting opens, with no submissions or publishing/opening operation in progress. A published email election also requires a fresh blockchain status check. Activating requires approved roster addresses. Pausing revokes voter sessions and preserves accounts, credentials and receipts; it does not restore legacy access. Opening an email election requires activation. A migration preserves an already published email election's active state.
 
 Before enrollment, import the school's approved LRN/email pairings using the `approved_email` CSV column (aliases include `school email` and `email`). Each address belongs to one student. Existing CSVs without this optional column still import; they do not erase an existing approved address. A missing approved address prevents self-registration. Email-mode roster records require 12-digit LRNs and Grades 7–12. Correct legacy roster values before enrollment. Registration checks the active roster, LRN, email, name, grade and section; it does not create eligibility. Registered accounts cannot have their email changed by CSV. Account/email recovery requires an explicit school-reviewed procedure; there is no public email-change endpoint.
 
@@ -42,7 +44,7 @@ Rate limits persist across restarts. Defaults are 300 registrations/IP/hour and 
 
 ## Database and recovery behavior
 
-`server/migrations/001-student-accounts.sql` adds accounts, hashed confirmations, election credentials, sessions, batches, rate-limit buckets, submissions and participation. Legacy tables and IDs stay intact. `schema_migrations` records applied files transactionally. Duplicate existing student tokens cause migration to stop rather than delete or guess. Historical receipts without a provable election remain unassigned.
+`server/migrations/001-student-accounts.sql` adds accounts, hashed confirmations, election credentials, sessions, batches, rate-limit buckets, submissions and participation. `002-access-activation.sql` adds the activation state and audit history; `003-pairing-imports.sql` records import checksums and counts. Legacy tables and IDs stay intact. `schema_migrations` records applied files transactionally. Duplicate existing student tokens cause migration to stop rather than delete or guess. Historical receipts without a provable election remain unassigned.
 
 SQLite enforces unique accounts/emails, one credential and submission per student/election, and one participation record per student/election/position. Claiming submission ownership and recording position participation happen before broadcast. A persistent lease prevents two workers from submitting concurrently; it refreshes during processing and expires after two minutes following a crash. Retry with the same code and original selections after that interval. Normal failures release the lease immediately but preserve the claim and prepared batch metadata.
 
@@ -51,6 +53,27 @@ Solana and SQLite cannot commit atomically. Prepared signatures are stored befor
 Opening/closing uses a persistent `opening` gate. If a process is interrupted, keep writes disabled, inspect the actual chain status and pending operation, and reconcile before clearing that gate under maintenance. There is no automatic timeout that might reopen registration during an uncertain chain operation.
 
 Admin login remains bearer-JWT based with throttling and existing password hashes. Admin logout/password reset still do not revoke previously issued admin JWTs; storage/revocation hardening is a separate follow-up. Blockchain selections remain public and linkable using server mappings; this feature does not make ballots anonymous.
+
+## Approved LRN/email pairing import
+
+Use the dedicated CLI for release imports. It updates only `approved_email` on existing active students and never creates students or changes names, LRNs, passwords or voting history. Supply one LRN column and one approved-email column; keep LRNs as text to preserve leading zeros. UTF-8 and BOM-marked UTF-16 are supported, with comma, semicolon, tab or pipe separators.
+
+After applying migrations, run a dry-run against the selected database. The default action cannot import:
+
+```sh
+npm --prefix server run import:pairings -- --db /absolute/path/data.sqlite --csv /absolute/path/approved-pairings.csv
+```
+
+The report includes total/valid rows, duplicate LRN/email rows, invalid emails, missing/invalid/unknown LRNs, inactive students, address conflicts, registered-account changes, updates and unchanged rows. Duplicate counts include every row in each duplicated group; categories can overlap. Only masked samples are shown. Any invalid row blocks the whole import. An open election or publishing/opening operation also blocks writes.
+
+Review the report at gate G3. After approval, take a fresh private database backup and supply the exact report's `approvalSha256`:
+
+```sh
+node server/scripts/backup.js --db /absolute/path/data.sqlite --out /absolute/path/pairings-before.sqlite
+npm --prefix server run import:pairings -- --db /absolute/path/data.sqlite --csv /absolute/path/approved-pairings.csv --apply --approve-report <APPROVED_REPORT_SHA256> --backup /absolute/path/pairings-before.sqlite
+```
+
+The backup must be a separate file, less than 15 minutes old, with private Unix permissions, valid integrity/foreign keys and matching roster/account state. Changed input or roster state invalidates approval. Updates and the checksum/count audit entry commit in one transaction or roll back together. Keep the CSV outside the repository and public directories; do not paste its records into logs or reports.
 
 ## Production deployment on alwaysdata
 
@@ -95,7 +118,9 @@ node server/scripts/migrate.js --db /home/ACCOUNT/anhs-vote-data/data.sqlite
 `--create` is required only when intentionally initializing a nonexistent database. `RUN_MIGRATIONS` is no longer a startup override. Pending migrations stop application startup for deliberate review.
 
 7. Start a single writable managed instance using `server/scripts/start-alwaysdata.js`. Check health, anonymous admin denial, existing admin login, source/assets consistency, HTTPS, cookies/headers, and record counts. Do not cast a real production test vote. Test email delivery to a school-approved test mailbox before public enrollment under an explicit operational test plan.
-8. Keep the current election's access policy until its boundary. Import approved addresses and activate email access on the next/unpublished election. Verify before opening. Preserve all archives, receipts and legacy code records.
+8. Keep the current election's access policy until its boundary. Follow the pairing dry-run/approval procedure, then activate email access before opening. Preserve all archives, receipts and legacy code records.
+
+Release gates require separate approval: G1 before stopping writers; G2 before the live migration after a successful backup-copy rehearsal; G3 after the pairing dry-run and before its real import; G4 before activation after confirming no election is open. Do not run production vote tests. Rehearse registration, verification, code use, replay and duplicate voting against an isolated database with fake mail/chain services.
 
 Rollback requires stopping all writers and restoring the matching application, consistent database and private configuration. Keep the failed deployment for diagnosis. Do not restore an old SQLite backup after new blockchain writes without reconciling those transactions: a file rollback cannot undo Solana votes.
 
@@ -112,16 +137,22 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `scripts/package-dockhosting.ps1`
 - `server/.env.example`
 - `server/migrations/001-student-accounts.sql`
+- `server/migrations/002-access-activation.sql`
+- `server/migrations/003-pairing-imports.sql`
 - `server/package-lock.json`
 - `server/package.json`
 - `server/scripts/backup.js`
 - `server/scripts/migrate.js`
+- `server/scripts/import-pairings.js`
 - `server/src/auth.js`
 - `server/src/chain.js`
 - `server/src/db.js`
+- `server/src/database.js`
 - `server/src/index.js`
 - `server/src/mail.js`
 - `server/src/migrations.js`
+- `server/src/schema.js`
+- `server/src/pairing-import.js`
 - `server/src/rate-limit.js`
 - `server/src/registration-validation.js`
 - `server/src/routes/admin.js`
@@ -136,6 +167,7 @@ Rollback requires stopping all writers and restoring the matching application, c
 - `server/tests/chain.test.js`
 - `server/tests/integration.test.js`
 - `server/tests/mail.test.js`
+- `server/tests/pairing-import.test.js`
 - `server/tests/registration-migration.test.js`
 - `server/tests/student-access.test.js`
 - `server/tests/student-csv.test.js`
