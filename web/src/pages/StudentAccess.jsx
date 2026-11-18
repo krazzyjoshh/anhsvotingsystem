@@ -25,7 +25,7 @@ export default function StudentAccess() {
     {config?.accessMode === "legacy" && <p>This election uses codes issued by COMELEC. Email registration is available for elections using verified email access.</p>}
     {config?.accessMode === "email" && <>
       <label>Choose an action<select value={action} disabled={busy} onChange={(event) => { setAction(event.target.value); setMessage(null); }}><option value="register">Register a student account</option><option value="resend-confirmation">Resend confirmation email</option><option value="resend-voting-code">Request this election's voting code</option></select></label>
-      {!config.registrationOpen && action !== "resend-voting-code" ? <p>Registration and verification are closed. Previously verified students with an issued code can request a replacement.</p> : <form onSubmit={submit}><fieldset disabled={busy}>
+      {!config.emailAccessActive ? <p>Email enrollment has not been activated by COMELEC. Please check the school's announcement.</p> : !config.registrationOpen && action !== "resend-voting-code" ? <p>Registration and verification are closed. Previously verified students with an issued code can request a replacement.</p> : <form onSubmit={submit}><fieldset disabled={busy}>
         {action === "register" && <>
           <label>LRN<input required inputMode="numeric" pattern="[0-9]{12}" maxLength={12} value={form.lrn} onChange={field("lrn")} /></label>
           <label>First name<input required maxLength={100} autoComplete="given-name" value={form.first_name} onChange={field("first_name")} /></label>

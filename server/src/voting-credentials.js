@@ -6,6 +6,7 @@ const mail = require("./mail");
 const { email } = require("./registration-validation");
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const enabled = () => settings.get("voting_access", "legacy") === "email";
+const active = () => enabled() && settings.get("email_access_active", "0") === "1";
 const digest = (purpose, value) => crypto.createHmac("sha256", process.env.TOKEN_PEPPER).update(`${purpose}:${value}`).digest("hex");
 const currentId = () => {
   let id = Number(settings.get("election_id"));
@@ -16,7 +17,7 @@ const currentId = () => {
   return id;
 };
 function assertAvailable(id) {
-  if (!enabled() || currentId() !== id || settings.get("opening") === "1" || settings.get("publishing") === "1" ||
+  if (!active() || currentId() !== id || settings.get("opening") === "1" || settings.get("publishing") === "1" ||
       ["open", "closed"].includes(settings.get("status"))) {
     throw fail(409, "Registration and verification must finish before voting opens. Please contact COMELEC.");
   }
@@ -69,7 +70,7 @@ async function sendCode(account) {
   if (!db.prepare("SELECT 1 FROM voting_credentials WHERE student_id = ? AND election_id = ?").get(account.student_id, id)) await beforeOpening();
   const raw = crypto.randomBytes(16).toString("hex").toUpperCase();
   const credential = db.transaction(() => {
-    if (!enabled() || currentId() !== id) throw fail(409, "The election changed. Please try again.");
+    if (!active() || currentId() !== id) throw fail(409, "Email access is inactive or the election changed. Please try again.");
     return issue(account, id, raw);
   })();
   await deliver(account, credential, raw);
@@ -78,4 +79,4 @@ function all() {
   return db.prepare("SELECT * FROM voting_credentials WHERE election_id = ? ORDER BY id").all(currentId());
 }
 const chainTokens = () => all().map((r) => ({ hash: r.chain_hash }));
-module.exports = { enabled, digest, currentId, beforeOpening, assertAvailable, eligible, issue, deliver, sendCode, all, chainTokens };
+module.exports = { enabled, active, digest, currentId, beforeOpening, assertAvailable, eligible, issue, deliver, sendCode, all, chainTokens };

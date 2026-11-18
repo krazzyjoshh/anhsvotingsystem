@@ -46,11 +46,11 @@ async function request(route, body, token, target = server) {
   return { status: response.status, data: await response.json(), headers: response.headers };
 }
 function fixture() {
-  for (const table of ["vote_participation", "vote_submissions", "credential_batches", "credential_sessions", "voting_credentials", "email_confirmations", "student_accounts", "rate_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "candidates", "students", "positions", "settings", "election_archive"]) db.prepare(`DELETE FROM ${table}`).run();
+  for (const table of ["pairing_imports", "access_events", "vote_participation", "vote_submissions", "credential_batches", "credential_sessions", "voting_credentials", "email_confirmations", "student_accounts", "rate_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "candidates", "students", "positions", "settings", "election_archive"]) db.prepare(`DELETE FROM ${table}`).run();
   db.prepare("INSERT INTO students(id,lrn,first_name,last_name,grade,section,approved_email) VALUES(1,'000000000001','Local','Student','Grade 7','A','student@example.invalid')").run();
   db.prepare("INSERT INTO positions(id,name) VALUES(1,'President')").run();
   db.prepare("INSERT INTO candidates(id,full_name,position_id) VALUES(1,'Local Candidate',1)").run();
-  settings.set("election_id", 501); settings.set("voting_access", "email"); settings.set("status", "pending"); settings.set("title", "Local Election");
+  settings.set("election_id", 501); settings.set("voting_access", "email"); settings.set("email_access_active", "1"); settings.set("status", "pending"); settings.set("title", "Local Election");
   inbox.length = 0; deliveryFailure = false; chainStatus = 0; broadcasts = 0; registered = new Set(); transactions = new Map(); holdVote = null; election.invalidate();
 }
 const registration = (changes = {}) => ({ lrn: "000000000001", first_name: "Local", last_name: "Student", grade: "Grade 7", section: "A", email: "student@example.invalid", password, ...changes });
@@ -203,9 +203,11 @@ test("a new election preserves history and requires a fresh email code for a ver
   const receipt = await request("/vote/submit", { selections: { 1: 1 } }, login.data.token);
   chainStatus = 2; election.invalidate();
   assert.equal((await request("/admin/blockchain/new-election", {}, admin)).status, 200);
+  assert.equal(settings.get("email_access_active"), "0");
   assert.ok(db.prepare("SELECT used_at FROM voting_credentials WHERE election_id = 501").get().used_at);
   assert.equal((await request("/public/receipt/" + receipt.data.receiptCode)).data.valid, true);
   assert.equal((await request("/vote/me", undefined, login.data.token)).status, 401);
+  assert.equal((await request("/admin/election/email-access", { enabled: true, reason: "Approved test election enrollment." }, admin)).status, 200);
   assert.equal((await request("/student/resend-voting-code", { email: registration().email, password })).status, 202);
   const nextCode = votingCode(); assert.notEqual(nextCode, oldCode);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM voting_credentials WHERE student_id=1").get().n, 2);
@@ -256,4 +258,26 @@ test("approved roster email imports are normalized and unique and cannot replace
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM students").get().n, 1);
   const added = await upload(header + "000000000002,Student,Second,7,A,SECOND@EXAMPLE.INVALID"); assert.equal(added.status, 200);
   assert.equal(db.prepare("SELECT approved_email FROM students WHERE lrn='000000000002'").get().approved_email, "second@example.invalid");
+});
+
+test("email access activation is reversible before opening, audited and restricted to administrators", async () => {
+  fixture(); settings.set("email_access_active", "0");
+  const input = { enabled: true, reason: "Approved isolated test enrollment." };
+  assert.equal((await request("/student/register", registration())).status, 409);
+  assert.equal((await request("/admin/election/email-access", input)).status, 401);
+  const student = jwt.sign({ sub: 1, role: "voter" }, process.env.JWT_SECRET);
+  assert.equal((await request("/admin/election/email-access", input, student)).status, 401);
+  assert.equal((await request("/admin/election/email-access", { enabled: true }, admin)).status, 400);
+  assert.equal((await request("/admin/election/email-access", input, admin)).status, 200);
+  await verified(); const before = db.prepare("SELECT COUNT(*) AS n FROM voting_credentials").get().n;
+  assert.equal((await request("/admin/election/email-access", { enabled: false, reason: "Pause before opening." }, admin)).status, 200);
+  assert.equal(settings.get("voting_access"), "email"); assert.equal(settings.get("email_access_active"), "0");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM voting_credentials").get().n, before);
+  assert.equal((await request("/student/resend-voting-code", { email: registration().email, password })).status, 409);
+  const events = await request("/admin/election/email-access", undefined, admin);
+  assert.equal(events.data.events.length, 2); assert.equal(events.data.events[0].admin_id, 1);
+  assert.equal((await request("/admin/election/email-access", input, admin)).status, 200);
+  await open();
+  assert.equal((await request("/admin/election/email-access", { enabled: false, reason: "Forbidden during voting." }, admin)).status, 409);
+  assert.equal(settings.get("email_access_active"), "1");
 });

@@ -297,6 +297,9 @@ router.post(
       settings.set("publishing", "0");
       settings.set("opening", "0");
       settings.set("voting_access", "email");
+      settings.set("email_access_active", "0");
+      db.prepare("INSERT INTO access_events(election_id, admin_id, enabled, reason, source, created_at) VALUES (?, ?, 0, ?, 'new-election', ?)")
+        .run(nextId, _req.adminId, "New election prepared; email access awaits explicit activation.", Date.now());
     })();
 
     election.invalidate();
@@ -316,6 +319,7 @@ router.post(
     const nextStatus = { open: 1, closed: 2 }[status];
     if (!nextStatus) return fail(res, 400, "Invalid status.");
     if (!isPublished()) return fail(res, 409, "The election has not been published yet.");
+    if (status === "open" && credentials.enabled() && !credentials.active()) return fail(res, 409, "Activate email access before opening this election.");
 
     // Persist the opening gate before asynchronous RPC calls so verification cannot race it.
     db.transaction(() => {

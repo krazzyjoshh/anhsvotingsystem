@@ -85,6 +85,7 @@ router.get("/stats", (_req, res) => {
     status: settings.get("status", "pending"),
     published: published(),
     accessMode: credentials.enabled() ? "email" : "legacy",
+    emailAccessActive: credentials.active(),
   });
 });
 
@@ -434,13 +435,35 @@ router.post("/tokens/generate", (req, res) => {
   res.status(201).json(result);
 });
 
-router.post("/election/email-access", (_req, res) => {
-  if (!assertUnlocked(res)) return;
-  if (db.prepare("SELECT 1 FROM students WHERE has_voted = 1 LIMIT 1").get()) return fail(res, 409, "Start a new election before changing voting access.");
-  credentials.currentId();
-  settings.set("voting_access", "email");
-  db.prepare("DELETE FROM voter_sessions").run();
-  res.json({ accessMode: "email" });
+router.get("/election/email-access", (_req, res) => {
+  res.json({ accessMode: credentials.enabled() ? "email" : "legacy", enabled: credentials.active(),
+    events: db.prepare("SELECT election_id, admin_id, enabled, reason, source, created_at FROM access_events ORDER BY id DESC LIMIT 50").all() });
+});
+router.post("/election/email-access", async (req, res) => {
+  const { enabled, reason } = req.body || {};
+  if (typeof enabled !== "boolean" || typeof reason !== "string" || !reason.trim() || reason.length > 500) return fail(res, 400, "Choose an access state and provide a reason (at most 500 characters).");
+  const id = credentials.currentId();
+  if (published()) {
+    if (!credentials.enabled()) return fail(res, 409, "Start a new election before changing the voting method.");
+    if ((await require("../election").snapshot({ fresh: true })).status !== 0) return fail(res, 409, "Access can change only before voting opens. The current election is open or closed.");
+  }
+  db.transaction(() => {
+    if (credentials.currentId() !== id || settings.get("opening") === "1" || settings.get("publishing") === "1" || ["open", "closed"].includes(settings.get("status")) ||
+        db.prepare("SELECT 1 FROM students WHERE has_voted = 1 LIMIT 1").get() ||
+        db.prepare("SELECT 1 FROM vote_submissions WHERE election_id = ? LIMIT 1").get(id)) {
+      throw Object.assign(new Error("Access can change only at an election boundary with no submissions or operation in progress."), { status: 409 });
+    }
+    if (enabled && !db.prepare("SELECT 1 FROM students WHERE active=1 AND approved_email IS NOT NULL LIMIT 1").get()) {
+      throw Object.assign(new Error("Import approved LRN/email pairings before activating email access."), { status: 409 });
+    }
+    if (enabled) settings.set("voting_access", "email");
+    settings.set("email_access_active", enabled ? "1" : "0");
+    db.prepare("DELETE FROM voter_sessions").run();
+    db.prepare("DELETE FROM credential_sessions").run();
+    db.prepare("INSERT INTO access_events(election_id, admin_id, enabled, reason, source, created_at) VALUES (?, ?, ?, ?, 'admin', ?)")
+      .run(id, req.adminId, enabled ? 1 : 0, reason.trim(), Date.now());
+  })();
+  res.json({ accessMode: credentials.enabled() ? "email" : "legacy", enabled: credentials.active() });
 });
 
 module.exports = router;

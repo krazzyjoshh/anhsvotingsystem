@@ -60,7 +60,7 @@ async function request(url, { token, method = "GET", body } = {}) {
   return { status: response.status, data: await response.json(), cache: response.headers.get("cache-control") };
 }
 function fixture(count = 2) {
-  for (const table of ["vote_participation", "vote_submissions", "credential_batches", "credential_sessions", "voting_credentials", "email_confirmations", "student_accounts", "rate_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "candidates", "students", "positions", "settings", "election_archive"])
+  for (const table of ["pairing_imports", "access_events", "vote_participation", "vote_submissions", "credential_batches", "credential_sessions", "voting_credentials", "email_confirmations", "student_accounts", "rate_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "candidates", "students", "positions", "settings", "election_archive"])
     db.prepare(`DELETE FROM ${table}`).run();
   positions = [];
   for (let i = 1; i <= count; i++) {

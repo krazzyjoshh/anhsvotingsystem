@@ -20,6 +20,7 @@ const makeCode = () => crypto.randomBytes(9).toString("hex").toUpperCase().slice
 
 function loadToken(tokenId, allowUsed = false, access = "legacy") {
   if (credentials.enabled() !== (access === "email")) throw fail(401, "Log in with your code for the current election.");
+  if (access === "email" && !credentials.active()) throw fail(403, "Email voting access has not been activated by COMELEC.");
   const row = access === "email" ? db.prepare(`SELECT t.*, s.active AS student_active, s.has_voted AS student_has_voted, a.verified_at, s.approved_email, a.email
     FROM voting_credentials t JOIN students s ON s.id = t.student_id
     JOIN student_accounts a ON a.student_id = s.id WHERE t.id = ?`).get(tokenId) : db.prepare(`SELECT t.*, s.active AS student_active, s.has_voted AS student_has_voted FROM voting_tokens t
@@ -64,6 +65,7 @@ router.post("/login", limit("code-entry", () => credentials.enabled() ? 120 : 10
   limit("code-entry-value", 10, 60000, (req) => String(req.body?.token || "").trim().toUpperCase().slice(0, 64)), async (req, res) => {
   const code = String(req.body?.token ?? "").trim().toUpperCase();
   const access = credentials.enabled() ? "email" : "legacy";
+  if (access === "email" && !credentials.active()) throw fail(403, "Email voting access has not been activated by COMELEC.");
   const found = access === "email"
     ? /^[A-F0-9]{32}$/.test(code) && db.prepare("SELECT id FROM voting_credentials WHERE code_hash = ? AND election_id = ?").get(credentials.digest("vote", code), election.electionId())
     : /^[A-Z0-9]{8}$/.test(code) && db.prepare("SELECT id FROM voting_tokens WHERE code = ?").get(code);

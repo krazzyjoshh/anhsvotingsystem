@@ -18,7 +18,8 @@ const dummyHash = bcrypt.hashSync(crypto.randomBytes(20).toString("hex"), 12);
 router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
 router.get("/config", (_req, res) => res.json({ accessMode: credentials.enabled() ? "email" : "legacy",
   codeLength: credentials.enabled() ? 32 : 8,
-  registrationOpen: credentials.enabled() && !["open", "closed"].includes(settings.get("status")) && settings.get("opening") !== "1" && settings.get("publishing") !== "1" }));
+  emailAccessActive: credentials.active(),
+  registrationOpen: credentials.active() && !["open", "closed"].includes(settings.get("status")) && settings.get("opening") !== "1" && settings.get("publishing") !== "1" }));
 
 async function confirmation(account) {
   const raw = crypto.randomBytes(32).toString("hex");
