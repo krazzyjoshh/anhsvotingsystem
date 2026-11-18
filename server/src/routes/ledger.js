@@ -2,6 +2,7 @@ const express = require("express");
 const db = require("../db");
 const election = require("../election");
 const { transactions } = require("../receipts");
+const credentials = require("../voting-credentials");
 const router = express.Router();
 router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
 async function summary(fresh = false) {
@@ -22,9 +23,10 @@ router.post("/ledger/verify", async (_req, res) => {
   const data = await summary(true);
   const checks = [];
   const add = (id, status, explanation) => checks.push({ id, status, explanation });
-  const all = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens").get().n;
-  const eligible = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens t JOIN students s ON s.id = t.student_id WHERE s.active = 1").get().n;
-  const used = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens WHERE used = 1").get().n;
+  const issued = credentials.enabled() ? credentials.all() : null;
+  const all = issued ? issued.length : db.prepare("SELECT COUNT(*) AS n FROM voting_tokens").get().n;
+  const eligible = issued ? db.prepare("SELECT COUNT(*) AS n FROM voting_credentials t JOIN students s ON s.id = t.student_id WHERE s.active = 1 AND t.election_id = ?").get(data.electionId).n : db.prepare("SELECT COUNT(*) AS n FROM voting_tokens t JOIN students s ON s.id = t.student_id WHERE s.active = 1").get().n;
+  const used = issued ? issued.filter((r) => r.used_at !== null).length : db.prepare("SELECT COUNT(*) AS n FROM voting_tokens WHERE used = 1").get().n;
   add("tokens", !data.published ? "N/A" : data.tokensRegistered === all ? "PASS" : "WARNING",
     `${data.tokensRegistered} registered on the blockchain; ${all} total tokens; ${eligible} currently eligible. Only active students are registered when publishing.`);
   for (const p of data.positions) add(`position:${p.index}`, p.totalVotes <= used ? "PASS" : "FAIL",

@@ -8,18 +8,23 @@ const anchor = require("@anchor-lang/core");
 const idl = JSON.parse(fs.readFileSync(path.join(__dirname, "../../chain/target/idl/voting_system.json"), "utf8"));
 function fixture() {
   let calls = [], tx;
+  const registered = new Set();
   const settings = new Map();
   const authority = new anchor.web3.PublicKey(Uint8Array.from({ length: 32 }, (_, i) => i + 1));
   const program = new anchor.Program(idl, new anchor.AnchorProvider(new anchor.web3.Connection("http://127.0.0.1:8899"), { publicKey: authority }, {}));
   const connection = {
     getSignatureStatuses: async (signatures, config) => { calls.push({ signatures, config }); return { value: signatures.map(() => ({ err: null, confirmationStatus: "finalized" })) }; },
     getTransaction: async () => tx,
-    getMultipleAccountsInfo: async () => [],
+    getMultipleAccountsInfo: async (addresses) => { calls.push({ operation: "accounts", addresses: addresses.map((a) => a.toBase58()) }); return addresses.map((a) => registered.has(a.toBase58()) ? {} : null); },
     getBlockHeight: async () => 100,
   };
   const fakeAnchor = { ...anchor, setProvider: () => {},
     web3: { ...anchor.web3, Connection: function () { return connection; }, Keypair: { fromSecretKey: () => ({ publicKey: authority }) } },
-    AnchorProvider: function () { return {}; }, Wallet: function () {}, Program: function () { return program; } };
+    AnchorProvider: function () { return { sendAndConfirm: async (transaction) => {
+      calls.push({ operation: "register", count: transaction.instructions.length });
+      for (const instruction of transaction.instructions) registered.add(instruction.keys[1].pubkey.toBase58());
+      return "mock-registration";
+    } }; }, Wallet: function () {}, Program: function () { return program; } };
   const module = { exports: {} };
   const source = fs.readFileSync(path.join(__dirname, "../src/chain.js"), "utf8");
   vm.runInNewContext(source, { module, Buffer, Uint8Array, __dirname: path.join(__dirname, "../src"),
@@ -29,8 +34,8 @@ function fixture() {
     } : require(name),
   });
   const chain = module.exports;
-  function transaction(batch, { candidateOverride, electionOverride } = {}) {
-    const tokenHash = [...crypto.createHmac("sha256", "test-pepper").update("ABCDEF01").digest()];
+  function transaction(batch, { candidateOverride, electionOverride, hashOverride } = {}) {
+    const tokenHash = hashOverride ? [...Buffer.from(hashOverride, "hex")] : [...crypto.createHmac("sha256", "test-pepper").update("ABCDEF01").digest()];
     const el = chain.electionPda(electionOverride ?? 101);
     const pda = (seeds) => anchor.web3.PublicKey.findProgramAddressSync(seeds, program.programId)[0];
     const token = pda([Buffer.from("token"), el.toBuffer(), Buffer.from(tokenHash)]);
@@ -78,4 +83,15 @@ test("safe logger excludes raw RPC payload and credentials", () => {
   try { logError("test_failure", Object.assign(new Error("PRIVATE_TOKEN SECRET_KEY VOTER_CHOICES"), { status: 502 })); }
   finally { console.error = original; }
   assert.deepEqual(lines.map((line) => JSON.parse(line)), [{ event: "test_failure", status: 502 }]);
+});
+
+test("stored blockchain hashes decode directly and token registration retries skip existing accounts", async () => {
+  const { chain, calls, transaction } = fixture();
+  const hash = "12".repeat(32), batch = [{ positionIndex: 0, candidateIndex: 1 }];
+  transaction(batch, { hashOverride: hash });
+  assert.equal(await chain.matchesVoteTransaction("local", 101, { hash }, batch), true);
+  assert.equal(await chain.matchesVoteTransaction("local", 101, { hash: "34".repeat(32) }, batch), false);
+  const first = await chain.ensureRegisteredTokens(101, [{ hash }]); assert.equal(first.complete, true);
+  const second = await chain.ensureRegisteredTokens(101, [{ hash }]); assert.equal(second.complete, true);
+  assert.equal(calls.filter((c) => c.operation === "register").length, 1);
 });

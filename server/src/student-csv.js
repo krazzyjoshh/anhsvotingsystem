@@ -1,6 +1,7 @@
 const { parse } = require("csv-parse/sync");
+const { email, studentError } = require("./registration-validation");
 const required = ["lrn", "last_name", "first_name", "grade", "section"];
-const studentFields = [...required, "given_name", "sex"];
+const studentFields = [...required, "given_name", "sex", "approved_email"];
 const fields = [...studentFields, "full_name", "grade_section"];
 const aliases = {
   lrn: ["learner reference number", "learner reference no", "learner reference", "student lrn", "student id", "student number", "learner id", "id"],
@@ -11,6 +12,7 @@ const aliases = {
   grade: ["grade level", "gradelevel", "year level", "year", "baitang", "level"],
   section: ["class", "class section", "seksyon", "pangkat"],
   sex: ["gender", "kasarian"],
+  approved_email: ["email", "email address", "school email", "approved email"],
   grade_section: ["grade and section", "grade & section", "year section"],
 };
 const clean = (value) => String(value ?? "").trim();
@@ -45,7 +47,7 @@ function splitName(value, order) {
   const last = parts.pop();
   return { first_name: parts.join(" "), last_name: [last, suffix].filter(Boolean).join(" ") };
 }
-function inspectStudentsCsv(csv, options = {}) {
+function inspectStudentsCsv(csv, options = {}, strict = false) {
   if (!clean(csv)) invalid("The CSV is empty.");
   if (!options || typeof options !== "object" || Array.isArray(options)) invalid("Invalid CSV options.");
   const separators = [",", ";", "\t", "|"];
@@ -116,10 +118,12 @@ function inspectStudentsCsv(csv, options = {}) {
     student.grade ||= defaults.grade; student.section ||= defaults.section; student.sex ||= defaults.sex;
     for (const field of studentFields) if (Object.hasOwn(override, field)) student[field] = text(override[field]);
     student.grade = grade(student.grade); student.sex = sex(student.sex);
+    student.approved_email = email(student.approved_email) || null;
     student.lrn = student.lrn.replace(/^="([^"]+)"$/, "$1").replace(/^'(\d+)$/, "$1");
     if (/^[\d\s-]+$/.test(student.lrn)) student.lrn = student.lrn.replace(/[\s-]/g, "");
     const missing = required.filter((field) => !student[field]);
     let error = missing.length ? `Missing ${missing.join(", ")}.` : "";
+    error ||= studentError(student, strict) || "";
     if (record.length > width && record.slice(width).some((value) => clean(value))) error = "The row has extra values. Check the separator or add quotes around names containing commas.";
     if (/^\d+(?:\.\d+)?e[+-]?\d+$/i.test(student.lrn)) error = "The LRN is in scientific notation. Enter the full LRN in the preview.";
     normalized.push({ row: rowNumber, student, error, raw: record });
@@ -130,8 +134,8 @@ function inspectStudentsCsv(csv, options = {}) {
   const previewRows = [...normalized.slice(0, 20), ...normalized.filter((row) => row.error).slice(0, 20)].filter((row, index, rows) => rows.findIndex((other) => other.row === row.row) === index);
   return { students, columns, mapping, defaults, nameOrder, hasHeader, headerRow: headerIndex + 1, delimiter, warnings, rows: previewRows, count: students.length, skipped, total: students.length + skipped, details: details.slice(0, 20), rowChoices: records.slice(0, 20).map(({ record, info }, index) => ({ value: index + 1, label: `Row ${info.lines + lineOffset}: ${record.join(" | ").slice(0, 120)}` })) };
 }
-function parseStudentsCsv(csv, options = {}) {
-  const result = inspectStudentsCsv(csv, options);
+function parseStudentsCsv(csv, options = {}, strict = false) {
+  const result = inspectStudentsCsv(csv, options, strict);
   if (!options.mapping && result.warnings.some((warning) => warning.startsWith("More than one column matches"))) invalid("Duplicate CSV columns. Select the correct columns in the preview.");
   if (!result.count) invalid(result.total ? "No students were imported. Complete or correct the required fields in the preview." : "The CSV contains no student records. If it contains only headers, add records first.", result.details);
   return result;

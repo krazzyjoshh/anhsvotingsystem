@@ -4,6 +4,7 @@ const settings = require("../settings");
 const models = require("../models");
 const election = require("../election");
 const { safeMessage } = require("../errors");
+const credentials = require("../voting-credentials");
 
 const router = express.Router();
 
@@ -70,6 +71,7 @@ function localPositions() {
 }
 
 function unusedTokens() {
+  if (credentials.enabled()) return credentials.chainTokens();
   return db
     .prepare(
       `SELECT t.code
@@ -83,6 +85,7 @@ function unusedTokens() {
 }
 
 function tokenCount() {
+  if (credentials.enabled()) return credentials.all().length;
   return db
     .prepare("SELECT COUNT(*) AS count FROM voting_tokens t JOIN students s ON s.id = t.student_id AND s.active = 1")
     .get().count;
@@ -213,7 +216,7 @@ router.post("/blockchain/publish", (req, res, next) => {
   if (positions.some((position) => position.candidates.length === 0)) {
     return fail(res, 400, "Each position requires at least one candidate.");
   }
-  if (!tokens.length) return fail(res, 400, "Generate unused voting tokens first.");
+  if (!tokens.length) return fail(res, 400, credentials.enabled() ? "At least one eligible student must register and verify their email first." : "Generate unused voting tokens first.");
 
   const id = electionId();
   models.saveChainMap();
@@ -283,8 +286,8 @@ router.post(
         result.electionAddress,
         JSON.stringify(archiveResult)
       );
-      db.prepare("UPDATE voting_tokens SET used = 0, used_at = NULL").run();
       db.prepare("DELETE FROM voter_sessions").run();
+      db.prepare("DELETE FROM credential_sessions").run();
       db.prepare("UPDATE students SET has_voted = 0, voted_at = NULL").run();
       settings.set("election_id", nextId);
       settings.set("election_address", "");
@@ -292,6 +295,8 @@ router.post(
       settings.set("expected_token_count", "");
       settings.set("chain_map", "");
       settings.set("publishing", "0");
+      settings.set("opening", "0");
+      settings.set("voting_access", "email");
     })();
 
     election.invalidate();
@@ -312,23 +317,33 @@ router.post(
     if (!nextStatus) return fail(res, 400, "Invalid status.");
     if (!isPublished()) return fail(res, 409, "The election has not been published yet.");
 
-    const chain = loadChain();
-    if (status === "open") {
-      const result = await chain.results(electionId());
-      const expectedTokens = expectedTokenCount();
-      const registeredTokens = await chain.verifyTokens(electionId(), unusedTokens());
-      if (result.tokensRegistered !== expectedTokens || !registeredTokens.complete) {
-        return fail(
-          res,
-          409,
-          `Voting cannot be opened: ${registeredTokens.registered} of ${registeredTokens.total} eligible tokens are registered on the blockchain.`
-        );
+    // Persist the opening gate before asynchronous RPC calls so verification cannot race it.
+    db.transaction(() => {
+      if (settings.get("opening") === "1" || settings.get("publishing") === "1") throw Object.assign(new Error("An election operation is already in progress. Contact COMELEC if a restart interrupted it."), { status: 409 });
+      settings.set("opening", "1");
+    })();
+    try {
+      const chain = loadChain();
+      if (status === "open") {
+        if (credentials.enabled()) {
+          const before = await chain.results(electionId());
+          if (before.status !== 0) return fail(res, 409, "The election is no longer pending on the blockchain.");
+          const tokens = unusedTokens();
+          const registered = await chain.ensureRegisteredTokens(electionId(), tokens);
+          if (!registered.complete) return fail(res, 409, "Not all verified credentials are registered. Retry opening after confirmation.");
+          settings.set("expected_token_count", tokens.length);
+        }
+        const result = await chain.results(electionId());
+        const registeredTokens = await chain.verifyTokens(electionId(), unusedTokens());
+        if (result.tokensRegistered !== expectedTokenCount() || !registeredTokens.complete) {
+          return fail(res, 409, `Voting cannot be opened: ${registeredTokens.registered} of ${registeredTokens.total} eligible tokens are registered on the blockchain.`);
+        }
       }
-    }
-    await chain.setStatus(electionId(), nextStatus);
-    settings.set("status", status);
-    election.invalidate();
-    res.json({ status, chainStatus: nextStatus });
+      await chain.setStatus(electionId(), nextStatus);
+      settings.set("status", status);
+      election.invalidate();
+      res.json({ status, chainStatus: nextStatus });
+    } finally { settings.set("opening", "0"); }
   })
 );
 

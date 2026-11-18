@@ -58,7 +58,7 @@ async function request(url, { token, method = "GET", body } = {}) {
   return { status: response.status, data: await response.json(), cache: response.headers.get("cache-control") };
 }
 function fixture(count = 2) {
-  for (const table of ["receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "students", "candidates", "positions", "settings", "election_archive"])
+  for (const table of ["vote_participation", "vote_submissions", "credential_batches", "credential_sessions", "voting_credentials", "email_confirmations", "student_accounts", "rate_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "candidates", "students", "positions", "settings", "election_archive"])
     db.prepare(`DELETE FROM ${table}`).run();
   positions = [];
   for (let i = 1; i <= count; i++) {
@@ -408,7 +408,8 @@ test("closed elections archive results and prepare a new election without losing
   assert.equal(response.status, 200); assert.equal(response.data.archivedElectionId, 101);
   assert.equal(settings.get("election_address"), ""); assert.equal(settings.get("status"), "pending");
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM election_archive").get().n, 1);
-  assert.equal(db.prepare("SELECT used FROM voting_tokens WHERE id = 1").get().used, 0);
+  assert.equal(db.prepare("SELECT used FROM voting_tokens WHERE id = 1").get().used, 1);
+  assert.equal(settings.get("voting_access"), "email");
   assert.equal(db.prepare("SELECT has_voted FROM students WHERE id = 1").get().has_voted, 0);
   assert.equal((await request(`/public/receipt/${receipt.data.receiptCode}`)).data.valid, true);
   const metadata = { title: "Next Election", schoolYear: "SY 2027-2028", periodStart: "2027-10-12T08:00", periodEnd: "2027-10-12T17:00", announcement: "New election" };
@@ -636,4 +637,16 @@ test("legacy missing signatures and token mismatches are warnings", async () => 
   assert.ok(report.data.checks.some((c) => c.id === "tokens" && c.status === "WARNING"));
   assert.ok(report.data.checks.some((c) => c.id === "legacy" && c.status === "WARNING"));
   assert.equal((await request("/public/receipt/UNKNOWN00001")).data.valid, false);
+});
+
+test("duplicate legacy tokens cannot bypass the database student submission claim", async () => {
+  fixture();
+  db.prepare("INSERT INTO voting_tokens(id, code, student_id) VALUES(3, 'ABCDEF03', 1)").run();
+  assert.equal((await submit()).status, 200);
+  // Even a stale compatibility flag cannot erase the per-election claim.
+  db.prepare("UPDATE students SET has_voted = 0 WHERE id = 1").run();
+  const login = await request("/vote/login", { method: "POST", body: { token: "ABCDEF03" } });
+  const duplicate = await request("/vote/submit", { method: "POST", body: { selections: selections() }, token: login.data.token });
+  assert.equal(duplicate.status, 409); assert.equal(sendCalls, 1);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM receipts").get().n, 1);
 });

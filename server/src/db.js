@@ -5,7 +5,7 @@ const db = new DatabaseSync(process.env.DB_PATH || path.join(__dirname, "..", "d
 
 if (typeof db.transaction !== "function") {
   db.transaction = (fn) => (...args) => {
-    db.exec("BEGIN");
+    db.exec("BEGIN IMMEDIATE");
     try {
       const result = fn(...args);
       db.exec("COMMIT");
@@ -19,6 +19,7 @@ if (typeof db.transaction !== "function") {
 
 db.exec("PRAGMA journal_mode = WAL;");
 db.exec("PRAGMA foreign_keys = ON;");
+db.exec("PRAGMA busy_timeout = 5000;");
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS admins (
@@ -153,5 +154,7 @@ INSERT OR IGNORE INTO receipt_transactions(receipt_id, signature, batch_index)
 SELECT id, solana_signature, 0 FROM receipts
 WHERE solana_signature IS NOT NULL AND solana_signature != '';
 `);
+
+require("./migrations").migrate(db, process.env.NODE_ENV !== "production" || process.env.RUN_MIGRATIONS === "true");
 
 module.exports = db;

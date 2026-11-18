@@ -49,10 +49,13 @@ function loadContext() {
 }
 
 // ---------- helpers ----------
-const hashToken = (t) =>
-  Array.from(
-    crypto.createHmac("sha256", loadContext().tokenPepper).update(String(t).trim().toUpperCase()).digest()
-  );
+const hashToken = (t) => {
+  if (t && typeof t === "object") {
+    if (!/^[a-f0-9]{64}$/i.test(t.hash || "")) throw new Error("Invalid stored blockchain credential.");
+    return Array.from(Buffer.from(t.hash, "hex"));
+  }
+  return Array.from(crypto.createHmac("sha256", loadContext().tokenPepper).update(String(t).trim().toUpperCase()).digest());
+};
 const u64 = (n) => new anchor.BN(n).toArrayLike(Buffer, "le", 8);
 const find = (seeds) => anchor.web3.PublicKey.findProgramAddressSync(seeds, loadContext().program.programId)[0];
 
@@ -164,6 +167,20 @@ async function verifyTokens(electionId, tokens) {
     registered += accounts.filter(Boolean).length;
   }
   return { registered, total: tokens.length, complete: registered === tokens.length };
+}
+
+// Register only absent accounts; retries preserve the same election credential.
+async function ensureRegisteredTokens(electionId, tokens) {
+  const { connection } = loadContext();
+  const el = electionPda(electionId);
+  const missing = [];
+  for (let i = 0; i < tokens.length; i += 100) {
+    const chunk = tokens.slice(i, i + 100);
+    const accounts = await connection.getMultipleAccountsInfo(chunk.map((t) => tokenPda(el, hashToken(t))), "confirmed");
+    chunk.forEach((token, k) => { if (!accounts[k]) missing.push(token); });
+  }
+  if (missing.length) await registerTokens(electionId, missing);
+  return verifyTokens(electionId, tokens);
 }
 
 async function setStatus(electionId, status) {
@@ -299,6 +316,7 @@ module.exports = {
   createElection,
   registerTokens,
   verifyTokens,
+  ensureRegisteredTokens,
   setStatus,
   vote,
   results,
