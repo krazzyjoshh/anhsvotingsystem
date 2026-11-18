@@ -1,6 +1,6 @@
 // Ten cut-out tickets per A4 page, with token codes kept as selectable text.
 export async function createTokensPdf(tokens) {
-  tokens = tokens.filter((token) => !token.used);
+  tokens = tokens.filter((token) => !token.used && token.code);
   if (!tokens.length) throw new Error("No unused tokens to export. Generate tokens or adjust the filters.");
 
   const { jsPDF } = await import("jspdf");

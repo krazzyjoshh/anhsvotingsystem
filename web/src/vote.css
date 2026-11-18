@@ -1,5 +1,10 @@
 .vote-page { min-height: 100vh; min-height: 100dvh; padding: 42px 20px; display: flex; align-items: center; justify-content: center; color: #132343; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; background-color: #f8faff; background-image: linear-gradient(to right, #b9c9e018 1px, transparent 1px), linear-gradient(to bottom, #b9c9e018 1px, transparent 1px), radial-gradient(ellipse at top left, #eaf2ff88, transparent 60%); background-size: 32px 32px, 32px 32px, 100% 100%; }
 .vote-content { width: 100%; max-width: 520px; min-width: 0; }
+.student-access label { display: grid; gap: 7px; margin: 14px 0; font-size: 13px; font-weight: 700; }
+.student-access input, .student-access select { width: 100%; min-width: 0; box-sizing: border-box; }
+.student-access fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.student-access p { line-height: 1.7; font-size: 13px; }
+.student-access .vote-actions { margin-top: 18px; }
 .vote-intro { text-align: center; margin-bottom: 26px; }
 .vote-logos { display: flex; justify-content: center; align-items: center; gap: 17px; margin-bottom: 17px; }
 .vote-logos img { display: block; width: 64px; height: 64px; object-fit: contain; }

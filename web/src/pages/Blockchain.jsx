@@ -61,7 +61,7 @@ export default function Blockchain() {
   }
 
   async function startNewElection() {
-    if (!confirm("Archive the closed election results and start a new election? Previous results will remain on the blockchain. Token usage and student voting status will be reset so students can vote in the new election.")) return;
+    if (!confirm("Archive the closed election results and start a new election? Previous records will remain available. The new election requires codes sent to verified student emails; students must request a fresh code before voting opens.")) return;
     setBusy(true);
     try {
       const result = await api("/admin/blockchain/new-election", { method: "POST" });
