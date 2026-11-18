@@ -1,5 +1,7 @@
 # Deploy ANHS Vote to DockHosting
 
+For the student registration release, configure SMTP and `APP_BASE_URL`, take a consistent backup, and run the explicit database migration before startup. The image includes the migration/backup scripts and SQL files; pending migrations deliberately stop production startup. Follow [the registration deployment guide](STUDENT_REGISTRATION.md), adapting database paths to `/data/data.sqlite` for the mounted Docker volume.
+
 This repository now includes a Docker deployment that serves the React frontend and Express API from one URL. It uses Node.js 24 and connects to the existing Solana program. No Rust build, Solana CLI, or new blockchain deployment is needed.
 
 ## 1. Create the project

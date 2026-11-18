@@ -1,5 +1,7 @@
 # Importing students
 
+For verified email access, include the optional `approved_email` column (or `school email` / `email`). It is a school-approved address bound uniquely to that row's LRN. Empty columns do not erase existing approvals; students without an approved address cannot self-register. Registered account emails cannot be changed by import. Email-mode validation requires 12-digit LRNs and Grades 7–12. See [student registration](STUDENT_REGISTRATION.md).
+
 Open Admin → Students and select your CSV. The application reads the file and shows a preview before saving any students. Review the columns and records, then choose **I-import ang … student(s)**. A template is available, but your file does not need to follow its column order or header names.
 
 The importer detects comma, semicolon, tab and pipe separators, Excel `sep=` directives, common English/Filipino headers, and header rows after a title/preamble. The browser reads UTF-8, UTF-16 LE/BE, and Windows-1252 exports. Quoted cells may contain separators or newlines; malformed quoting still needs correction in the file.

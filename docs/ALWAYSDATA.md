@@ -1,5 +1,7 @@
 # Deploy ANHS Vote to alwaysdata
 
+For the student email registration release, follow [the backup, migration and SMTP deployment procedure](STUDENT_REGISTRATION.md) before updating an existing site. Pending versioned migrations deliberately prevent production startup.
+
 Use a Node.js site with Node.js 24. The application serves the built React frontend and API together. See alwaysdata's [Node.js guide](https://help.alwaysdata.com/en/docs/web-hosting/languages/nodejs/configuration/) and [site configuration guide](https://help.alwaysdata.com/en/docs/web-hosting/sites/add-a-site/).
 
 The account's files remain on the host's disk. The alwaysdata launcher stores SQLite in `/home/ACCOUNT/anhs-vote-data/data.sqlite`, outside the repository and public frontend. It checks the account home, storage paths and write access. Docker deployments continue to use the original launcher and require a mounted volume at `/data`.
