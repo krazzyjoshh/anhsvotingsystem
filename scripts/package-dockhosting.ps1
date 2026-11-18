@@ -18,9 +18,9 @@ $relativeFiles = @(
     'server/scripts/import-pairings.js',
     'web/package.json', 'web/package-lock.json', 'web/index.html', 'web/vite.config.js',
     'chain/target/idl/voting_system.json',
-    'docs/DOCKHOSTING.md', 'docs/ALWAYSDATA.md', 'docs/WINDOWS_TRANSFER.md', 'docs/STUDENT_REGISTRATION.md'
+    'docs/DOCKHOSTING.md', 'docs/ALWAYSDATA.md', 'docs/WINDOWS_TRANSFER.md', 'docs/STUDENT_REGISTRATION.md', 'docs/EMAIL_ACCESS_RELEASE.md'
 )
-$sourceDirectories = @('server/src', 'server/migrations', 'server/tests', 'web/src', 'web/public')
+$sourceDirectories = @('server/src', 'server/migrations', 'server/tests', 'web/src', 'web/public', 'web/tests')
 foreach ($directory in $sourceDirectories) {
     foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $projectRoot $directory) -Recurse -File)) {
         if ($file.Name -like '.env*' -or $file.Name -like '*.sqlite*' -or $file.Name -like '*-keypair.json' -or
