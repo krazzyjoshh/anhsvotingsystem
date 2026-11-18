@@ -26,7 +26,7 @@ Use Mailpit (its SMTP listener must be on `127.0.0.1:1025`, web inbox on `127.0.
 docker run --rm --name anhs-mailpit -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
 ```
 
-Set `MAIL_TRANSPORT=catcher` and `APP_BASE_URL=http://127.0.0.1:5173`, then run `npm run dev`. Development applies pending migrations automatically; production requires the explicit migration command.
+Set `MAIL_TRANSPORT=catcher`, `APP_BASE_URL=http://127.0.0.1:5173` and an absolute local `DB_PATH`. Run `npm --prefix server run migrate -- --create` for a new database before `npm run dev`. All environments require explicit migrations; startup never creates tables or alters the schema.
 
 ```sh
 npm --prefix server test
@@ -92,7 +92,7 @@ npm --prefix web run build
 node server/scripts/migrate.js --db /home/ACCOUNT/anhs-vote-data/data.sqlite
 ```
 
-`--create` is required only when intentionally initializing a nonexistent database. Do not set `RUN_MIGRATIONS=true` on the managed production site; pending migrations should stop startup for deliberate review.
+`--create` is required only when intentionally initializing a nonexistent database. `RUN_MIGRATIONS` is no longer a startup override. Pending migrations stop application startup for deliberate review.
 
 7. Start a single writable managed instance using `server/scripts/start-alwaysdata.js`. Check health, anonymous admin denial, existing admin login, source/assets consistency, HTTPS, cookies/headers, and record counts. Do not cast a real production test vote. Test email delivery to a school-approved test mailbox before public enrollment under an explicit operational test plan.
 8. Keep the current election's access policy until its boundary. Import approved addresses and activate email access on the next/unpublished election. Verify before opening. Preserve all archives, receipts and legacy code records.

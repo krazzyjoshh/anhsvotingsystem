@@ -36,6 +36,8 @@ const fakeChain = {
 // No real chain module is loaded; tests cannot sign or broadcast transactions.
 const chainPath = require.resolve("../src/chain");
 require.cache[chainPath] = { id: chainPath, filename: chainPath, loaded: true, exports: fakeChain };
+const setupDb = require("../src/database").openDatabase(process.env.DB_PATH, { create: true });
+require("../src/migrations").migrate(setupDb); setupDb.close();
 const app = require("../src/index");
 const db = require("../src/db");
 const settings = require("../src/settings");

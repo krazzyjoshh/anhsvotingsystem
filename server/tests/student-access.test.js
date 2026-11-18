@@ -32,6 +32,8 @@ const fakeChain = {
   explorerTx: (signature) => `https://example.invalid/${signature}`, blockHeight: async () => 200, hasVoteRecords: async () => false,
 };
 require.cache[chainPath] = { id: chainPath, filename: chainPath, loaded: true, exports: fakeChain };
+const setupDb = require("../src/database").openDatabase(process.env.DB_PATH, { create: true });
+require("../src/migrations").migrate(setupDb); setupDb.close();
 const app = require("../src/index"), db = require("../src/db"), settings = require("../src/settings"), election = require("../src/election");
 const server = app.listen(0, "127.0.0.1");
 const ready = new Promise((resolve) => server.once("listening", resolve));

@@ -14,6 +14,8 @@ replaceModule("chain", {
   vote: async (_id, code, _batch, prepared) => { assert.ok(registered.has(code.hash)); const signature = `local-browser-${++broadcasts}`; await prepared({ signature, lastValidBlockHeight: 100 }); return { signature }; },
   explorerTx: (s) => `https://example.invalid/${s}`,
 });
+const setupDb = require(path.join(root, "server/src/database")).openDatabase(process.env.DB_PATH, { create: true });
+require(path.join(root, "server/src/migrations")).migrate(setupDb); setupDb.close();
 const app = require(path.join(root, "server/src/index")), db = require(path.join(root, "server/src/db")), settings = require(path.join(root, "server/src/settings"));
 db.exec("INSERT INTO students(lrn,first_name,last_name,grade,section,approved_email) VALUES('000000000001','Local','Student','Grade 7','A','student@example.invalid'); INSERT INTO positions(id,name) VALUES(1,'President'); INSERT INTO candidates(id,full_name,position_id) VALUES(1,'Local Candidate',1);");
 settings.set("election_id", 501); settings.set("title", "Local Browser Election");

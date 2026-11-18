@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
 const { spawnSync } = require("node:child_process");
+const crypto = require("node:crypto");
 const { migrate } = require("../src/migrations");
 function legacy() {
   const db = new DatabaseSync(":memory:");
@@ -56,4 +57,20 @@ test("explicit migration and backup commands preserve a consistent database", (t
   finally { saved.close(); }
   assert.notEqual(invoke("backup.js", ["--db", file, "--out", copy]).status, 0);
   result = invoke("migrate.js", ["--db", file]); assert.equal(result.status, 0, result.stderr);
+});
+
+test("application startup cannot create or migrate a database, including with a legacy override", (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "anhs-no-startup-migration-"));
+  t.after(() => { for (const file of fs.readdirSync(directory)) fs.unlinkSync(path.join(directory, file)); fs.rmdirSync(directory); });
+  const file = path.join(directory, "legacy.sqlite");
+  const boot = () => spawnSync(process.execPath, ["-e", "require(process.argv[1])", require.resolve("../src/db")], {
+    encoding: "utf8", env: { ...process.env, DB_PATH: file, NODE_ENV: "production", RUN_MIGRATIONS: "true" },
+  });
+  assert.notEqual(boot().status, 0); assert.equal(fs.existsSync(file), false);
+  const original = new DatabaseSync(file); original.exec("CREATE TABLE marker(value TEXT); INSERT INTO marker VALUES('preserved')"); original.close();
+  const digest = () => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  const before = digest(); assert.notEqual(boot().status, 0); assert.equal(digest(), before);
+  const check = new DatabaseSync(file, { readOnly: true });
+  try { assert.deepEqual(check.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((r) => r.name), ["marker"]); }
+  finally { check.close(); }
 });

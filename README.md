@@ -20,6 +20,14 @@ For a new local setup, copy `server/.env.example` to `server/.env` and supply th
 
 The backend requires `chain/target/idl/voting_system.json`, which is included in this repository. Running the existing app does not require rebuilding or redeploying the Solana program.
 
+Set an absolute local `DB_PATH` in `server/.env`, then initialize or migrate it explicitly before starting:
+
+```sh
+npm --prefix server run migrate -- --create
+```
+
+Use `--create` only for an intentionally new database. Application startup never creates tables or applies migrations.
+
 ```sh
 npm run dev
 ```
