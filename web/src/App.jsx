@@ -14,6 +14,7 @@ import Vote from "./pages/Vote.jsx";
 import Home from "./pages/Home.jsx";
 import Verify from "./pages/Verify.jsx";
 import Ledger from "./pages/Ledger.jsx";
+import StudentAccess, { VerifyEmail } from "./pages/StudentAccess.jsx";
 
 function Guard() {
   const [admin, setAdmin] = useState(null);
@@ -38,6 +39,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/verify" element={<Verify />} />
+        <Route path="/register" element={<StudentAccess />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/vote/*" element={<Vote />} />
         <Route path="/login" element={<Navigate to="/admin/login" replace />} />
         <Route path="/admin/login" element={<Login />} />

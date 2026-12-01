@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { vapi, vToken } from "../voter";
 import { Icon } from "../admin";
 import { NameAvatar } from "../components/PageUI";
+import { studentApi } from "../student";
 const read = (k, fb) => {
   try { return JSON.parse(sessionStorage.getItem(k)) ?? fb; } catch { return fb; }
 };
@@ -18,6 +19,8 @@ export default function Vote() {
   const nav = useNavigate();
   const stage = location.pathname.slice(6) || "login";
   const [code, setCode] = useState("");
+  const [access, setAccess] = useState(null);
+  useEffect(() => { studentApi("/config").then(setAccess).catch(() => setM({ type: "err", text: "Unable to load voting access. Refresh and try again." })); }, []);
   const [ballot, setBallot] = useState(null);
   const [me, setMe] = useState(null);
   const [sel, setSel] = useState(() => read("selections", {}));
@@ -132,6 +135,7 @@ export default function Vote() {
   const pos = P[step];
   const chosen = pos && has(sel, pos.id);
   const last = step === P.length - 1;
+  const codeLength = access?.codeLength || 8;
 
   return <main className={`vote-page vote-stage-${stage}`}>
     <div className="vote-content">
@@ -149,16 +153,17 @@ export default function Vote() {
       {stage === "login" && <>
         <form className="vote-card vote-token-card" onSubmit={login}>
           <VoteCardHeading number={1} title="Voter Token Verification" detail="Step 1" />
-          <div className="vote-token-label"><label htmlFor="voter-token">Enter your token</label><span>8-character key</span></div>
+          <div className="vote-token-label"><label htmlFor="voter-token">Enter your token</label><span>{codeLength}-character key</span></div>
           <div className="vote-token-input"><Icon name="key" size={21} />
-            <input id="voter-token" className="mono" type="text" maxLength={8} pattern="[A-Za-z0-9]{8}" required autoFocus autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-describedby="voter-token-help" placeholder="8-character token" disabled={busy} value={code}
-              onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8))}
-              onPaste={(e) => { e.preventDefault(); setCode(e.clipboardData.getData("text").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8)); }} />
-            <span className={`vote-token-counter ${code.length === 8 ? "complete" : ""}`} aria-live="polite">{code.length}/8</span>
+            <input id="voter-token" className="mono" type="text" maxLength={codeLength} pattern={`[A-Za-z0-9]{${codeLength}}`} required autoFocus autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-describedby="voter-token-help" placeholder={`${codeLength}-character token`} disabled={busy || !access} value={code}
+              onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, codeLength))}
+              onPaste={(e) => { e.preventDefault(); setCode(e.clipboardData.getData("text").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, codeLength)); }} />
+            <span className={`vote-token-counter ${code.length === codeLength ? "complete" : ""}`} aria-live="polite">{code.length}/{codeLength}</span>
           </div>
-          <p className="vote-token-help" id="voter-token-help"><Icon name="check" size={14} />This token was issued by the Commission on Elections (COMELEC).</p>
-          <button className="vote-button primary vote-full-button" type="submit" disabled={busy || code.length !== 8}>{busy ? "Checking token…" : "Continue"}<Icon name={busy ? "refresh" : "arrow"} size={17} className={busy ? "is-spinning" : ""} /></button>
+          <p className="vote-token-help" id="voter-token-help"><Icon name="check" size={14} />{access?.accessMode === "email" ? "Use the code sent to your verified email for this election." : "This token was issued by the Commission on Elections (COMELEC)."}</p>
+          <button className="vote-button primary vote-full-button" type="submit" disabled={busy || !access || code.length !== codeLength}>{busy ? "Checking token…" : "Continue"}<Icon name={busy ? "refresh" : "arrow"} size={17} className={busy ? "is-spinning" : ""} /></button>
         </form>
+        {access?.accessMode === "email" && <p><Link to="/register">Register, resend confirmation or request a code</Link></p>}
       </>}
 
       {stage === "dashboard" && me && !loading && <section className="vote-card">

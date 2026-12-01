@@ -20,6 +20,14 @@ For a new local setup, copy `server/.env.example` to `server/.env` and supply th
 
 The backend requires `chain/target/idl/voting_system.json`, which is included in this repository. Running the existing app does not require rebuilding or redeploying the Solana program.
 
+Set an absolute local `DB_PATH` in `server/.env`, then initialize or migrate it explicitly before starting:
+
+```sh
+npm --prefix server run migrate -- --create
+```
+
+Use `--create` only for an intentionally new database. Application startup never creates tables or applies migrations.
+
 ```sh
 npm run dev
 ```
@@ -34,7 +42,7 @@ Run the development command in one terminal. To restart, press Ctrl+C in that te
 
 The active frontend is in `web/`; `server/web/` is an earlier frontend.
 
-On **Admin > Tokens**, generate student tokens, apply the desired grade, section,
+For a legacy election, on **Admin > Tokens**, generate student tokens, apply the desired grade, section,
 usage and student status filters, then select **Download PDF** to save the
 matching token tickets. PDFs use A4 paper with ten tickets per page and include
 each student's name, grade, section and voting code. The print preview also has
@@ -53,6 +61,8 @@ For hosting with persistent account storage and Node.js 24, see [the alwaysdata 
 Follow [the Windows transfer guide](docs/WINDOWS_TRANSFER.md). A GitHub clone provides source code and the IDL; `.env`, SQLite data, and wallet keys require a separate private transfer. Install dependencies on the destination operating system instead of copying `node_modules`.
 
 ## Validation
+
+Student self-registration and verified email voting access are documented in [the registration and migration guide](docs/STUDENT_REGISTRATION.md). Existing elections keep their current access policy; new elections use emailed, single-use credentials. Reconcile deployed source and back up SQLite before production migration.
 
 ```sh
 npm --prefix web test

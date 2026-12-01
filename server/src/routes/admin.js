@@ -5,6 +5,8 @@ const db = require("../db");
 const settings = require("../settings");
 const models = require("../models");
 const { normalizeName, studentName, gradeNumber, representativeGrade, alreadyCandidate } = require("../candidate-eligibility");
+const credentials = require("../voting-credentials");
+const { email, studentError } = require("../registration-validation");
 
 const router = express.Router();
 
@@ -67,8 +69,9 @@ router.get("/stats", (_req, res) => {
   const voted = db.prepare("SELECT COUNT(*) AS n FROM students WHERE has_voted = 1 AND active = 1").get().n;
   const positions = db.prepare("SELECT COUNT(*) AS n FROM positions").get().n;
   const candidates = db.prepare("SELECT COUNT(*) AS n FROM candidates").get().n;
-  const tokens = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens").get().n;
-  const usedTokens = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens WHERE used = 1").get().n;
+  const issued = credentials.enabled() ? credentials.all() : null;
+  const tokens = issued ? issued.length : db.prepare("SELECT COUNT(*) AS n FROM voting_tokens").get().n;
+  const usedTokens = issued ? issued.filter((r) => r.used_at !== null).length : db.prepare("SELECT COUNT(*) AS n FROM voting_tokens WHERE used = 1").get().n;
 
   res.json({
     students,
@@ -81,6 +84,8 @@ router.get("/stats", (_req, res) => {
     usedTokens,
     status: settings.get("status", "pending"),
     published: published(),
+    accessMode: credentials.enabled() ? "email" : "legacy",
+    emailAccessActive: credentials.active(),
   });
 });
 
@@ -125,22 +130,25 @@ router.post("/students", (req, res) => {
     grade: clean(req.body.grade),
     section: clean(req.body.section),
     sex: clean(req.body.sex) || "Male",
+    approved_email: email(req.body.approved_email) || null,
   };
 
   if (!student.lrn || !student.last_name || !student.first_name || !student.grade || !student.section) {
     return fail(res, 400, "Please complete the LRN, name, grade, and section.");
   }
+  const validationError = studentError(student, credentials.enabled());
+  if (validationError) return fail(res, 400, validationError);
 
   try {
     const info = db
       .prepare(
-        `INSERT INTO students (lrn, last_name, first_name, given_name, grade, section, sex)
-         VALUES (@lrn, @last_name, @first_name, @given_name, @grade, @section, @sex)`
+        `INSERT INTO students (lrn, last_name, first_name, given_name, grade, section, sex, approved_email)
+         VALUES (@lrn, @last_name, @first_name, @given_name, @grade, @section, @sex, @approved_email)`
       )
       .run(student);
     res.status(201).json({ id: info.lastInsertRowid });
   } catch (err) {
-    if (err.code === "SQLITE_CONSTRAINT_UNIQUE" || err.errcode === 2067) return fail(res, 409, "A student with this LRN already exists.");
+    if (err.code === "SQLITE_CONSTRAINT_UNIQUE" || err.errcode === 2067) return fail(res, 409, student.approved_email ? "A student with this LRN or approved email already exists." : "A student with this LRN already exists.");
     throw err;
   }
 });
@@ -148,7 +156,7 @@ router.post("/students", (req, res) => {
 router.post("/students/preview", (req, res) => {
   if (!assertUnlocked(res)) return;
   try {
-    const { students, ...preview } = inspectStudentsCsv(String(req.body.csv ?? ""), req.body.options);
+    const { students, ...preview } = inspectStudentsCsv(String(req.body.csv ?? ""), req.body.options, credentials.enabled());
     res.json(preview);
   } catch (err) {
     if (err.status === 400) return res.status(400).json({ error: err.message, details: err.details });
@@ -161,28 +169,33 @@ router.post("/students/upload", (req, res) => {
 
   let parsed;
   try {
-    parsed = parseStudentsCsv(String(req.body.csv ?? ""), req.body.options);
+    parsed = parseStudentsCsv(String(req.body.csv ?? ""), req.body.options, credentials.enabled());
   } catch (err) {
     if (err.status === 400) return res.status(400).json({ error: err.message, details: err.details });
     throw err;
   }
 
   const insert = db.prepare(
-    `INSERT INTO students (lrn, last_name, first_name, given_name, grade, section, sex)
-     VALUES (@lrn, @last_name, @first_name, @given_name, @grade, @section, @sex)
+        `INSERT INTO students (lrn, last_name, first_name, given_name, grade, section, sex, approved_email)
+         VALUES (@lrn, @last_name, @first_name, @given_name, @grade, @section, @sex, @approved_email)
      ON CONFLICT(lrn) DO UPDATE SET
        last_name = excluded.last_name,
        first_name = excluded.first_name,
        given_name = excluded.given_name,
        grade = excluded.grade,
        section = excluded.section,
-       sex = excluded.sex`
+        sex = excluded.sex,
+        approved_email = COALESCE(excluded.approved_email, students.approved_email)`
   );
 
   const save = db.transaction((items) => {
     let inserted = 0, updated = 0;
     const exists = db.prepare("SELECT 1 FROM students WHERE lrn = ?");
     for (const student of items) {
+      const error = studentError(student, credentials.enabled());
+      if (error) throw Object.assign(new Error(error), { status: 400 });
+      const account = db.prepare("SELECT a.email FROM student_accounts a JOIN students s ON s.id = a.student_id WHERE s.lrn = ?").get(student.lrn);
+      if (account && student.approved_email && account.email !== student.approved_email) throw Object.assign(new Error("A registered student's approved email cannot be changed by CSV. Contact COMELEC for account recovery."), { status: 409 });
       if (exists.get(student.lrn)) updated++;
       else inserted++;
       insert.run(student);
@@ -190,10 +203,15 @@ router.post("/students/upload", (req, res) => {
     return { count: inserted + updated, inserted, updated };
   });
 
-  res.json({ ...save(parsed.students), skipped: parsed.skipped, details: parsed.details });
+  try { res.json({ ...save(parsed.students), skipped: parsed.skipped, details: parsed.details }); }
+  catch (error) {
+    if (error.errcode === 2067) return fail(res, 409, "The CSV contains an approved email assigned to another student. No rows were saved.");
+    throw error;
+  }
 });
 
 router.patch("/students/:id/active", (req, res) => {
+  if (settings.get("publishing") === "1") return fail(res, 409, "Student eligibility is locked until publishing is complete.");
   const active = activeValue(req.body?.active);
   if (active === null) return fail(res, 400, "Select a valid active status.");
   const info = db.prepare("UPDATE students SET active = ? WHERE id = ?").run(active, Number(req.params.id));
@@ -323,6 +341,19 @@ router.post("/candidates", (req, res) => {
 });
 
 router.get("/tokens", (req, res) => {
+  if (credentials.enabled()) {
+    const params = { election: credentials.currentId() };
+    const where = ["t.election_id = @election"];
+    for (const field of ["grade", "section"]) if (req.query[field]) { where.push(`s.${field} = @${field}`); params[field] = clean(req.query[field]); }
+    if (req.query.status === "used") where.push("t.used_at IS NOT NULL");
+    if (req.query.status === "unused") where.push("t.used_at IS NULL");
+    if (["0", "1"].includes(req.query.active)) { where.push("s.active = @active"); params.active = Number(req.query.active); }
+    const tokens = db.prepare(`SELECT t.id, t.student_id, t.used_at, (t.used_at IS NOT NULL) AS used,
+      t.delivery_status, NULL AS code, s.grade, s.section, s.first_name, s.last_name, s.given_name, s.active AS student_active
+      FROM voting_credentials t JOIN students s ON s.id = t.student_id WHERE ${where.join(" AND ")}
+      ORDER BY s.grade, s.section, s.last_name COLLATE NOCASE LIMIT 1000`).all(params);
+    return res.json({ tokens, unused: credentials.all().filter((r) => r.used_at === null).length, sections: sections(), accessMode: "email" });
+  }
   const where = [];
   const params = {};
 
@@ -363,6 +394,7 @@ router.get("/tokens", (req, res) => {
 });
 
 router.post("/tokens/generate", (req, res) => {
+  if (credentials.enabled()) return fail(res, 409, "Students receive voting codes only after confirming their approved email address.");
   if (!assertUnlocked(res)) return;
 
   let students;
@@ -402,6 +434,37 @@ router.post("/tokens/generate", (req, res) => {
     ? "This student already has a voting token. Duplicate tokens are not allowed."
     : "All selected students already have voting tokens. Duplicate tokens are not allowed.");
   res.status(201).json(result);
+});
+
+router.get("/election/email-access", (_req, res) => {
+  res.json({ accessMode: credentials.enabled() ? "email" : "legacy", enabled: credentials.active(),
+    events: db.prepare("SELECT election_id, admin_id, enabled, reason, source, created_at FROM access_events ORDER BY id DESC LIMIT 50").all() });
+});
+router.post("/election/email-access", async (req, res) => {
+  const { enabled, reason } = req.body || {};
+  if (typeof enabled !== "boolean" || typeof reason !== "string" || !reason.trim() || reason.length > 500) return fail(res, 400, "Choose an access state and provide a reason (at most 500 characters).");
+  const id = credentials.currentId();
+  if (published()) {
+    if (!credentials.enabled()) return fail(res, 409, "Start a new election before changing the voting method.");
+    if ((await require("../election").snapshot({ fresh: true })).status !== 0) return fail(res, 409, "Access can change only before voting opens. The current election is open or closed.");
+  }
+  db.transaction(() => {
+    if (credentials.currentId() !== id || settings.get("opening") === "1" || settings.get("publishing") === "1" || ["open", "closed"].includes(settings.get("status")) ||
+        db.prepare("SELECT 1 FROM students WHERE has_voted = 1 LIMIT 1").get() ||
+        db.prepare("SELECT 1 FROM vote_submissions WHERE election_id = ? LIMIT 1").get(id)) {
+      throw Object.assign(new Error("Access can change only at an election boundary with no submissions or operation in progress."), { status: 409 });
+    }
+    if (enabled && !db.prepare("SELECT 1 FROM students WHERE active=1 AND approved_email IS NOT NULL LIMIT 1").get()) {
+      throw Object.assign(new Error("Import approved LRN/email pairings before activating email access."), { status: 409 });
+    }
+    if (enabled) settings.set("voting_access", "email");
+    settings.set("email_access_active", enabled ? "1" : "0");
+    db.prepare("DELETE FROM voter_sessions").run();
+    db.prepare("DELETE FROM credential_sessions").run();
+    db.prepare("INSERT INTO access_events(election_id, admin_id, enabled, reason, source, created_at) VALUES (?, ?, ?, ?, 'admin', ?)")
+      .run(id, req.adminId, enabled ? 1 : 0, reason.trim(), Date.now());
+  })();
+  res.json({ accessMode: credentials.enabled() ? "email" : "legacy", enabled: credentials.active() });
 });
 
 module.exports = router;

@@ -14,6 +14,10 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY server/package.json server/package-lock.json ./server/
 RUN npm --prefix server ci --omit=dev && npm cache clean --force
 COPY server/src/ ./server/src/
+COPY server/migrations/ ./server/migrations/
+COPY server/scripts/migrate.js ./server/scripts/migrate.js
+COPY server/scripts/backup.js ./server/scripts/backup.js
+COPY server/scripts/import-pairings.js ./server/scripts/import-pairings.js
 COPY server/scripts/start-production.js ./server/scripts/start-production.js
 COPY server/scripts/reset-admin.js ./server/scripts/reset-admin.js
 COPY server/scripts/diagnose.js ./server/scripts/diagnose.js

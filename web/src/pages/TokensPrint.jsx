@@ -17,7 +17,10 @@ export default function TokensPrint() {
     const q = new URLSearchParams(sp);
     q.set("status", "unused");
     api(`/admin/tokens?${q}`)
-      .then((d) => { if (active) setTokens(d.tokens.filter((t) => !t.used)); })
+      .then((d) => {
+        if (d.accessMode === "email") throw new Error("Voting codes are delivered privately to verified student email addresses and cannot be printed.");
+        if (active) setTokens(d.tokens.filter((t) => !t.used));
+      })
       .catch((e) => { if (active) setErr(e.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };

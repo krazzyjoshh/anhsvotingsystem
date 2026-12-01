@@ -14,11 +14,13 @@ $relativeFiles = @(
     'scripts/check-dev-ports.js', 'scripts/package-dockhosting.ps1',
     'server/package.json', 'server/package-lock.json', 'server/.env.example',
     'server/scripts/start-production.js', 'server/scripts/start-alwaysdata.js', 'server/scripts/reset-admin.js', 'server/scripts/diagnose.js',
+    'server/scripts/migrate.js', 'server/scripts/backup.js',
+    'server/scripts/import-pairings.js',
     'web/package.json', 'web/package-lock.json', 'web/index.html', 'web/vite.config.js',
     'chain/target/idl/voting_system.json',
-    'docs/DOCKHOSTING.md', 'docs/ALWAYSDATA.md', 'docs/WINDOWS_TRANSFER.md'
+    'docs/DOCKHOSTING.md', 'docs/ALWAYSDATA.md', 'docs/WINDOWS_TRANSFER.md', 'docs/STUDENT_REGISTRATION.md', 'docs/EMAIL_ACCESS_RELEASE.md'
 )
-$sourceDirectories = @('server/src', 'server/tests', 'web/src', 'web/public')
+$sourceDirectories = @('server/src', 'server/migrations', 'server/tests', 'web/src', 'web/public', 'web/tests')
 foreach ($directory in $sourceDirectories) {
     foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $projectRoot $directory) -Recurse -File)) {
         if ($file.Name -like '.env*' -or $file.Name -like '*.sqlite*' -or $file.Name -like '*-keypair.json' -or

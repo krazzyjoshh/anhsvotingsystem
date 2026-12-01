@@ -22,6 +22,7 @@ function requireVoter(req, res, next) {
     req.tokenId = payload.sub;
     req.voterElectionId = payload.electionId;
     req.voterSessionId = payload.sid;
+    req.voterAccess = payload.access || "legacy";
     next();
   } catch {
     res.status(401).json({ error: "Your session has expired. Log in again with your token." });
