@@ -1,5 +1,0 @@
-lrn,last_name,first_name,given_name,grade,section,sex,approved_email
-100000000001,Dela Cruz,Juan,Santos,Grade 7,Rizal,Male,juan@example.invalid
-100000000002,Reyes,Maria,Lopez,Grade 7,Rizal,Female,maria@example.invalid
-100000000003,Santos,Pedro,,Grade 8,Bonifacio,Male,pedro@example.invalid
-100000000004,Garcia,Ana,Cruz,Grade 8,Bonifacio,Female,ana@example.invalid

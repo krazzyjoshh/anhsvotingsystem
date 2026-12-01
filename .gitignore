@@ -31,3 +31,4 @@ web/dist
 .browser-tools/
 server/backups/
 deployment/
+/docs/
