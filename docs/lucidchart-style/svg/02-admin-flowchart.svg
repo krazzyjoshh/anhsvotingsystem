@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1900" viewBox="0 0 1400 1900"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1400" height="1900" fill="white"/>
+<text data-width="1304" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1304" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">System flowchart — Administrator</tspan></text>
+<text data-width="1304" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Preparation, publication and election completion; a closed election is not reopened.</tspan></text>
+<path d="M48 154H1352" stroke="#dbe4ed"/>
+<rect x="420" y="205" width="480" height="92" rx="46" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="257.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Start</tspan></text>
+<polyline points="660,297 660,350" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="440,350 900,350 880,442 420,442" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="402.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Enter administrator credentials</tspan></text>
+<polyline points="660,442 660,495" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="660,495 900,541 660,587 420,541" fill="#fff5dd" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="268.8" x="660" y="547.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Valid login?</tspan></text>
+<polyline points="660,587 660,640" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="60" x="710" y="615" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="710" dy="0">Yes</tspan></text>
+<rect x="420" y="640" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="692.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Manage students, positions and candidates</tspan></text>
+<polyline points="660,732 660,785" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="785" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="823.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Prepare eligible access and election</tspan><tspan x="660" dy="27">settings</tspan></text>
+<polyline points="660,877 660,930" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="930" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="982.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Publish election; verify blockchain setup</tspan></text>
+<polyline points="660,1022 660,1075" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="660,1075 900,1121 660,1167 420,1121" fill="#fff5dd" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="268.8" x="660" y="1127.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Publication complete?</tspan></text>
+<polyline points="660,1167 660,1220" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="60" x="710" y="1195" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="710" dy="0">Yes</tspan></text>
+<rect x="420" y="1220" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1272.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Open voting after credential checks</tspan></text>
+<polyline points="660,1312 660,1365" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="1365" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1417.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Close voting at the end of the election</tspan></text>
+<polyline points="660,1457 660,1510" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="1510" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1562.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Inspect results and ledger; archive election</tspan></text>
+<polyline points="660,1602 660,1655" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="1655" width="480" height="92" rx="46" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1707.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">End / prepare the next election</tspan></text>
+<rect x="1030" y="499" width="320" height="84" rx="42" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="280" x="1190" y="546.76" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1190" dy="0">Show login error</tspan></text>
+<polyline points="900,541 1030,541" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="80" x="962" y="526" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="962" dy="0">No</tspan></text>
+<polyline points="1190,499 1190,339 950,339 950,374 900,374" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="100" x="1250" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1250" dy="0">Retry</tspan></text>
+<rect x="1030" y="1079" width="320" height="84" rx="42" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="280" x="1190" y="1126.76" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1190" dy="0">Keep publication plan; resume</tspan></text>
+<polyline points="900,1121 1030,1121" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="80" x="962" y="1106" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="962" dy="0">No</tspan></text>
+<polyline points="1190,1079 1190,919 950,919 950,954 900,954" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="100" x="1250" y="960" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1250" dy="0">Retry</tspan></text></svg>

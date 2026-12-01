@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2040pt" height="1470pt" viewBox="0 0 2040 1470"><rect width="2040" height="1470" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">System flowchart | ANHS Vote overview</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">Read top to bottom for role selection, then left to right along the selected role.</tspan></text>
+<path d="M38 119 H2002" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="1422">Legend: rounded terminal = start/end; diamond = decision; parallelogram = input/output; rounded box = activity; open-ended box = store.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="1454">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="50" y="145" width="250" height="55" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="178.1">Start</tspan></text>
+<polyline points="175,200 175,244" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="175,244 180,234 170,234" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="175,244 300,304 175,364 50,304" fill="#fff0d4" stroke="#b58b36" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="294">Administrator?</tspan></text>
+<polyline points="175,364 175,526" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="175,526 180,516 170,516" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="209.5" y="424">No</tspan></text>
+<polygon points="390,259 635,259 615,349 370,349" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="502.5" y="293">Administrator credentials</tspan></text>
+<polyline points="300,304 380,304" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="380,304 370,299 370,309" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="334" y="284">Yes</tspan></text>
+<rect x="695" y="259" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="299.2">1.0 Manage Identity and Voting</tspan><tspan x="827.5" y="320">Access</tspan></text>
+<polyline points="625,304 695,304" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="695,304 685,299 685,309" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="259" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="299.2">2.0 Manage Student Directory</tspan><tspan x="1152.5" y="320">and Ballot</tspan></text>
+<polyline points="960,304 1020,304" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1020,304 1010,299 1010,309" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="259" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="309.6">3.0 Manage Election Lifecycle</tspan></text>
+<polyline points="1285,304 1345,304" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1345,304 1335,299 1335,309" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="1690,259 1935,259 1915,349 1670,349" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="293">Lifecycle report</tspan></text>
+<polyline points="1610,304 1680,304" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1680,304 1670,299 1670,309" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1700" y="395" width="205" height="64" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="432.6">End of request</tspan></text>
+<polyline points="1802.5,349 1802.5,395" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1802.5,395 1807.5,385 1797.5,385" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="695" y="402" width="265" height="76" fill="#fff3d8"/><path d="M960 402H695V478H960" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="435.8">D1</tspan><tspan x="827.5" y="454">Administrator Records</tspan></text>
+<polyline points="827.5,349 827.5,402" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="827.5,402 832.5,392 822.5,392" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="402" width="265" height="76" fill="#fff3d8"/><path d="M1285 402H1020V478H1285" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="435.8">D2</tspan><tspan x="1152.5" y="454">Student Identity Records</tspan></text>
+<polyline points="1152.5,349 1152.5,402" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1152.5,402 1157.5,392 1147.5,392" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="402" width="265" height="76" fill="#fff3d8"/><path d="M1610 402H1345V478H1610" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="435.8">D4</tspan><tspan x="1477.5" y="454">Election Records</tspan></text>
+<polyline points="1477.5,349 1477.5,402" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1477.5,402 1482.5,392 1472.5,392" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="175,526 300,586 175,646 50,586" fill="#fff0d4" stroke="#b58b36" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="576">Student Voter?</tspan></text>
+<polyline points="175,646 175,808" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="175,808 180,798 170,798" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="209.5" y="706">No</tspan></text>
+<polygon points="390,541 635,541 615,631 370,631" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="502.5" y="575">Registration details or voting code</tspan></text>
+<polyline points="300,586 380,586" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="380,586 370,581 370,591" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="334" y="566">Yes</tspan></text>
+<rect x="695" y="541" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="581.2">1.0 Manage Identity and Voting</tspan><tspan x="827.5" y="602">Access</tspan></text>
+<polyline points="625,586 695,586" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="695,586 685,581 685,591" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="541" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="581.2">4.1 Validate Session, Election,</tspan><tspan x="1152.5" y="602">and Ballot</tspan></text>
+<polyline points="960,586 1020,586" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1020,586 1010,581 1010,591" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="541" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="581.2">4.4 Finalize Participation and</tspan><tspan x="1477.5" y="602">Receipt</tspan></text>
+<polyline points="1285,586 1345,586" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1345,586 1335,581 1335,591" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="1690,541 1935,541 1915,631 1670,631" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="575">Receipt or pending status</tspan></text>
+<polyline points="1610,586 1680,586" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1680,586 1670,581 1670,591" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1700" y="677" width="205" height="64" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="714.6">End of request</tspan></text>
+<polyline points="1802.5,631 1802.5,677" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1802.5,677 1807.5,667 1797.5,667" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="695" y="684" width="265" height="76" fill="#fff3d8"/><path d="M960 684H695V760H960" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="717.8">D5</tspan><tspan x="827.5" y="736">Voting Access Records</tspan></text>
+<polyline points="827.5,631 827.5,684" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="827.5,684 832.5,674 822.5,674" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="684" width="265" height="76" fill="#fff3d8"/><path d="M1285 684H1020V760H1285" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="717.8">D6</tspan><tspan x="1152.5" y="736">Submission Records</tspan></text>
+<polyline points="1152.5,631 1152.5,684" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1152.5,684 1157.5,674 1147.5,674" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="684" width="265" height="76" fill="#fff3d8"/><path d="M1610 684H1345V760H1610" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="717.8">D7</tspan><tspan x="1477.5" y="736">Receipt Records</tspan></text>
+<polyline points="1477.5,631 1477.5,684" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1477.5,684 1482.5,674 1472.5,674" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="175,808 300,868 175,928 50,868" fill="#fff0d4" stroke="#b58b36" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="858">Public Visitor?</tspan></text>
+<polyline points="175,928 175,1090" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="175,1090 180,1080 170,1080" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="209.5" y="988">No</tspan></text>
+<polygon points="390,823 635,823 615,913 370,913" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="502.5" y="857">Election, results, or receipt</tspan><tspan x="502.5" y="875.2">request</tspan></text>
+<polyline points="300,868 380,868" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="380,868 370,863 370,873" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="334" y="848">Yes</tspan></text>
+<rect x="695" y="823" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="863.2">5.1 Classify Request and Result</tspan><tspan x="827.5" y="884">Visibility</tspan></text>
+<polyline points="625,868 695,868" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="695,868 685,863 685,873" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="823" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="863.2">5.2 Retrieve Election State and</tspan><tspan x="1152.5" y="884">Tallies</tspan></text>
+<polyline points="960,868 1020,868" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1020,868 1010,863 1010,873" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="823" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="863.2">5.3 Match Receipt and Verify</tspan><tspan x="1477.5" y="884">Evidence</tspan></text>
+<polyline points="1285,868 1345,868" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1345,868 1335,863 1335,873" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="1690,823 1935,823 1915,913 1670,913" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="857">Public information</tspan></text>
+<polyline points="1610,868 1680,868" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1680,868 1670,863 1670,873" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1700" y="959" width="205" height="64" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="996.6">End of request</tspan></text>
+<polyline points="1802.5,913 1802.5,959" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1802.5,959 1807.5,949 1797.5,949" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="695" y="966" width="265" height="76" fill="#fff3d8"/><path d="M960 966H695V1042H960" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="999.8">D4</tspan><tspan x="827.5" y="1018">Election Records</tspan></text>
+<polyline points="827.5,913 827.5,966" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="827.5,966 832.5,956 822.5,956" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="966" width="265" height="76" fill="#fff3d8"/><path d="M1285 966H1020V1042H1285" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="990.7">D4</tspan><tspan x="1152.5" y="1008.9000000000001">Election Records</tspan><tspan x="1152.5" y="1027.1000000000001">(copy 2)</tspan></text>
+<polyline points="1152.5,913 1152.5,966" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1152.5,966 1157.5,956 1147.5,956" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="966" width="265" height="76" fill="#fff3d8"/><path d="M1610 966H1345V1042H1610" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="999.8">D7</tspan><tspan x="1477.5" y="1018">Receipt Records</tspan></text>
+<polyline points="1477.5,913 1477.5,966" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1477.5,966 1482.5,956 1472.5,956" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="175,1090 300,1150 175,1210 50,1150" fill="#fff0d4" stroke="#b58b36" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="1140">System Operator?</tspan></text>
+<polygon points="390,1105 635,1105 615,1195 370,1195" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="502.5" y="1139">Approved pairings and import</tspan><tspan x="502.5" y="1157.2">approval</tspan></text>
+<polyline points="300,1150 380,1150" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="380,1150 370,1145 370,1155" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="334" y="1130">Yes</tspan></text>
+<rect x="695" y="1105" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="1145.2">2.1 Validate Input and Publication</tspan><tspan x="827.5" y="1166">Lock</tspan></text>
+<polyline points="625,1150 695,1150" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="695,1150 685,1145 685,1155" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="1105" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="1145.2">2.3 Save Directory and Approved</tspan><tspan x="1152.5" y="1166">Email Pairings</tspan></text>
+<polyline points="960,1150 1020,1150" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1020,1150 1010,1145 1010,1155" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="1105" width="265" height="90" rx="12" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="1145.2">2.5 Return Validation and Import</tspan><tspan x="1477.5" y="1166">Reports</tspan></text>
+<polyline points="1285,1150 1345,1150" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1345,1150 1335,1145 1335,1155" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<polygon points="1690,1105 1935,1105 1915,1195 1670,1195" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="1139">Pairing import report</tspan></text>
+<polyline points="1610,1150 1680,1150" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1680,1150 1670,1145 1670,1155" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1700" y="1241" width="205" height="64" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1802.5" y="1278.6">End of request</tspan></text>
+<polyline points="1802.5,1195 1802.5,1241" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1802.5,1241 1807.5,1231 1797.5,1231" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="695" y="1248" width="265" height="76" fill="#fff3d8"/><path d="M960 1248H695V1324H960" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="827.5" y="1281.8">D2</tspan><tspan x="827.5" y="1300">Student Identity Records</tspan></text>
+<polyline points="827.5,1195 827.5,1248" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="827.5,1248 832.5,1238 822.5,1238" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1020" y="1248" width="265" height="76" fill="#fff3d8"/><path d="M1285 1248H1020V1324H1285" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1152.5" y="1281.8">D2</tspan><tspan x="1152.5" y="1300">Student Identity Records</tspan></text>
+<polyline points="1152.5,1195 1152.5,1248" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1152.5,1248 1157.5,1238 1147.5,1238" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="1345" y="1248" width="265" height="76" fill="#fff3d8"/><path d="M1610 1248H1345V1324H1610" stroke="#b58b36" fill="none" stroke-width="2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1477.5" y="1281.8">D8</tspan><tspan x="1477.5" y="1300">Access and Import Audit Records</tspan></text>
+<polyline points="1477.5,1195 1477.5,1248" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="1477.5,1248 1482.5,1238 1472.5,1238" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<rect x="50" y="1280" width="250" height="64" rx="8" fill="#e6f6ef" stroke="#788b9b" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="175" y="1317.6">Unknown role; end</tspan></text>
+<polyline points="175,1210 175,1280" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<polygon points="175,1280 180,1270 170,1270" fill="#425c70" stroke="#425c70" stroke-width="1.4"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="209.5" y="1248">No</tspan></text></svg>

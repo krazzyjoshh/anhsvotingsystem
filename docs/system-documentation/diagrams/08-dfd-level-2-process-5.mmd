@@ -1,0 +1,30 @@
+flowchart LR
+    A["E1 Administrator / COMELEC"]
+    V["E3 Public Visitor"]
+    B["E5 Solana Devnet"]
+    D2[("D2 Student Identity Records")]
+    D3[("D3 Ballot Records")]
+    D4[("D4 Election Records")]
+    D5[("D5 Voting Access Records")]
+    D7[("D7 Receipt Records")]
+    P51("5.1 Classify Request and Result Visibility")
+    P52("5.2 Retrieve Election State and Tallies")
+    P53("5.3 Match Receipt and Verify Evidence")
+    P54("5.4 Return Permitted Results and Verification")
+    A -->|"Results and Audit Requests"| P51
+    P54 -->|"Results and Audit Report"| A
+    V -->|"Election, Results, and Receipt Requests"| P51
+    P54 -->|"Public Election Information and Receipt Status"| V
+    P52 -->|"Results and Signature Queries"| B
+    B -->|"Election Tallies and Signature Status"| P52
+    D2 -->|"Directory and Participation Counts"| P52
+    D3 -->|"Ballot Summary"| P52
+    D4 -->|"Election Configuration and Archived Results"| P52
+    P52 -->|"Synchronized Election Status"| D4
+    D5 -->|"Credential Issue and Usage Summary"| P53
+    D7 -->|"Receipt and Transaction Evidence"| P53
+    P51 -->|"Election Query and Visibility Policy"| P52
+    P51 -->|"Receipt Lookup and Audit Scope"| P53
+    P52 -->|"Tallies and Signature Status"| P53
+    P52 -->|"Election Information and Permitted Tallies"| P54
+    P53 -->|"Receipt Status and Consistency Findings"| P54

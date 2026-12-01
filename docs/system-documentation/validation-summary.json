@@ -1,0 +1,21 @@
+{
+  "diagrams": 12,
+  "implementedTables": 22,
+  "proposedTables": 24,
+  "dfdBoundaryFlows": 66,
+  "contextBoundaryFlows": 26,
+  "level2Processes": 5,
+  "scheduleTasks": 16,
+  "start": "2026-08-01",
+  "end": "2026-12-15",
+  "days": 137,
+  "checks": [
+    "Context and Level 1 boundary balance",
+    "Every Level 1 and Level 2 external/store boundary match",
+    "Schedule duration and finish-to-start dependencies",
+    "Implemented SQL recreation",
+    "Proposed SQL creation",
+    "Foreign-key metadata",
+    "Template completeness"
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800pt" height="1120pt" viewBox="0 0 1800 1120"><rect width="1800" height="1120" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">Use cases | Ballot submission and recovery</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">UC13 is the base goal; selected votes and interrupted submissions activate the extension behaviors.</tspan></text>
+<path d="M38 119 H1762" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="1072">Legend: solid line = actor association; dashed open arrow = include/extend; condition identifies an extension point.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="1104">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="410" y="160" width="1010" height="835" fill="none" stroke="#d4dee7" stroke-width="2"/><rect x="428" y="147" width="220" height="29" fill="white"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="435" y="164">ANHS Vote</tspan></text>
+<rect x="38" y="405" width="285" height="235" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="180.5" cy="464.5" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M180.5 476.5V510.5 M157.5 490.5H203.5 M180.5 510.5L160.5 532.5 M180.5 510.5L200.5 532.5" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="180.5" y="561.5">E2 Student Voter</tspan></text>
+<ellipse cx="645" cy="565" rx="175" ry="305" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="645" y="570.6">UC13 Review and Submit Ballot</tspan></text>
+<polyline points="323,522.5 471.70730026248486,522.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="1220" cy="285" rx="150" ry="50" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1220" y="280.2">UC14 Validate Ballot and</tspan><tspan x="1220" y="301">Eligibility</tspan></text>
+<polyline points="714.3882838992909,285 1070,285" fill="none" stroke="#425c70" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="1060,280 1070,285 1060,290" fill="none" stroke="#425c70" stroke-width="1.7"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="945" y="224">«include»</tspan></text>
+<ellipse cx="1220" cy="462" rx="150" ry="50" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1220" y="467.6">UC15 Record Selected Votes</tspan></text>
+<polyline points="1070,462 809.7191056550646,462" fill="none" stroke="#425c70" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="819.7191056550646,467 809.7191056550646,462 819.7191056550646,457" fill="none" stroke="#425c70" stroke-width="1.7"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="945" y="401">«extend»</tspan><tspan x="945" y="419.2">one or more selections</tspan></text>
+<rect x="1485" y="404" width="275" height="120" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="1530" cy="432" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M1530 444V478 M1507 458H1553 M1530 478L1510 500 M1530 478L1550 500" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1660" y="469.6">E5 Solana Devnet</tspan></text>
+<polyline points="1370,462 1485,462" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="1220" cy="639" rx="150" ry="50" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1220" y="634.2">UC16 Recover Pending</tspan><tspan x="1220" y="655">Submission</tspan></text>
+<polyline points="1070,639 814.771116291616,639" fill="none" stroke="#425c70" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="824.771116291616,644 814.771116291616,639 824.771116291616,634" fill="none" stroke="#425c70" stroke-width="1.7"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="945" y="578">«extend»</tspan><tspan x="945" y="596.2">interrupted submission</tspan></text>
+<ellipse cx="1220" cy="816" rx="150" ry="50" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1220" y="821.6">UC17 Issue Receipt</tspan></text>
+<polyline points="744.419708407235,816 1070,816" fill="none" stroke="#425c70" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="1060,811 1070,816 1060,821" fill="none" stroke="#425c70" stroke-width="1.7"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="945" y="755">«include»</tspan></text></svg>

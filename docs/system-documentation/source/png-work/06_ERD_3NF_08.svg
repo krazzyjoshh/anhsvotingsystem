@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1870pt" height="960pt" viewBox="0 0 1870 960"><rect width="1870" height="960" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">ERD | Proposed 3NF design | Sheet 8</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">Schema proposal; not applied to the running app. D1-D8 identify the same logical stores used in the DFDs.</tspan></text>
+<path d="M38 119 H1832" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="912">Legend: PK = primary key; FK = foreign key; || = exactly one; circle + bar = zero or one; circle + crow foot = zero or many.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="944">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="730" y="164" width="410" height="477" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M738 164H1132Q1140 164 1140 172V221H730V172Q730 164 738 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="935" y="190">receipt_transactions</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="935" y="210">D7</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="247">PK/FK receipt_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="270">PK/FK signature : VARCHAR(88)</tspan></text>
+<rect x="38" y="164" width="410" height="205" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M46 164H440Q448 164 448 172V221H38V172Q38 164 46 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="243" y="190">submission_batches</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="243" y="210">D6 (copy)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="247">PK/FK submission_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="270">PK batch_index : INTEGER</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="293">signature : VARCHAR(88)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="316">last_valid_block_height : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="339">state : VARCHAR(9)</tspan></text>
+<polyline points="448,266.5 730,266.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M456 259.5L456 273.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M466 259.5L466 273.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M730 273.5L717 266.5L730 259.5 M730 266.5L717 266.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="707" cy="266.5" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="589" y="222.5">signature</tspan></text>
+<rect x="38" y="413" width="410" height="228" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M46 413H440Q448 413 448 421V470H38V421Q38 413 46 413" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="243" y="439">receipts</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="243" y="459">D7 (copy)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="496">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="519">receipt_code : CHAR(12)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="542">FK election_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="565">token_hash : CHAR(64)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="588">kind : VARCHAR(7)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="611">created_at : BIGINT</tspan></text>
+<polyline points="448,527 730,527" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M456 520L456 534" stroke="#425c70" stroke-width="1.8"/>
+<path d="M466 520L466 534" stroke="#425c70" stroke-width="1.8"/>
+<path d="M730 534L717 527L730 520 M730 527L717 527" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="707" cy="527" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="589" y="483">receipt_id</tspan></text></svg>

@@ -1,0 +1,337 @@
+{
+  "manifest": [
+    {
+      "name": "01-development-model",
+      "title": "Software development model",
+      "width": 3200,
+      "height": 1740
+    },
+    {
+      "name": "02-admin-flowchart",
+      "title": "System flowchart — Administrator",
+      "width": 2800,
+      "height": 3800
+    },
+    {
+      "name": "03-student-access-flowchart",
+      "title": "System flowchart — Student access",
+      "width": 2800,
+      "height": 3220
+    },
+    {
+      "name": "04-voting-flowchart",
+      "title": "System flowchart — Ballot submission",
+      "width": 2800,
+      "height": 3510
+    },
+    {
+      "name": "05-dfd-context",
+      "title": "Data flow diagram — Context (Level 0)",
+      "width": 3600,
+      "height": 2600
+    },
+    {
+      "name": "06a-dfd-level-1",
+      "title": "Data flow diagram — Level 1 / Sheet 1 of 5",
+      "width": 3600,
+      "height": 3860
+    },
+    {
+      "name": "06b-dfd-level-1",
+      "title": "Data flow diagram — Level 1 / Sheet 2 of 5",
+      "width": 3600,
+      "height": 2620
+    },
+    {
+      "name": "06c-dfd-level-1",
+      "title": "Data flow diagram — Level 1 / Sheet 3 of 5",
+      "width": 3600,
+      "height": 2930
+    },
+    {
+      "name": "06d-dfd-level-1",
+      "title": "Data flow diagram — Level 1 / Sheet 4 of 5",
+      "width": 3600,
+      "height": 3240
+    },
+    {
+      "name": "06e-dfd-level-1",
+      "title": "Data flow diagram — Level 1 / Sheet 5 of 5",
+      "width": 3600,
+      "height": 3240
+    },
+    {
+      "name": "07a-use-case-admin-student",
+      "title": "Use case diagram — Administrator and student",
+      "width": 3200,
+      "height": 2500
+    },
+    {
+      "name": "07b-use-case-external",
+      "title": "Use case diagram — Public and supporting actors",
+      "width": 3200,
+      "height": 2500
+    },
+    {
+      "name": "07c-use-case-services",
+      "title": "Use case diagram — External services",
+      "width": 3200,
+      "height": 2500
+    },
+    {
+      "name": "08-erd-identity-ballot",
+      "title": "Entity relationship diagram — Identity and ballot",
+      "width": 3600,
+      "height": 2480
+    },
+    {
+      "name": "09-erd-email-access",
+      "title": "Entity relationship diagram — Email voting credentials",
+      "width": 3600,
+      "height": 2260
+    },
+    {
+      "name": "10-erd-legacy-access",
+      "title": "Entity relationship diagram — Legacy voting codes",
+      "width": 3600,
+      "height": 2160
+    },
+    {
+      "name": "11-erd-submissions-receipts",
+      "title": "Entity relationship diagram — Submissions and receipts",
+      "width": 3600,
+      "height": 2300
+    },
+    {
+      "name": "12-erd-admin-configuration",
+      "title": "Entity relationship diagram — Administration and configuration",
+      "width": 3600,
+      "height": 2600
+    },
+    {
+      "name": "13-gantt-chart",
+      "title": "Gantt chart — Proposed 12-week development schedule",
+      "width": 3600,
+      "height": 2240
+    }
+  ],
+  "captions": {
+    "01-development-model": {
+      "title": "Software development model",
+      "subtitle": "Proposed iterative and incremental model • Confirm against the approved research methodology."
+    },
+    "02-admin-flowchart": {
+      "title": "System flowchart — Administrator",
+      "subtitle": "Preparation, publication and election completion; a closed election is not reopened."
+    },
+    "03-student-access-flowchart": {
+      "title": "System flowchart — Student access",
+      "subtitle": "Email mode is the default for new elections; legacy elections may retain printed voting codes."
+    },
+    "04-voting-flowchart": {
+      "title": "System flowchart — Ballot submission",
+      "subtitle": "Abstentions produce no vote instruction; all-abstain ballots still consume access and receive a receipt."
+    },
+    "05-dfd-context": {
+      "title": "Data flow diagram — Context (Level 0)",
+      "subtitle": "One system process; databases are internal. Labels summarize the same boundary exchanges used in Level 1."
+    },
+    "06a-dfd-level-1": {
+      "title": "Data flow diagram — Level 1 / Sheet 1 of 5",
+      "subtitle": "Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order."
+    },
+    "06b-dfd-level-1": {
+      "title": "Data flow diagram — Level 1 / Sheet 2 of 5",
+      "subtitle": "Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order."
+    },
+    "06c-dfd-level-1": {
+      "title": "Data flow diagram — Level 1 / Sheet 3 of 5",
+      "subtitle": "Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order."
+    },
+    "06d-dfd-level-1": {
+      "title": "Data flow diagram — Level 1 / Sheet 4 of 5",
+      "subtitle": "Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order."
+    },
+    "06e-dfd-level-1": {
+      "title": "Data flow diagram — Level 1 / Sheet 5 of 5",
+      "subtitle": "Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order."
+    },
+    "07a-use-case-admin-student": {
+      "title": "Use case diagram — Administrator and student",
+      "subtitle": "Primary user capabilities • Authentication and election-state checks apply where required."
+    },
+    "07b-use-case-external": {
+      "title": "Use case diagram — Public and supporting actors",
+      "subtitle": "Supporting use cases • Students and administrators can also use public information and receipt lookup."
+    },
+    "07c-use-case-services": {
+      "title": "Use case diagram — External services",
+      "subtitle": "Service actors participate through the backend. Selected-vote recording applies when the ballot has candidate selections."
+    },
+    "08-erd-identity-ballot": {
+      "title": "Entity relationship diagram — Identity and ballot",
+      "subtitle": "Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional."
+    },
+    "09-erd-email-access": {
+      "title": "Entity relationship diagram — Email voting credentials",
+      "subtitle": "Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional."
+    },
+    "10-erd-legacy-access": {
+      "title": "Entity relationship diagram — Legacy voting codes",
+      "subtitle": "Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional."
+    },
+    "11-erd-submissions-receipts": {
+      "title": "Entity relationship diagram — Submissions and receipts",
+      "subtitle": "Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional."
+    },
+    "12-erd-admin-configuration": {
+      "title": "Entity relationship diagram — Administration and configuration",
+      "subtitle": "Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional."
+    },
+    "13-gantt-chart": {
+      "title": "Gantt chart — Proposed 12-week development schedule",
+      "subtitle": "Relative weeks; no historical dates, completion percentages or actual staffing are implied."
+    }
+  },
+  "schedule": [
+    [
+      "Scope and requirements",
+      1,
+      2,
+      "Planning"
+    ],
+    [
+      "Process, database and interface design",
+      2,
+      3,
+      "Design"
+    ],
+    [
+      "Increment 1: administration and ballot",
+      3,
+      5,
+      "Build"
+    ],
+    [
+      "Increment 2: accounts and voting access",
+      5,
+      7,
+      "Build"
+    ],
+    [
+      "Increment 3: voting, chain and recovery",
+      7,
+      9,
+      "Build"
+    ],
+    [
+      "Increment 4: results and reporting",
+      9,
+      10,
+      "Build"
+    ],
+    [
+      "Continuous testing and review",
+      3,
+      11,
+      "Test"
+    ],
+    [
+      "Acceptance and recovery exercises",
+      10,
+      11,
+      "Test"
+    ],
+    [
+      "Deployment and operator handover",
+      12,
+      12,
+      "Release"
+    ],
+    [
+      "Documentation and revisions",
+      1,
+      12,
+      "Documentation"
+    ]
+  ],
+  "tableCount": 22,
+  "foreignKeyCount": 15,
+  "relationships": [
+    {
+      "parent": "students",
+      "child": "student_accounts",
+      "label": "student_id"
+    },
+    {
+      "parent": "student_accounts",
+      "child": "email_confirmations",
+      "label": "account_id"
+    },
+    {
+      "parent": "students",
+      "child": "candidates",
+      "label": "student_id"
+    },
+    {
+      "parent": "positions",
+      "child": "candidates",
+      "label": "position_id"
+    },
+    {
+      "parent": "students",
+      "child": "voting_credentials",
+      "label": "student_id"
+    },
+    {
+      "parent": "voting_credentials",
+      "child": "credential_sessions",
+      "label": "token_id"
+    },
+    {
+      "parent": "voting_credentials",
+      "child": "credential_batches",
+      "label": "token_id"
+    },
+    {
+      "parent": "students",
+      "child": "voting_tokens",
+      "label": "student_id"
+    },
+    {
+      "parent": "voting_tokens",
+      "child": "voter_sessions",
+      "label": "token_id"
+    },
+    {
+      "parent": "voting_tokens",
+      "child": "submission_batches",
+      "label": "token_id"
+    },
+    {
+      "parent": "students",
+      "child": "vote_submissions",
+      "label": "student_id"
+    },
+    {
+      "parent": "vote_submissions",
+      "child": "vote_participation",
+      "label": "student_id + election_id"
+    },
+    {
+      "parent": "positions",
+      "child": "vote_participation",
+      "label": "position_id"
+    },
+    {
+      "parent": "receipts",
+      "child": "receipt_transactions",
+      "label": "receipt_id"
+    },
+    {
+      "parent": "admins",
+      "child": "access_events",
+      "label": "admin_id"
+    }
+  ]
+}

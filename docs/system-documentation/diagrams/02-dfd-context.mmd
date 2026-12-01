@@ -1,0 +1,34 @@
+flowchart LR
+    A["E1 Administrator / COMELEC"]
+    S["E2 Student Voter"]
+    V["E3 Public Visitor"]
+    M["E4 Email Service"]
+    B["E5 Solana Devnet"]
+    O["E6 System Operator"]
+    P0("0 ANHS Vote")
+    A -->|"Administrator Credentials and Access Requests"| P0
+    P0 -->|"Administrator Session and Access Report"| A
+    S -->|"Registration Details, Confirmation Token, and Access Requests"| P0
+    P0 -->|"Access Status and Voter Session"| S
+    P0 -->|"Confirmation and Voting Code Messages"| M
+    M -->|"Mail Transport Status"| P0
+    P0 -->|"Registration Window Queries"| B
+    B -->|"Election Registration Status"| P0
+    A -->|"Student Directory and Ballot Data"| P0
+    P0 -->|"Directory and Ballot Validation Report"| A
+    O -->|"Approved Email Pairings and Import Approval"| P0
+    P0 -->|"Pairing Import Report"| O
+    A -->|"Election Configuration and Lifecycle Requests"| P0
+    P0 -->|"Election Lifecycle Report"| A
+    P0 -->|"Election Setup and Status Instructions"| B
+    B -->|"Election Account and Transaction Status"| P0
+    S -->|"Voter Session and Ballot Selections"| P0
+    P0 -->|"Ballot, Submission Status, and Receipt"| S
+    P0 -->|"Vote Transactions and Recovery Queries"| B
+    B -->|"Vote Records and Transaction Status"| P0
+    A -->|"Results and Audit Requests"| P0
+    P0 -->|"Results and Audit Report"| A
+    V -->|"Election, Results, and Receipt Requests"| P0
+    P0 -->|"Public Election Information and Receipt Status"| V
+    P0 -->|"Results and Signature Queries"| B
+    B -->|"Election Tallies and Signature Status"| P0

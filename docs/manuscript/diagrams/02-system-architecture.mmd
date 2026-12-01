@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#eaf2fa","primaryBorderColor":"#315b80","primaryTextColor":"#172b3a","lineColor":"#526779"},"flowchart":{"curve":"linear","nodeSpacing":28,"rankSpacing":44}}}%%
+flowchart TB
+    U["Students, administrators,<br/>and public visitors"]
+    F["React web interface<br/>HTML, CSS, JavaScript"]
+    A["Node.js and Express API<br/>Validation and election logic"]
+    D[("SQLite database<br/>Roster, credentials, and receipts")]
+    M["Email transport<br/>Nodemailer and SMTP"]
+    B["Solana Devnet<br/>Rust / Anchor voting program"]
+    U <-->|Browser interaction| F
+    F <-->|HTTP API requests and responses| A
+    A <-->|Local record reads and writes| D
+    A -->|Confirmation links and voting codes| M
+    A <-->|Signed transactions and chain reads| B

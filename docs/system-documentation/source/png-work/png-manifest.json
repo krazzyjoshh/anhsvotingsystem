@@ -1,0 +1,306 @@
+{
+  "pngCount": 33,
+  "dfdBoundaryFlows": 66,
+  "contextExternalFlows": 26,
+  "erdTables": 24,
+  "erdRelationships": 24,
+  "images": [
+    {
+      "file": "02_DFD_Level0_Context.png",
+      "width": 8333,
+      "height": 6700,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 26,
+      "geometryIssues": 0
+    },
+    {
+      "file": "03_DFD_Level1_1_0.png",
+      "width": 8333,
+      "height": 5375,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 18,
+      "geometryIssues": 0
+    },
+    {
+      "file": "03_DFD_Level1_2_0.png",
+      "width": 8333,
+      "height": 3833,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 10,
+      "geometryIssues": 0
+    },
+    {
+      "file": "03_DFD_Level1_3_0.png",
+      "width": 8333,
+      "height": 3833,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 12,
+      "geometryIssues": 0
+    },
+    {
+      "file": "03_DFD_Level1_4_0.png",
+      "width": 8333,
+      "height": 4491,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 14,
+      "geometryIssues": 0
+    },
+    {
+      "file": "03_DFD_Level1_5_0.png",
+      "width": 8333,
+      "height": 4491,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 12,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_DFD_Level2_1_0.png",
+      "width": 12792,
+      "height": 5333,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 26,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_DFD_Level2_2_0.png",
+      "width": 7792,
+      "height": 4867,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 16,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_DFD_Level2_3_0.png",
+      "width": 10292,
+      "height": 5100,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 19,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_DFD_Level2_4_0.png",
+      "width": 10292,
+      "height": 5100,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 21,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_DFD_Level2_5_0.png",
+      "width": 8267,
+      "height": 4634,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 17,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_01.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 3,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_02.png",
+      "width": 7792,
+      "height": 4229,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 3,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_03.png",
+      "width": 7792,
+      "height": 4229,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 3,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_04.png",
+      "width": 7792,
+      "height": 4421,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 3,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_05.png",
+      "width": 7792,
+      "height": 4229,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 3,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_06.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 2,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_07.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 2,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_08.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 2,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_09.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 1,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_10.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 1,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_11.png",
+      "width": 7792,
+      "height": 4000,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 1,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_ERD_3NF_12.png",
+      "width": 6833,
+      "height": 4125,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 0,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_Use_Cases_A_Administration.png",
+      "width": 7000,
+      "height": 5758,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 12,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_Use_Cases_B_Student_Access.png",
+      "width": 7000,
+      "height": 4167,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 9,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_Use_Cases_C_Ballot.png",
+      "width": 7500,
+      "height": 4667,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 6,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_Use_Cases_D_Public_and_Generalization.png",
+      "width": 7500,
+      "height": 5083,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 7,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_Use_Cases_E_Operator.png",
+      "width": 7000,
+      "height": 4167,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 1,
+      "geometryIssues": 0
+    },
+    {
+      "file": "01_System_Flowchart_A_Overview.png",
+      "width": 8500,
+      "height": 6125,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 41,
+      "geometryIssues": 0
+    },
+    {
+      "file": "01_System_Flowchart_B_Voting.png",
+      "width": 6458,
+      "height": 5708,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 9,
+      "geometryIssues": 0
+    },
+    {
+      "file": "01_System_Flowchart_C_Voting.png",
+      "width": 6458,
+      "height": 5708,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 9,
+      "geometryIssues": 0
+    },
+    {
+      "file": "07_Gantt_A_Timeline.png",
+      "width": 9333,
+      "height": 6583,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 0,
+      "geometryIssues": 0
+    },
+    {
+      "file": "07_Gantt_B_Task_Details.png",
+      "width": 9500,
+      "height": 6250,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 0,
+      "geometryIssues": 0
+    }
+  ]
+}

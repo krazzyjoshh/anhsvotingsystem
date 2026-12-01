@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680pt" height="1382pt" viewBox="0 0 1680 1382"><rect width="1680" height="1382" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">Use cases | Administration</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">System boundary contains goals; actors remain outside. Supporting actor copies retain their original ID.</tspan></text>
+<path d="M38 119 H1642" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="1334">Legend: stick figure = actor; oval = use case; solid line = association; dashed arrow = include/extend; hollow triangle = generalization.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="1366">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="455" y="150" width="748" height="1117" fill="none" stroke="#d4dee7" stroke-width="2"/><rect x="473" y="137" width="220" height="29" fill="white"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="480" y="154">ANHS Vote</tspan></text>
+<rect x="38" y="183" width="310" height="1062" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="193" cy="656" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M193 668V702 M170 682H216 M193 702L173 724 M193 702L213 724" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="193" y="753">E1 Administrator / COMELEC</tspan></text>
+<ellipse cx="830" cy="232.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="238.1">UC01 Authenticate Administrator</tspan></text>
+<polyline points="348,232.5 580,232.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="366.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="372.1">UC02 Control Email Access</tspan></text>
+<polyline points="348,366.5 580,366.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="500.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="506.1">UC05 Issue Voting Credential</tspan></text>
+<polyline points="348,500.5 580,500.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<rect x="1270" y="450" width="370" height="110" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="1315" cy="473" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M1315 485V519 M1292 499H1338 M1315 519L1295 541 M1315 519L1335 541" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1492.5" y="510.6">E4 Email Service</tspan></text>
+<polyline points="1080,500.5 1270,500.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="634.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="640.1">UC06 Manage Student Directory</tspan></text>
+<polyline points="348,634.5 580,634.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="768.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="774.1">UC08 Manage Positions and Candidates</tspan></text>
+<polyline points="348,768.5 580,768.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="902.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="908.1">UC09 Publish Election</tspan></text>
+<polyline points="348,902.5 580,902.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<rect x="1270" y="852" width="370" height="110" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="1315" cy="875" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M1315 887V921 M1292 901H1338 M1315 921L1295 943 M1315 921L1335 943" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1492.5" y="912.6">E5 Solana Devnet</tspan></text>
+<polyline points="1080,902.5 1270,902.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="1036.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="1042.1">UC10 Open or Close Election</tspan></text>
+<polyline points="348,1036.5 580,1036.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<rect x="1270" y="986" width="370" height="110" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="1315" cy="1009" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M1315 1021V1055 M1292 1035H1338 M1315 1055L1295 1077 M1315 1055L1335 1077" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1492.5" y="1046.6">E5 Solana Devnet (copy)</tspan></text>
+<polyline points="1080,1036.5 1270,1036.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<ellipse cx="830" cy="1170.5" rx="250" ry="42.5" fill="#e8f2ff" stroke="#3679b5" stroke-width="1.8"/>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="830" y="1176.1">UC11 Archive and Prepare New Election</tspan></text>
+<polyline points="348,1170.5 580,1170.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<rect x="1270" y="1120" width="370" height="110" rx="8" fill="#f0f3f6" stroke="#788b9b" stroke-width="1.5"/>
+<circle cx="1315" cy="1143" r="12" fill="white" stroke="#183247" stroke-width="2"/><path d="M1315 1155V1189 M1292 1169H1338 M1315 1189L1295 1211 M1315 1189L1335 1211" fill="none" stroke="#183247" stroke-width="2"/>
+<text font-family="Arial" font-size="16" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1492.5" y="1180.6">E5 Solana Devnet (copy)</tspan></text>
+<polyline points="1080,1170.5 1270,1170.5" fill="none" stroke="#425c70" stroke-width="1.8"/></svg>

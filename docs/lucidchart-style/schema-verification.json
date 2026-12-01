@@ -1,0 +1,108 @@
+{
+  "schema": "../system-documentation/implemented-schema.sqlite.sql",
+  "tables": [
+    "access_events",
+    "admins",
+    "candidates",
+    "credential_batches",
+    "credential_sessions",
+    "election_archive",
+    "email_confirmations",
+    "pairing_imports",
+    "positions",
+    "rate_limits",
+    "receipt_transactions",
+    "receipts",
+    "schema_migrations",
+    "settings",
+    "student_accounts",
+    "students",
+    "submission_batches",
+    "vote_participation",
+    "vote_submissions",
+    "voter_sessions",
+    "voting_credentials",
+    "voting_tokens"
+  ],
+  "tableCount": 22,
+  "declaredForeignKeyCount": 15,
+  "drawnRelationships": [
+    {
+      "parent": "students",
+      "child": "student_accounts",
+      "label": "student_id"
+    },
+    {
+      "parent": "student_accounts",
+      "child": "email_confirmations",
+      "label": "account_id"
+    },
+    {
+      "parent": "students",
+      "child": "candidates",
+      "label": "student_id"
+    },
+    {
+      "parent": "positions",
+      "child": "candidates",
+      "label": "position_id"
+    },
+    {
+      "parent": "students",
+      "child": "voting_credentials",
+      "label": "student_id"
+    },
+    {
+      "parent": "voting_credentials",
+      "child": "credential_sessions",
+      "label": "token_id"
+    },
+    {
+      "parent": "voting_credentials",
+      "child": "credential_batches",
+      "label": "token_id"
+    },
+    {
+      "parent": "students",
+      "child": "voting_tokens",
+      "label": "student_id"
+    },
+    {
+      "parent": "voting_tokens",
+      "child": "voter_sessions",
+      "label": "token_id"
+    },
+    {
+      "parent": "voting_tokens",
+      "child": "submission_batches",
+      "label": "token_id"
+    },
+    {
+      "parent": "students",
+      "child": "vote_submissions",
+      "label": "student_id"
+    },
+    {
+      "parent": "vote_submissions",
+      "child": "vote_participation",
+      "label": "student_id + election_id"
+    },
+    {
+      "parent": "positions",
+      "child": "vote_participation",
+      "label": "position_id"
+    },
+    {
+      "parent": "receipts",
+      "child": "receipt_transactions",
+      "label": "receipt_id"
+    },
+    {
+      "parent": "admins",
+      "child": "access_events",
+      "label": "admin_id"
+    }
+  ],
+  "allTablesRepresented": true,
+  "source": "schema-only in-memory SQLite introspection"
+}

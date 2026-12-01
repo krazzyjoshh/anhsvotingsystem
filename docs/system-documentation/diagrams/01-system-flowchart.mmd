@@ -1,0 +1,67 @@
+flowchart TD
+    START([Start]) --> ROLE{"User role or request?"}
+    ROLE -->|Administrator / COMELEC| LOGIN[/Administrator credentials/]
+    LOGIN --> AUTH{"Administrator authenticated?"}
+    AUTH -->|No| AERR[/Login error/]
+    AERR --> LOGIN
+    AUTH -->|Yes| A1[1.0 Manage Identity and Voting Access]
+    A1 --> A2[2.0 Manage Student Directory and Ballot]
+    A2 --> VALID{"Roster, ballot, and credentials ready?"}
+    VALID -->|No| A2
+    VALID -->|Yes| A3[3.0 Publish election and verify chain state]
+    A3 -.-> CHAIN[(E5 Solana Devnet)]
+    A3 --> PUB{"Publication verified?"}
+    PUB -->|No| REC[Retain publication plan and resume]
+    REC --> A3
+    PUB -->|Yes| OPEN[3.0 Open election after credential checks]
+    OPEN --> CLOSE[3.0 Close election when voting finishes]
+    CLOSE --> ARCH[3.0 Archive results and prepare next election]
+    ARCH --> END([End of request or election cycle])
+    ROLE -->|Student Voter| MODE{"Election access mode?"}
+    MODE -->|Email| HASCODE{"Voting code already available?"}
+    HASCODE -->|Yes| CODE
+    HASCODE -->|No| ACCOUNT{"Verified account already exists?"}
+    ACCOUNT -->|Yes| RESEND[1.0 Authenticate and request permitted code resend]
+    RESEND --> MAIL
+    ACCOUNT -->|No| REG[/New registration details or confirmation request/]
+    REG --> GATE{"Access active, record matched, registration permitted?"}
+    GATE -->|No| SERR[/Access status and corrective message/]
+    GATE -->|Yes| VERIFY[1.0 Confirm email and issue voting code]
+    VERIFY --> MAIL[E4 Email Service]
+    MAIL --> CODE[/Voting code/]
+    MODE -->|Legacy| PRINT[/Assigned printed voting code/]
+    PRINT --> CODE
+    CODE --> SESSION[1.0 Validate code and create voter session]
+    SESSION --> ELIG{"Eligible, unused code, election open?"}
+    ELIG -->|No| SERR
+    SERR --> END
+    ELIG -->|Yes| BALLOT[/4.0 Display ballot and collect selections or abstentions/]
+    BALLOT --> REVIEW{"Student confirms reviewed ballot?"}
+    REVIEW -->|No| BALLOT
+    REVIEW -->|Yes| CLAIM[4.0 Lock original ballot and claim submission]
+    CLAIM --> ABSTAIN{"All positions abstained?"}
+    ABSTAIN -->|No| TX[4.0 Submit or recover transaction batches]
+    TX -.-> CHAIN
+    TX --> CONF{"All applicable batches confirmed?"}
+    CONF -->|No| PENDING[/Pending status and original ballot recovery/]
+    PENDING --> TX
+    CONF -->|Yes| FINALIZE[4.0 Consume credential and save receipt atomically]
+    ABSTAIN -->|Yes| FINALIZE
+    FINALIZE --> RECEIPT[/Receipt code and available transaction references/]
+    RECEIPT --> END
+    ROLE -->|Public Visitor| REQUEST[/Election, results, or receipt request/]
+    REQUEST --> REPORT[5.0 Apply visibility policy and verify available evidence]
+    REPORT --> RESULT[/Public election information and receipt status/]
+    RESULT --> END
+    ROLE -->|System Operator| PAIR[/Approved email pairings and import approval/]
+    PAIR --> IMPORT[2.0 Preview, validate, and apply pairings]
+    IMPORT --> IREPORT[/Pairing import report/]
+    IREPORT --> END
+    A1 --> D1[(D1 Administrator Records)]
+    A1 --> D5[(D5 Voting Access Records)]
+    A2 --> D2[(D2 Student Identity Records)]
+    A2 --> D3[(D3 Ballot Records)]
+    ARCH --> D4[(D4 Election Records)]
+    CLAIM --> D6[(D6 Submission Records)]
+    FINALIZE --> D7[(D7 Receipt Records)]
+    IMPORT --> D8[(D8 Access and Import Audit Records)]

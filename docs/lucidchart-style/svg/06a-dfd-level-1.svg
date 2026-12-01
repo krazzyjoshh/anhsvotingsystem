@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1930" viewBox="0 0 1800 1930"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1800" height="1930" fill="white"/>
+<text data-width="1704" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1704" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">Data flow diagram — Level 1 / Sheet 1 of 5</tspan></text>
+<text data-width="1704" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Gane–Sarson notation • Repeated IDs denote the same entity or store; arrows represent data, not execution order.</tspan></text>
+<path d="M48 154H1752" stroke="#dbe4ed"/>
+<rect x="700" y="220" width="400" height="1515" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="360" x="900" y="984.22" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="900" dy="0"></tspan></text>
+<text data-width="350" x="900" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#203349"><tspan x="900" dy="0">1.0</tspan></text>
+<text data-width="340" x="900" y="958.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#203349"><tspan x="900" dy="0">Manage identity and</tspan><tspan x="900" dy="37.800000000000004">voting access</tspan></text>
+<rect x="50" y="245" width="300" height="92" rx="0" fill="#f5f7fa" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="260" x="200" y="297.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="200" dy="0">Administrator / COMELEC</tspan></text>
+<polyline points="350,275 700,275" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Credentials / access requests</tspan></text>
+<polyline points="700,313 350,313" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Session / access status</tspan></text>
+<rect x="50" y="400" width="300" height="92" rx="0" fill="#f5f7fa" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="260" x="200" y="452.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="200" dy="0">Student Voter</tspan></text>
+<polyline points="350,430 700,430" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="413" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Registration / access details</tspan></text>
+<polyline points="700,468 350,468" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="503" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Access status / voter session</tspan></text>
+<rect x="50" y="555" width="300" height="92" rx="0" fill="#f5f7fa" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="260" x="200" y="607.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="200" dy="0">Email Service</tspan></text>
+<polyline points="350,585 700,585" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="568" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Mail transport status</tspan></text>
+<polyline points="700,623 350,623" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="658" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Confirmation / code messages</tspan></text>
+<rect x="50" y="710" width="300" height="92" rx="0" fill="#f5f7fa" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="260" x="200" y="762.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="200" dy="0">Solana Devnet</tspan></text>
+<polyline points="350,740 700,740" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="723" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Registration window status</tspan></text>
+<polyline points="700,778 350,778" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="525" y="813" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="525" dy="0">Registration window queries</tspan></text>
+<path d="M1750 865H1450V957H1750 M1502 865V957" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="916" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D1</tspan></text>
+<text data-width="222" x="1626" y="916" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Administrator records</tspan></text>
+<polyline points="1450,895 1100,895" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="878" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Authentication records</tspan></text>
+<path d="M1750 1020H1450V1112H1750 M1502 1020V1112" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="1071" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D2</tspan></text>
+<text data-width="222" x="1626" y="1058.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Student identity</tspan><tspan x="1626" dy="24.3">records</tspan></text>
+<polyline points="1450,1050 1100,1050" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1033" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">School identity records</tspan></text>
+<polyline points="1100,1088 1450,1088" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1123" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Account / confirmation updates</tspan></text>
+<path d="M1750 1175H1450V1267H1750 M1502 1175V1267" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="1226" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D4</tspan></text>
+<text data-width="222" x="1626" y="1226" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Election records</tspan></text>
+<polyline points="1450,1205 1100,1205" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1188" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Access policy</tspan></text>
+<polyline points="1100,1243 1450,1243" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1278" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Access settings</tspan></text>
+<path d="M1750 1330H1450V1422H1750 M1502 1330V1422" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="1381" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D5</tspan></text>
+<text data-width="222" x="1626" y="1381" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Voting access records</tspan></text>
+<polyline points="1450,1360 1100,1360" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1343" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Credential / session records</tspan></text>
+<polyline points="1100,1398 1450,1398" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1433" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Credential / session updates</tspan></text>
+<path d="M1750 1485H1450V1577H1750 M1502 1485V1577" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="1536" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D6</tspan></text>
+<text data-width="222" x="1626" y="1536" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Submission records</tspan></text>
+<polyline points="1450,1515 1100,1515" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1498" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Submission state</tspan></text>
+<path d="M1750 1640H1450V1732H1750 M1502 1640V1732" fill="white" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="44" x="1476" y="1691" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#60748a"><tspan x="1476" dy="0">D8</tspan></text>
+<text data-width="222" x="1626" y="1691" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1626" dy="0">Access and import audits</tspan></text>
+<polyline points="1450,1670 1100,1670" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1653" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Access event history</tspan></text>
+<polyline points="1100,1708 1450,1708" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="320" x="1275" y="1743" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="1275" dy="0">Access event record</tspan></text></svg>

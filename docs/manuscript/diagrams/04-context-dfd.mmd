@@ -1,0 +1,18 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#eaf2fa","primaryBorderColor":"#315b80","primaryTextColor":"#172b3a","lineColor":"#526779"},"flowchart":{"curve":"linear","nodeSpacing":30,"rankSpacing":58}}}%%
+flowchart LR
+    A["Administrator / COMELEC"]
+    S["Student voter"]
+    P(("0<br/>ANHS Vote"))
+    V["Public visitor"]
+    M["Email service"]
+    B["Solana Devnet"]
+    A -->|Roster, ballot, and election settings| P
+    P -->|Election status and audit reports| A
+    S -->|Registration, confirmation, code, and ballot| P
+    P -->|Access status, ballot, and receipt| S
+    V -->|Results request or receipt code| P
+    P -->|Permitted results and receipt lookup| V
+    P -->|Confirmation links and voting codes| M
+    M -->|Transport acceptance or failure| P
+    P -->|Election, credential, and vote instructions| B
+    B -->|Account data and transaction status| P

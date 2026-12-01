@@ -1,0 +1,11 @@
+Activity,Start week,End week,Phase
+"Scope and requirements","1","2","Planning"
+"Process, database and interface design","2","3","Design"
+"Increment 1: administration and ballot","3","5","Build"
+"Increment 2: accounts and voting access","5","7","Build"
+"Increment 3: voting, chain and recovery","7","9","Build"
+"Increment 4: results and reporting","9","10","Build"
+"Continuous testing and review","3","11","Test"
+"Acceptance and recovery exercises","10","11","Test"
+"Deployment and operator handover","12","12","Release"
+"Documentation and revisions","1","12","Documentation"

@@ -1,0 +1,8 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#eaf2fa","primaryBorderColor":"#315b80","primaryTextColor":"#172b3a","lineColor":"#526779"},"flowchart":{"htmlLabels":true,"curve":"linear","nodeSpacing":32,"rankSpacing":40}}}%%
+flowchart LR
+    I["<div style='width:240px;height:152px;text-align:left'><b>INPUT</b><br/>&bull; Eligible student records<br/>&bull; Positions and candidates<br/>&bull; Election settings and credentials<br/>&bull; Submitted ballot selections</div>"]
+    P["<div style='width:240px;height:152px;text-align:left'><b>PROCESS</b><br/>&bull; Validate voter access<br/>&bull; Review and submit ballots<br/>&bull; Record blockchain transactions<br/>&bull; Generate receipts and tallies</div>"]
+    O["<div style='width:240px;height:152px;text-align:left'><b>OUTPUT</b><br/>&bull; Recorded voting transactions<br/>&bull; Voting receipts<br/>&bull; Election results<br/>&bull; Participation and ledger reports</div>"]
+    I --> P --> O
+    classDef stage fill:#eaf2fa,stroke:#315b80,stroke-width:1.5px,color:#172b3a;
+    class I,P,O stage;

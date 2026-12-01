@@ -1,0 +1,86 @@
+flowchart LR
+    A["E1 Administrator / COMELEC"]
+    S["E2 Student Voter"]
+    V["E3 Public Visitor"]
+    M["E4 Email Service"]
+    B["E5 Solana Devnet"]
+    O["E6 System Operator"]
+    P1("1.0 Manage Identity and Voting Access")
+    P2("2.0 Manage Student Directory and Ballot")
+    P3("3.0 Manage Election Lifecycle")
+    P4("4.0 Process Ballot Submission")
+    P5("5.0 Provide Results and Verification")
+    D1[("D1 Administrator Records")]
+    D2[("D2 Student Identity Records")]
+    D3[("D3 Ballot Records")]
+    D4[("D4 Election Records")]
+    D5[("D5 Voting Access Records")]
+    D6[("D6 Submission Records")]
+    D7[("D7 Receipt Records")]
+    D8[("D8 Access and Import Audit Records")]
+    A -->|"Administrator Credentials and Access Requests"| P1
+    P1 -->|"Administrator Session and Access Report"| A
+    S -->|"Registration Details, Confirmation Token, and Access Requests"| P1
+    P1 -->|"Access Status and Voter Session"| S
+    P1 -->|"Confirmation and Voting Code Messages"| M
+    M -->|"Mail Transport Status"| P1
+    P1 -->|"Registration Window Queries"| B
+    B -->|"Election Registration Status"| P1
+    D1 -->|"Administrator Authentication Record"| P1
+    D2 -->|"Student Identity Record"| P1
+    P1 -->|"Account and Confirmation Updates"| D2
+    D4 -->|"Election Access Policy"| P1
+    P1 -->|"Election Access State"| D4
+    D5 -->|"Credential, Session, and Limit Records"| P1
+    P1 -->|"Credential, Session, and Limit Updates"| D5
+    D6 -->|"Student Submission State"| P1
+    D8 -->|"Access Event History"| P1
+    P1 -->|"Access Event Record"| D8
+    A -->|"Student Directory and Ballot Data"| P2
+    P2 -->|"Directory and Ballot Validation Report"| A
+    O -->|"Approved Email Pairings and Import Approval"| P2
+    P2 -->|"Pairing Import Report"| O
+    D2 -->|"Student Directory Records"| P2
+    P2 -->|"Student Directory Updates"| D2
+    D3 -->|"Position and Candidate Records"| P2
+    P2 -->|"Position and Candidate Updates"| D3
+    D4 -->|"Election Publication Lock"| P2
+    P2 -->|"Pairing Import Audit Record"| D8
+    A -->|"Election Configuration and Lifecycle Requests"| P3
+    P3 -->|"Election Lifecycle Report"| A
+    P3 -->|"Election Setup and Status Instructions"| B
+    B -->|"Election Account and Transaction Status"| P3
+    D2 -->|"Student Eligibility Summary"| P3
+    P3 -->|"New Election Participation Reset"| D2
+    D3 -->|"Publication Ballot Records"| P3
+    D4 -->|"Election Configuration and Archive"| P3
+    P3 -->|"Election Configuration, Status, and Archive Updates"| D4
+    D5 -->|"Eligible Credential Records"| P3
+    P3 -->|"New Election Session Reset"| D5
+    P3 -->|"New Election Access Event"| D8
+    S -->|"Voter Session and Ballot Selections"| P4
+    P4 -->|"Ballot, Submission Status, and Receipt"| S
+    P4 -->|"Vote Transactions and Recovery Queries"| B
+    B -->|"Vote Records and Transaction Status"| P4
+    D2 -->|"Student Eligibility and Participation Summary"| P4
+    P4 -->|"Student Participation Summary Update"| D2
+    D3 -->|"Published Position and Candidate Records"| P4
+    D4 -->|"Election State and Publication Map"| P4
+    D5 -->|"Voter Credential and Session Records"| P4
+    P4 -->|"Consumed Credential Record"| D5
+    D6 -->|"Submission and Batch Recovery Records"| P4
+    P4 -->|"Submission, Participation, and Batch Updates"| D6
+    D7 -->|"Existing Receipt Record"| P4
+    P4 -->|"Receipt and Transaction Records"| D7
+    A -->|"Results and Audit Requests"| P5
+    P5 -->|"Results and Audit Report"| A
+    V -->|"Election, Results, and Receipt Requests"| P5
+    P5 -->|"Public Election Information and Receipt Status"| V
+    P5 -->|"Results and Signature Queries"| B
+    B -->|"Election Tallies and Signature Status"| P5
+    D2 -->|"Directory and Participation Counts"| P5
+    D3 -->|"Ballot Summary"| P5
+    D4 -->|"Election Configuration and Archived Results"| P5
+    P5 -->|"Synchronized Election Status"| D4
+    D5 -->|"Credential Issue and Usage Summary"| P5
+    D7 -->|"Receipt and Transaction Evidence"| P5

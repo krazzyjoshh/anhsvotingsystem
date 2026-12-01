@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1800" height="1120" fill="white"/>
+<text data-width="1704" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1704" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">Gantt chart — Proposed 12-week development schedule</tspan></text>
+<text data-width="1704" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Relative weeks; no historical dates, completion percentages or actual staffing are implied.</tspan></text>
+<path d="M48 154H1752" stroke="#dbe4ed"/>
+<text data-width="500" x="60" y="225" text-anchor="start" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#203349"><tspan x="60" dy="0">Activity</tspan></text>
+<text data-width="90" x="645" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="645" dy="0">W1</tspan></text>
+<path d="M600 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="735" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="735" dy="0">W2</tspan></text>
+<path d="M690 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="825" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="825" dy="0">W3</tspan></text>
+<path d="M780 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="915" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="915" dy="0">W4</tspan></text>
+<path d="M870 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1005" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1005" dy="0">W5</tspan></text>
+<path d="M960 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1095" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1095" dy="0">W6</tspan></text>
+<path d="M1050 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1185" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1185" dy="0">W7</tspan></text>
+<path d="M1140 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1275" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1275" dy="0">W8</tspan></text>
+<path d="M1230 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1365" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1365" dy="0">W9</tspan></text>
+<path d="M1320 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1455" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1455" dy="0">W10</tspan></text>
+<path d="M1410 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1545" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1545" dy="0">W11</tspan></text>
+<path d="M1500 250V920" stroke="#e2e8ef"/>
+<text data-width="90" x="1635" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#203349"><tspan x="1635" dy="0">W12</tspan></text>
+<path d="M1590 250V920" stroke="#e2e8ef"/>
+<rect x="50" y="270" width="1650" height="65" fill="white"/>
+<text data-width="510" x="65" y="309" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Scope and requirements</tspan></text>
+<rect x="605" y="284" width="170" height="36" rx="5" fill="#5680b2"/>
+<rect x="50" y="335" width="1650" height="65" fill="#f5f8fb"/>
+<text data-width="510" x="65" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Process, database and interface design</tspan></text>
+<rect x="695" y="349" width="170" height="36" rx="5" fill="#8d79bd"/>
+<rect x="50" y="400" width="1650" height="65" fill="white"/>
+<text data-width="510" x="65" y="439" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Increment 1: administration and ballot</tspan></text>
+<rect x="785" y="414" width="260" height="36" rx="5" fill="#4d96a7"/>
+<rect x="50" y="465" width="1650" height="65" fill="#f5f8fb"/>
+<text data-width="510" x="65" y="504" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Increment 2: accounts and voting access</tspan></text>
+<rect x="965" y="479" width="260" height="36" rx="5" fill="#4d96a7"/>
+<rect x="50" y="530" width="1650" height="65" fill="white"/>
+<text data-width="510" x="65" y="569" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Increment 3: voting, chain and recovery</tspan></text>
+<rect x="1145" y="544" width="260" height="36" rx="5" fill="#4d96a7"/>
+<rect x="50" y="595" width="1650" height="65" fill="#f5f8fb"/>
+<text data-width="510" x="65" y="634" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Increment 4: results and reporting</tspan></text>
+<rect x="1325" y="609" width="170" height="36" rx="5" fill="#4d96a7"/>
+<rect x="50" y="660" width="1650" height="65" fill="white"/>
+<text data-width="510" x="65" y="699" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Continuous testing and review</tspan></text>
+<rect x="785" y="674" width="800" height="36" rx="5" fill="#69a380"/>
+<rect x="50" y="725" width="1650" height="65" fill="#f5f8fb"/>
+<text data-width="510" x="65" y="764" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Acceptance and recovery exercises</tspan></text>
+<rect x="1415" y="739" width="170" height="36" rx="5" fill="#69a380"/>
+<rect x="50" y="790" width="1650" height="65" fill="white"/>
+<text data-width="510" x="65" y="829" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Deployment and operator handover</tspan></text>
+<rect x="1595" y="804" width="80" height="36" rx="5" fill="#d39b46"/>
+<rect x="50" y="855" width="1650" height="65" fill="#f5f8fb"/>
+<text data-width="510" x="65" y="894" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="65" dy="0">Documentation and revisions</tspan></text>
+<rect x="605" y="869" width="1070" height="36" rx="5" fill="#9daab8"/>
+<text data-width="1650" x="60" y="980" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#60748a"><tspan x="60" dy="0">Milestones: W5 admin and ballot review  •  W7 access review  •  W9 vote-recovery review  •  W11 acceptance  •  W12 handover</tspan></text>
+<text data-width="1650" x="60" y="1030" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#60748a"><tspan x="60" dy="0">Each increment includes design refinement, implementation, tests and review. Testing overlaps development; releases depend on accepted results.</tspan></text></svg>

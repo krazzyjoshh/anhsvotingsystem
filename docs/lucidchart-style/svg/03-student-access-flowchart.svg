@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1610" viewBox="0 0 1400 1610"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1400" height="1610" fill="white"/>
+<text data-width="1304" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1304" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">System flowchart — Student access</tspan></text>
+<text data-width="1304" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Email mode is the default for new elections; legacy elections may retain printed voting codes.</tspan></text>
+<path d="M48 154H1352" stroke="#dbe4ed"/>
+<rect x="420" y="205" width="480" height="92" rx="46" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="257.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Start: obtain an election voting code</tspan></text>
+<polyline points="660,297 660,350" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="660,350 900,396 660,442 420,396" fill="#fff5dd" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="268.8" x="660" y="402.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Email access mode?</tspan></text>
+<polyline points="660,442 660,495" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="60" x="710" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="710" dy="0">Yes</tspan></text>
+<rect x="420" y="495" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="533.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Register using school identity and approved</tspan><tspan x="660" dy="27">email</tspan></text>
+<polyline points="660,587 660,640" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="660,640 900,686 660,732 420,686" fill="#fff5dd" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="268.8" x="660" y="678.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Eligible and registration</tspan><tspan x="660" dy="27">permitted?</tspan></text>
+<polyline points="660,732 660,785" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="60" x="710" y="760" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="710" dy="0">Yes</tspan></text>
+<rect x="420" y="785" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="837.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Confirm the single-use email verification link</tspan></text>
+<polyline points="660,877 660,930" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="440,930 900,930 880,1022 420,1022" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="982.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Receive election-specific voting code</tspan></text>
+<polyline points="660,1022 660,1075" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="420" y="1075" width="480" height="92" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1127.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Enter code while the election is open</tspan></text>
+<polyline points="660,1167 660,1220" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polygon points="660,1220 900,1266 660,1312 420,1266" fill="#fff5dd" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="268.8" x="660" y="1258.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Valid, unused code and</tspan><tspan x="660" dy="27">active student?</tspan></text>
+<polyline points="660,1312 660,1365" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="60" x="710" y="1340" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="710" dy="0">Yes</tspan></text>
+<rect x="420" y="1365" width="480" height="92" rx="46" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="440" x="660" y="1417.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="660" dy="0">Create voter session; continue to ballot</tspan></text>
+<rect x="1030" y="644" width="320" height="84" rx="42" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="280" x="1190" y="679.61" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1190" dy="0">Show access status; contact</tspan><tspan x="1190" dy="24.3">administrator</tspan></text>
+<polyline points="900,686 1030,686" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="80" x="962" y="671" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="962" dy="0">No</tspan></text>
+<rect x="1030" y="1224" width="320" height="84" rx="42" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="280" x="1190" y="1259.61" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#203349"><tspan x="1190" dy="0">Show access error; retry when</tspan><tspan x="1190" dy="24.3">eligible</tspan></text>
+<polyline points="900,1266 1030,1266" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="80" x="962" y="1251" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="962" dy="0">No</tspan></text>
+<polygon points="75,347 330,347 310,445 55,445" fill="#edf8f2" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="235" x="192.5" y="389.255" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="192.5" dy="0">Receive assigned legacy</tspan><tspan x="192.5" dy="25.650000000000002">printed code</tspan></text>
+<polyline points="420,396 330,396" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="70" x="373" y="373" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="373" dy="0">No</tspan></text>
+<polyline points="192,445 192,1121 420,1121" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="120" x="115" y="975" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="115" dy="0">Legacy path</tspan></text></svg>

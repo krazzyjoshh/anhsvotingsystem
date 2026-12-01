@@ -1,0 +1,64 @@
+flowchart LR
+    V["E3 Public Visitor"]
+    S["E2 Student Voter"]
+    A["E1 Administrator / COMELEC"]
+    O["E6 System Operator"]
+    M["E4 Email Service"]
+    B["E5 Solana Devnet"]
+    S -->|"generalization"| V
+    A -->|"generalization"| V
+    subgraph SYS["ANHS Vote"]
+        U01(["UC01 Authenticate Administrator"])
+        U02(["UC02 Control Email Access"])
+        U03(["UC03 Register Student Account"])
+        U04(["UC04 Verify Student Email"])
+        U05(["UC05 Issue Voting Credential"])
+        U06(["UC06 Manage Student Directory"])
+        U07(["UC07 Import Approved Email Pairings"])
+        U08(["UC08 Manage Positions and Candidates"])
+        U09(["UC09 Publish Election"])
+        U10(["UC10 Open or Close Election"])
+        U11(["UC11 Archive and Prepare New Election"])
+        U12(["UC12 Open Voter Session"])
+        U13(["UC13 Review and Submit Ballot"])
+        U14(["UC14 Validate Ballot and Eligibility"])
+        U15(["UC15 Record Selected Votes"])
+        U16(["UC16 Recover Pending Submission"])
+        U17(["UC17 Issue Receipt"])
+        U18(["UC18 View Election Information and Results"])
+        U19(["UC19 Verify Receipt"])
+        U20(["UC20 Verify Ledger Consistency"])
+        U21(["UC21 Resend Confirmation or Voting Code"])
+    end
+    A --- U01
+    A --- U02
+    A --- U05
+    A --- U06
+    A --- U08
+    A --- U09
+    A --- U10
+    A --- U11
+    A --- U20
+    S --- U03
+    S --- U04
+    S --- U12
+    S --- U13
+    S --- U21
+    O --- U07
+    V --- U18
+    V --- U19
+    M --- U03
+    M --- U05
+    M --- U21
+    B --- U04
+    B --- U09
+    B --- U10
+    B --- U11
+    B --- U15
+    B --- U18
+    B --- U20
+    U04 -.->|"include"| U05
+    U13 -.->|"include"| U14
+    U13 -.->|"include"| U17
+    U15 -.->|"extend: one or more selections"| U13
+    U16 -.->|"extend: interrupted or uncertain submission"| U13

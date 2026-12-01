@@ -1,0 +1,35 @@
+flowchart LR
+    S["E2 Student Voter"]
+    B["E5 Solana Devnet"]
+    D2[("D2 Student Identity Records")]
+    D3[("D3 Ballot Records")]
+    D4[("D4 Election Records")]
+    D5[("D5 Voting Access Records")]
+    D6[("D6 Submission Records")]
+    D7[("D7 Receipt Records")]
+    P41("4.1 Validate Session, Election, and Ballot")
+    P42("4.2 Claim or Recover Submission")
+    P43("4.3 Submit and Reconcile Transaction Batches")
+    P44("4.4 Finalize Participation and Receipt")
+    P45("4.5 Return Ballot or Submission Outcome")
+    S -->|"Voter Session and Ballot Selections"| P41
+    P45 -->|"Ballot, Submission Status, and Receipt"| S
+    P43 -->|"Vote Transactions and Recovery Queries"| B
+    B -->|"Vote Records and Transaction Status"| P43
+    D2 -->|"Student Eligibility and Participation Summary"| P41
+    P44 -->|"Student Participation Summary Update"| D2
+    D3 -->|"Published Position and Candidate Records"| P41
+    D4 -->|"Election State and Publication Map"| P41
+    D5 -->|"Voter Credential and Session Records"| P41
+    P44 -->|"Consumed Credential Record"| D5
+    D6 -->|"Submission and Batch Recovery Records"| P42
+    P43 -->|"Submission, Participation, and Batch Updates"| D6
+    D7 -->|"Existing Receipt Record"| P42
+    P44 -->|"Receipt and Transaction Records"| D7
+    P41 -->|"Validated Ballot and Session"| P42
+    P41 -->|"Ballot and Validation Outcome"| P45
+    P42 -->|"Submission Lease and Original Ballot Fingerprint"| P43
+    P42 -->|"Recovered Receipt or Conflict"| P45
+    P43 -->|"Confirmed Batches or All Abstain Outcome"| P44
+    P43 -->|"Pending Submission and Recovery Status"| P45
+    P44 -->|"Completed Receipt"| P45

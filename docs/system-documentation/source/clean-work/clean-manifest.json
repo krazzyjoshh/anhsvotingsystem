@@ -1,0 +1,61 @@
+{
+  "images": [
+    {
+      "file": "01_Admin_Flowchart.png",
+      "width": 7917,
+      "height": 7150,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 17,
+      "geometryIssues": 0
+    },
+    {
+      "file": "02_Student_Flowchart.png",
+      "width": 7917,
+      "height": 6100,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 14,
+      "geometryIssues": 0
+    },
+    {
+      "file": "04_Use_Case_Admin_Student.png",
+      "width": 9083,
+      "height": 6166,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 14,
+      "geometryIssues": 0
+    },
+    {
+      "file": "05_DFD_Level_1.png",
+      "width": 9917,
+      "height": 8292,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 36,
+      "geometryIssues": 0
+    },
+    {
+      "file": "06_DFD_Level_2.png",
+      "width": 10283,
+      "height": 4625,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 17,
+      "geometryIssues": 0
+    },
+    {
+      "file": "07_DFD_Level_3.png",
+      "width": 8417,
+      "height": 3958,
+      "dpi": 300,
+      "minimumFontPt": 14,
+      "connectorCount": 10,
+      "geometryIssues": 0
+    }
+  ],
+  "dfdBoundaryFlows": 36,
+  "level2BoundaryFlows": 10,
+  "level3BoundaryFlows": 6
+}

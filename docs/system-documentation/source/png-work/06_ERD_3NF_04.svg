@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1870pt" height="1061pt" viewBox="0 0 1870 1061"><rect width="1870" height="1061" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">ERD | Proposed 3NF design | Sheet 4</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">Schema proposal; not applied to the running app. D1-D8 identify the same logical stores used in the DFDs.</tspan></text>
+<path d="M38 119 H1832" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="1013">Legend: PK = primary key; FK = foreign key; || = exactly one; circle + bar = zero or one; circle + crow foot = zero or many.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="1045">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="730" y="164" width="410" height="772" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M738 164H1132Q1140 164 1140 172V221H730V172Q730 164 738 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="935" y="190">students</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="935" y="210">D2 (copy)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="247">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="270">lrn : VARCHAR(12)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="293">first_name : VARCHAR(100)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="316">given_name : VARCHAR(100)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="339">last_name : VARCHAR(100)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="362">FK section_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="385">sex : VARCHAR(6)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="408">active : BOOLEAN</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="431">approved_email : VARCHAR(254)</tspan></text>
+<rect x="1422" y="164" width="410" height="228" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M1430 164H1824Q1832 164 1832 172V221H1422V172Q1422 164 1430 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1627" y="190">student_accounts</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="1627" y="210">D2</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="247">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="270">FK student_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="293">email : VARCHAR(254)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="316">password_hash : VARCHAR(60)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="339">verified_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="362">created_at : BIGINT</tspan></text>
+<polyline points="1140,278 1422,278" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1148 271L1148 285" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1158 271L1158 285" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1414 285L1414 271" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="1400" cy="278" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1281" y="234">student_id</tspan></text>
+<rect x="38" y="436" width="410" height="159" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M46 436H440Q448 436 448 444V493H38V444Q38 436 46 436" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="243" y="462">school_sections</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="243" y="482">D2</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="519">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="542">grade : SMALLINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="565">name : VARCHAR(100)</tspan></text>
+<polyline points="448,515.5 730,515.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M456 508.5L456 522.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M466 508.5L466 522.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M730 522.5L717 515.5L730 508.5 M730 515.5L717 515.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="707" cy="515.5" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="589" y="471.5">section_id</tspan></text>
+<rect x="1422" y="639" width="410" height="297" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M1430 639H1824Q1832 639 1832 647V696H1422V647Q1422 639 1430 639" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="1627" y="665">voting_credentials</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="1627" y="685">D5 (copy)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="722">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="745">FK student_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="768">FK election_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="791">code_hash : CHAR(64)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="814">chain_hash : CHAR(64)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="837">created_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="860">expires_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="883">used_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="1434" y="906">delivery_status : VARCHAR(7)</tspan></text>
+<polyline points="1140,787.5 1422,787.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1148 780.5L1148 794.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1158 780.5L1158 794.5" stroke="#425c70" stroke-width="1.8"/>
+<path d="M1422 794.5L1409 787.5L1422 780.5 M1422 787.5L1409 787.5" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="1399" cy="787.5" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="1281" y="743.5">student_id</tspan></text></svg>

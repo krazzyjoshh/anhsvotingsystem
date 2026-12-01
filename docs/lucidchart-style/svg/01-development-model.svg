@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="870" viewBox="0 0 1600 870"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1600" height="870" fill="white"/>
+<text data-width="1504" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1504" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">Software development model</tspan></text>
+<text data-width="1504" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Proposed iterative and incremental model • Confirm against the approved research methodology.</tspan></text>
+<path d="M48 154H1552" stroke="#dbe4ed"/>
+<rect x="70" y="240" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="260" y="321.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="260" dy="0"></tspan></text>
+<text data-width="340" x="260" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="260" dy="0">01  Requirements</tspan></text>
+<text data-width="340" x="260" y="330.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="260" dy="0">Eligibility, election rules,</tspan><tspan x="260" dy="25.650000000000002">users and acceptance criteria</tspan></text>
+<rect x="610" y="240" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="800" y="321.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="800" dy="0"></tspan></text>
+<text data-width="340" x="800" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="800" dy="0">02  Design</tspan></text>
+<text data-width="340" x="800" y="330.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="800" dy="0">Interfaces, data model,</tspan><tspan x="800" dy="25.650000000000002">API and blockchain boundary</tspan></text>
+<rect x="1150" y="240" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="1340" y="321.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="1340" dy="0"></tspan></text>
+<text data-width="340" x="1340" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="1340" dy="0">03  Implement</tspan></text>
+<text data-width="340" x="1340" y="330.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="1340" dy="0">Build one usable increment</tspan><tspan x="1340" dy="25.650000000000002">of the election system</tspan></text>
+<rect x="70" y="540" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="260" y="621.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="260" dy="0"></tspan></text>
+<text data-width="340" x="260" y="587" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="260" dy="0">06  Operate and improve</tspan></text>
+<text data-width="340" x="260" y="630.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="260" dy="0">Monitor, maintain, back up</tspan><tspan x="260" dy="25.650000000000002">and refine the next increment</tspan></text>
+<rect x="610" y="540" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="800" y="621.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="800" dy="0"></tspan></text>
+<text data-width="340" x="800" y="587" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="800" dy="0">05  Review and release</tspan></text>
+<text data-width="340" x="800" y="630.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="800" dy="0">Review with school users;</tspan><tspan x="800" dy="25.650000000000002">deploy an accepted increment</tspan></text>
+<rect x="1150" y="540" width="380" height="150" rx="10" fill="#edf5ff" stroke="#5680b2" stroke-width="1.6"/>
+<text data-width="340" x="1340" y="621.72" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#203349"><tspan x="1340" dy="0"></tspan></text>
+<text data-width="340" x="1340" y="587" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203349"><tspan x="1340" dy="0">04  Test</tspan></text>
+<text data-width="340" x="1340" y="630.175" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#203349"><tspan x="1340" dy="0">Check access, vote recovery,</tspan><tspan x="1340" dy="25.650000000000002">receipts and result behavior</tspan></text>
+<polyline points="450,315 610,315" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="990,315 1150,315" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1340,390 1340,540" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="1150,615 990,615" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="610,615 450,615" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="260,540 260,450 35,450 35,200 260,200 260,240" fill="none" stroke="#657c92" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text data-width="185" x="137.5" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#60748a"><tspan x="137.5" dy="0">Next iteration</tspan></text>
+<text data-width="1460" x="800" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#203349"><tspan x="800" dy="0">Suggested increments: 1  Administration and ballot   →   2  Verified access   →   3  Voting and recovery   →   4  Results and reporting</tspan></text></svg>

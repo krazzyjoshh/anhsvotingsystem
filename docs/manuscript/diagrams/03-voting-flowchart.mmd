@@ -1,0 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#eaf2fa","primaryBorderColor":"#315b80","primaryTextColor":"#172b3a","lineColor":"#526779"},"flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":16,"padding":6,"wrappingWidth":260}}}%%
+flowchart TB
+    S([Start]) --> C["Enter issued voting code"]
+    C --> V{"Valid access and<br/>election open?"}
+    V -->|No| X["Display access message"]
+    X --> C
+    V -->|Yes| B["Select and review ballot"]
+    B --> R["Confirm and submit ballot"]
+    R --> T["Validate and process submission"]
+    T --> N{"Submission<br/>complete?"}
+    N -->|No| W["Retain pending state<br/>Resume original submission"]
+    W --> T
+    N -->|Yes| G["Consume credential and save receipt"]
+    G --> E(["Display receipt / End"])

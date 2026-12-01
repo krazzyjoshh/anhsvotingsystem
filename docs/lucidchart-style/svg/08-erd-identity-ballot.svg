@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#657c92"/></marker></defs><rect width="1800" height="1240" fill="white"/>
+<text data-width="1704" x="48" y="40" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#60748a"><tspan x="48" dy="0">ANHS VOTE  /  SYSTEM DOCUMENTATION</tspan></text>
+<text data-width="1704" x="48" y="83" text-anchor="start" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#203349"><tspan x="48" dy="0">Entity relationship diagram — Identity and ballot</tspan></text>
+<text data-width="1704" x="48" y="122" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="48" dy="0">Physical schema • PK = primary key; FK = foreign key; UQ = single-column unique; ? = nullable. Crow’s foot = many; circle = optional.</tspan></text>
+<path d="M48 154H1752" stroke="#dbe4ed"/>
+<rect x="50" y="220" width="460" height="437" rx="7" fill="white" stroke="#5680b2" stroke-width="1.6"/><path d="M57 220H503Q510 220 510 227V294H50V227Q50 220 57 220" fill="#edf5ff"/>
+<text data-width="424" x="68" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#203349"><tspan x="68" dy="0">students</tspan></text>
+<text data-width="424" x="68" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="68" dy="0">IMPLEMENTED SQLITE TABLE</tspan></text>
+<text data-width="66" x="62" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0">PK</tspan></text>
+<text data-width="280" x="132" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">id</tspan></text>
+<text data-width="80" x="419" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">INTEGER</tspan></text>
+<rect x="51" y="324" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0">UQ</tspan></text>
+<text data-width="280" x="132" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">lrn</tspan></text>
+<text data-width="80" x="419" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<text data-width="66" x="62" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">last_name</tspan></text>
+<text data-width="80" x="419" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<rect x="51" y="382" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">first_name</tspan></text>
+<text data-width="80" x="419" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<text data-width="66" x="62" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">given_name</tspan></text>
+<text data-width="80" x="419" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT ?</tspan></text>
+<rect x="51" y="440" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">grade</tspan></text>
+<text data-width="80" x="419" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<text data-width="66" x="62" y="490" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="490" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">section</tspan></text>
+<text data-width="80" x="419" y="490" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<rect x="51" y="498" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="519" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="519" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">sex</tspan></text>
+<text data-width="80" x="419" y="519" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<text data-width="66" x="62" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">active</tspan></text>
+<text data-width="80" x="419" y="548" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">INTEGER</tspan></text>
+<rect x="51" y="556" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="577" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="577" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">has_voted</tspan></text>
+<text data-width="80" x="419" y="577" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">INTEGER</tspan></text>
+<text data-width="66" x="62" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">voted_at</tspan></text>
+<text data-width="80" x="419" y="606" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT ?</tspan></text>
+<rect x="51" y="614" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="635" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="635" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">approved_email</tspan></text>
+<text data-width="80" x="419" y="635" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT ?</tspan></text>
+<rect x="670" y="220" width="460" height="263" rx="7" fill="white" stroke="#5680b2" stroke-width="1.6"/><path d="M677 220H1123Q1130 220 1130 227V294H670V227Q670 220 677 220" fill="#edf5ff"/>
+<text data-width="424" x="688" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#203349"><tspan x="688" dy="0">student_accounts</tspan></text>
+<text data-width="424" x="688" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="688" dy="0">IMPLEMENTED SQLITE TABLE</tspan></text>
+<text data-width="66" x="682" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">PK</tspan></text>
+<text data-width="280" x="752" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">id</tspan></text>
+<text data-width="80" x="1039" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER</tspan></text>
+<rect x="671" y="324" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">FK/UQ</tspan></text>
+<text data-width="280" x="752" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">student_id</tspan></text>
+<text data-width="80" x="1039" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER</tspan></text>
+<text data-width="66" x="682" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">UQ</tspan></text>
+<text data-width="280" x="752" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">email</tspan></text>
+<text data-width="80" x="1039" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT</tspan></text>
+<rect x="671" y="382" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">password_hash</tspan></text>
+<text data-width="80" x="1039" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT</tspan></text>
+<text data-width="66" x="682" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">verified_at</tspan></text>
+<text data-width="80" x="1039" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER ?</tspan></text>
+<rect x="671" y="440" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">created_at</tspan></text>
+<text data-width="80" x="1039" y="461" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER</tspan></text>
+<rect x="1290" y="220" width="460" height="234" rx="7" fill="white" stroke="#5680b2" stroke-width="1.6"/><path d="M1297 220H1743Q1750 220 1750 227V294H1290V227Q1290 220 1297 220" fill="#edf5ff"/>
+<text data-width="424" x="1308" y="250" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#203349"><tspan x="1308" dy="0">email_confirmations</tspan></text>
+<text data-width="424" x="1308" y="276" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1308" dy="0">IMPLEMENTED SQLITE TABLE</tspan></text>
+<text data-width="66" x="1302" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="1302" dy="0">PK</tspan></text>
+<text data-width="280" x="1372" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="1372" dy="0">id</tspan></text>
+<text data-width="80" x="1659" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1659" dy="0">INTEGER</tspan></text>
+<rect x="1291" y="324" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="1302" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="1302" dy="0">FK</tspan></text>
+<text data-width="280" x="1372" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="1372" dy="0">account_id</tspan></text>
+<text data-width="80" x="1659" y="345" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1659" dy="0">INTEGER</tspan></text>
+<text data-width="66" x="1302" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="1302" dy="0">UQ</tspan></text>
+<text data-width="280" x="1372" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="1372" dy="0">token_hash</tspan></text>
+<text data-width="80" x="1659" y="374" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1659" dy="0">TEXT</tspan></text>
+<rect x="1291" y="382" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="1302" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="1302" dy="0"></tspan></text>
+<text data-width="280" x="1372" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="1372" dy="0">expires_at</tspan></text>
+<text data-width="80" x="1659" y="403" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1659" dy="0">INTEGER</tspan></text>
+<text data-width="66" x="1302" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="1302" dy="0"></tspan></text>
+<text data-width="280" x="1372" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="1372" dy="0">consumed_at</tspan></text>
+<text data-width="80" x="1659" y="432" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1659" dy="0">INTEGER ?</tspan></text>
+<rect x="50" y="900" width="460" height="176" rx="7" fill="white" stroke="#5680b2" stroke-width="1.6"/><path d="M57 900H503Q510 900 510 907V974H50V907Q50 900 57 900" fill="#edf5ff"/>
+<text data-width="424" x="68" y="930" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#203349"><tspan x="68" dy="0">positions</tspan></text>
+<text data-width="424" x="68" y="956" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="68" dy="0">IMPLEMENTED SQLITE TABLE</tspan></text>
+<text data-width="66" x="62" y="996" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0">PK</tspan></text>
+<text data-width="280" x="132" y="996" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">id</tspan></text>
+<text data-width="80" x="419" y="996" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">INTEGER</tspan></text>
+<rect x="51" y="1004" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="62" y="1025" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="1025" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">name</tspan></text>
+<text data-width="80" x="419" y="1025" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">TEXT</tspan></text>
+<text data-width="66" x="62" y="1054" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="62" dy="0"></tspan></text>
+<text data-width="280" x="132" y="1054" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="132" dy="0">sort_order</tspan></text>
+<text data-width="80" x="419" y="1054" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="419" dy="0">INTEGER</tspan></text>
+<rect x="670" y="820" width="460" height="321" rx="7" fill="white" stroke="#5680b2" stroke-width="1.6"/><path d="M677 820H1123Q1130 820 1130 827V894H670V827Q670 820 677 820" fill="#edf5ff"/>
+<text data-width="424" x="688" y="850" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#203349"><tspan x="688" dy="0">candidates</tspan></text>
+<text data-width="424" x="688" y="876" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="688" dy="0">IMPLEMENTED SQLITE TABLE</tspan></text>
+<text data-width="66" x="682" y="916" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">PK</tspan></text>
+<text data-width="280" x="752" y="916" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">id</tspan></text>
+<text data-width="80" x="1039" y="916" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER</tspan></text>
+<rect x="671" y="924" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="945" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="945" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">full_name</tspan></text>
+<text data-width="80" x="1039" y="945" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT</tspan></text>
+<text data-width="66" x="682" y="974" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">FK</tspan></text>
+<text data-width="280" x="752" y="974" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">position_id</tspan></text>
+<text data-width="80" x="1039" y="974" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER</tspan></text>
+<rect x="671" y="982" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="1003" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="1003" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">partylist</tspan></text>
+<text data-width="80" x="1039" y="1003" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT ?</tspan></text>
+<text data-width="66" x="682" y="1032" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="1032" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">grade</tspan></text>
+<text data-width="80" x="1039" y="1032" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT ?</tspan></text>
+<rect x="671" y="1040" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">section</tspan></text>
+<text data-width="80" x="1039" y="1061" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT ?</tspan></text>
+<text data-width="66" x="682" y="1090" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0"></tspan></text>
+<text data-width="280" x="752" y="1090" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">photo_url</tspan></text>
+<text data-width="80" x="1039" y="1090" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">TEXT ?</tspan></text>
+<rect x="671" y="1098" width="458" height="29" fill="#f8fafc"/>
+<text data-width="66" x="682" y="1119" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#60748a"><tspan x="682" dy="0">FK</tspan></text>
+<text data-width="280" x="752" y="1119" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#203349"><tspan x="752" dy="0">student_id</tspan></text>
+<text data-width="80" x="1039" y="1119" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#60748a"><tspan x="1039" dy="0">INTEGER ?</tspan></text>
+<polyline points="510,295 670,295" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="518,287 518,303" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="528,287 528,303" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="662,303 662,287" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<circle cx="644" cy="295" r="5" fill="white" stroke="#657c92" stroke-width="1.6"/>
+<polyline points="1130,295 1290,295" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="1138,287 1138,303" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="1148,287 1148,303" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="1290,303 1274,295" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="1290,287 1274,295" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="1290,295 1274,295" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<circle cx="1264" cy="295" r="5" fill="white" stroke="#657c92" stroke-width="1.6"/>
+<polyline points="510,450 580,450 580,900 670,900" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="518,442 518,458" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<circle cx="536" cy="450" r="5" fill="white" stroke="#657c92" stroke-width="1.6"/>
+<polyline points="662,908 662,892" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<circle cx="644" cy="900" r="5" fill="white" stroke="#657c92" stroke-width="1.6"/>
+<polyline points="510,975 670,975" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="518,967 518,983" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="528,967 528,983" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="670,983 654,975" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="670,967 654,975" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<polyline points="670,975 654,975" fill="none" stroke="#657c92" stroke-width="1.7"/>
+<circle cx="644" cy="975" r="5" fill="white" stroke="#657c92" stroke-width="1.6"/>
+<text data-width="1700" x="50" y="1170" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#60748a"><tspan x="50" dy="0">student_accounts.student_id and candidates.student_id are unique. Candidate → student is optional; candidate → position is required.</tspan></text></svg>

@@ -1,0 +1,28 @@
+gantt
+    title ANHS Vote assumed SDLC baseline
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    todayMarker off
+    section Planning
+    T01 Define election scope and feasibility (Project Lead) :T01, 2026-08-01, 7d
+    T02 Prepare project plan and risk register (Project Lead) :T02, after T01, 7d
+    section Analysis
+    T03 Analyze roster, actors, access, and election rules (Systems Analyst) :T03, after T02, 7d
+    T04 Specify requirements, privacy, and recovery cases (Systems Analyst) :T04, after T03, 7d
+    section Design
+    T05 Design process models and database (Systems Analyst / Developer) :T05, after T04, 7d
+    T06 Design interface, API, and blockchain boundary (UI Designer / Developer) :T06, after T05, 7d
+    section Development
+    T07 Implement administrator, roster, and ballot modules (Developer) :T07, after T06, 14d
+    T08 Implement accounts, verification, and access activation (Developer) :T08, after T07, 14d
+    T09 Implement publication, voting, receipts, and recovery (Developer) :T09, after T08, 14d
+    T10 Implement results, ledger, PDF, and deployment scripts (Developer) :T10, after T09, 7d
+    section Testing
+    T11 Execute automated and integration checks (QA Tester / Developer) :T11, after T10, 7d
+    T12 Conduct proposed school acceptance and recovery exercises (QA Tester / COMELEC) :T12, after T11, 7d
+    section Deployment
+    T13 Prepare persistent hosting, backup, migration, and SMTP (System Operator) :T13, after T12, 7d
+    T14 Conduct proposed pilot and operator handover (System Operator / COMELEC) :T14, after T13, 7d
+    section Maintenance
+    T15 Monitor pilot, fix defects, and check recovery (Developer / System Operator) :T15, after T14, 14d
+    T16 Finalize documentation and maintenance handover (Project Lead / System Operator) :T16, after T15, 4d

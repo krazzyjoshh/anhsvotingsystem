@@ -1,0 +1,32 @@
+flowchart LR
+    A["E1 Administrator / COMELEC"]
+    B["E5 Solana Devnet"]
+    D2[("D2 Student Identity Records")]
+    D3[("D3 Ballot Records")]
+    D4[("D4 Election Records")]
+    D5[("D5 Voting Access Records")]
+    D8[("D8 Access and Import Audit Records")]
+    P31("3.1 Validate Configuration and Lifecycle Preconditions")
+    P32("3.2 Submit Setup and Status Instructions")
+    P33("3.3 Verify Chain State and Publication Recovery")
+    P34("3.4 Save Lifecycle State and Archive Closed Election")
+    P35("3.5 Return Lifecycle Outcome")
+    A -->|"Election Configuration and Lifecycle Requests"| P31
+    P35 -->|"Election Lifecycle Report"| A
+    P32 -->|"Election Setup and Status Instructions"| B
+    B -->|"Election Account and Transaction Status"| P33
+    D2 -->|"Student Eligibility Summary"| P31
+    P34 -->|"New Election Participation Reset"| D2
+    D3 -->|"Publication Ballot Records"| P31
+    D4 -->|"Election Configuration and Archive"| P31
+    P34 -->|"Election Configuration, Status, and Archive Updates"| D4
+    D5 -->|"Eligible Credential Records"| P31
+    P34 -->|"New Election Session Reset"| D5
+    P34 -->|"New Election Access Event"| D8
+    P31 -->|"Validated Publication and Status Plan"| P32
+    P32 -->|"Transaction Reference and Publication Plan"| P33
+    P33 -->|"Incomplete Publication Plan"| P32
+    P33 -->|"Verified Election State and Final Tallies"| P34
+    P31 -->|"Validated Metadata and New Election Request"| P34
+    P34 -->|"Saved Lifecycle Outcome"| P35
+    P31 -->|"Lifecycle Validation Findings"| P35

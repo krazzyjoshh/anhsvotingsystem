@@ -1,0 +1,185 @@
+erDiagram
+    access_events {
+        bigint id PK "D8 required"
+        bigint election_id FK "D8 nullable"
+        bigint admin_id FK "D8 nullable"
+        boolean enabled "D8 required"
+        text reason "D8 required"
+        varchar source "D8 required"
+        bigint created_at "D8 required"
+    }
+    admins {
+        bigint id PK "D1 required"
+        varchar email UK "D1 required"
+        varchar password_hash "D1 required"
+    }
+    archived_results {
+        bigint candidate_id PK,FK "D4 required"
+        bigint vote_count "D4 required"
+        bigint captured_at "D4 required"
+    }
+    candidates {
+        bigint id PK "D3 required"
+        bigint student_id FK "D3 required"
+        bigint position_id FK "D3 required"
+        varchar partylist "D3 nullable"
+        text photo_url "D3 nullable"
+    }
+    credential_sessions {
+        bigint token_id PK,FK "D5 required"
+        varchar session_id UK "D5 required"
+        bigint expires_at "D5 required"
+    }
+    election_runtime {
+        bigint election_id PK,FK "D4 required"
+        boolean publishing "D4 required"
+        boolean opening "D4 required"
+        integer expected_token_count "D4 nullable"
+        text publishing_error "D4 nullable"
+    }
+    elections {
+        bigint election_id PK "D4 required"
+        varchar title "D4 required"
+        varchar school_year "D4 required"
+        bigint period_start "D4 nullable"
+        bigint period_end "D4 nullable"
+        text announcement "D4 nullable"
+        varchar election_address UK "D4 nullable"
+        varchar status "D4 required"
+        varchar access_mode "D4 required"
+        boolean email_access_active "D4 required"
+        bigint archived_at "D4 nullable"
+    }
+    email_confirmations {
+        bigint id PK "D2 required"
+        bigint account_id FK "D2 required"
+        char token_hash UK "D2 required"
+        bigint expires_at "D2 required"
+        bigint consumed_at "D2 nullable"
+    }
+    legacy_codes {
+        bigint credential_id PK,FK "D5 required"
+        char code UK "D5 required"
+    }
+    pairing_imports {
+        bigint id PK "D8 required"
+        char csv_sha256 "D8 required"
+        char approved_report_sha256 "D8 required"
+        integer imported_count "D8 required"
+        integer updated_count "D8 required"
+        varchar actor "D8 required"
+        bigint created_at "D8 required"
+    }
+    positions {
+        bigint id PK "D3 required"
+        bigint election_id FK "D3 required"
+        varchar name "D3 required"
+        integer sort_order "D3 required"
+    }
+    published_candidates {
+        bigint candidate_id PK,FK "D3 required"
+        integer chain_index "D3 required"
+    }
+    published_positions {
+        bigint position_id PK,FK "D3 required"
+        integer chain_index "D3 required"
+    }
+    rate_limits {
+        text bucket PK "D5 required"
+        integer attempts "D5 required"
+        bigint expires_at "D5 required"
+    }
+    receipt_transactions {
+        bigint receipt_id PK,FK "D7 required"
+        varchar signature PK,FK "D7 required"
+    }
+    receipts {
+        bigint id PK "D7 required"
+        char receipt_code UK "D7 required"
+        bigint election_id FK "D7 required"
+        char token_hash "D7 required"
+        varchar kind "D7 required"
+        bigint created_at "D7 required"
+    }
+    registered_credentials {
+        bigint credential_id PK,FK "D5 required"
+        bigint registered_at "D5 required"
+    }
+    school_sections {
+        bigint id PK "D2 required"
+        smallint grade "D2 required"
+        varchar name "D2 required"
+    }
+    student_accounts {
+        bigint id PK "D2 required"
+        bigint student_id FK,UK "D2 required"
+        varchar email UK "D2 required"
+        varchar password_hash "D2 required"
+        bigint verified_at "D2 nullable"
+        bigint created_at "D2 required"
+    }
+    students {
+        bigint id PK "D2 required"
+        varchar lrn UK "D2 required"
+        varchar first_name "D2 required"
+        varchar given_name "D2 nullable"
+        varchar last_name "D2 required"
+        bigint section_id FK "D2 required"
+        varchar sex "D2 required"
+        boolean active "D2 required"
+        varchar approved_email UK "D2 nullable"
+    }
+    submission_batches {
+        bigint submission_id PK,FK "D6 required"
+        integer batch_index PK "D6 required"
+        varchar signature UK "D6 required"
+        bigint last_valid_block_height "D6 required"
+        varchar state "D6 required"
+    }
+    vote_participation {
+        bigint submission_id PK,FK "D6 required"
+        bigint position_id PK,FK "D6 required"
+    }
+    vote_submissions {
+        bigint submission_id PK "D6 required"
+        bigint credential_id FK,UK "D6 required"
+        char ballot_hash "D6 required"
+        varchar state "D6 required"
+        varchar lease_owner "D6 nullable"
+        bigint lease_until "D6 required"
+    }
+    voting_credentials {
+        bigint id PK "D5 required"
+        bigint student_id FK "D5 required"
+        bigint election_id FK "D5 required"
+        char code_hash UK "D5 required"
+        char chain_hash UK "D5 required"
+        bigint created_at "D5 required"
+        bigint expires_at "D5 required"
+        bigint used_at "D5 nullable"
+        varchar delivery_status "D5 required"
+    }
+    admins |o--o{ access_events : "admin_id"
+    elections |o--o{ access_events : "election_id"
+    candidates ||--o| archived_results : "candidate_id"
+    positions ||--o{ candidates : "position_id"
+    students ||--o{ candidates : "student_id"
+    voting_credentials ||--o| credential_sessions : "token_id"
+    elections ||--o| election_runtime : "election_id"
+    student_accounts ||--o{ email_confirmations : "account_id"
+    voting_credentials ||--o| legacy_codes : "credential_id"
+    elections ||--o{ positions : "election_id"
+    candidates ||--o| published_candidates : "candidate_id"
+    positions ||--o| published_positions : "position_id"
+    submission_batches ||--o{ receipt_transactions : "signature"
+    receipts ||--o{ receipt_transactions : "receipt_id"
+    elections ||--o{ receipts : "election_id"
+    voting_credentials ||--o| registered_credentials : "credential_id"
+    students ||--o| student_accounts : "student_id"
+    school_sections ||--o{ students : "section_id"
+    vote_submissions ||--o{ submission_batches : "submission_id"
+    positions ||--o{ vote_participation : "position_id"
+    vote_submissions ||--o{ vote_participation : "submission_id"
+    voting_credentials ||--o| vote_submissions : "credential_id"
+    elections ||--o{ voting_credentials : "election_id"
+    students ||--o{ voting_credentials : "student_id"

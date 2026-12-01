@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1870pt" height="960pt" viewBox="0 0 1870 960"><rect width="1870" height="960" fill="white"/>
+<text font-family="Arial" font-size="28" font-weight="bold" fill="#183247" text-anchor="start"><tspan x="38" y="63">ERD | Proposed 3NF design | Sheet 11</tspan></text>
+<text font-family="Arial" font-size="16" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="94">Schema proposal; not applied to the running app. D1-D8 identify the same logical stores used in the DFDs.</tspan></text>
+<path d="M38 119 H1832" stroke="#d6e0e8" stroke-width="1.2"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="38" y="912">Legend: PK = primary key; FK = foreign key; || = exactly one; circle + bar = zero or one; circle + crow foot = zero or many.</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="start"><tspan x="38" y="944">ANHS Vote | 300 DPI | Documentation baseline: 23 November 2026</tspan></text>
+<rect x="730" y="164" width="410" height="228" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M738 164H1132Q1140 164 1140 172V221H730V172Q730 164 738 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="935" y="190">email_confirmations</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="935" y="210">D2</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="247">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="270">FK account_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="293">token_hash : CHAR(64)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="316">expires_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="742" y="339">consumed_at : BIGINT</tspan></text>
+<rect x="38" y="164" width="410" height="228" rx="8" fill="white" stroke="#b58b36" stroke-width="1.7"/><path d="M46 164H440Q448 164 448 172V221H38V172Q38 164 46 164" fill="#fff3d8"/>
+<text font-family="Arial" font-size="17" font-weight="bold" fill="#183247" text-anchor="middle"><tspan x="243" y="190">student_accounts</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#50677b" text-anchor="middle"><tspan x="243" y="210">D2 (copy)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="247">PK id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="270">FK student_id : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="293">email : VARCHAR(254)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="316">password_hash : VARCHAR(60)</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="339">verified_at : BIGINT</tspan></text>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="start"><tspan x="50" y="362">created_at : BIGINT</tspan></text>
+<polyline points="448,278 730,278" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<path d="M456 271L456 285" stroke="#425c70" stroke-width="1.8"/>
+<path d="M466 271L466 285" stroke="#425c70" stroke-width="1.8"/>
+<path d="M730 285L717 278L730 271 M730 278L717 278" fill="none" stroke="#425c70" stroke-width="1.8"/>
+<circle cx="707" cy="278" r="5" fill="white" stroke="#425c70" stroke-width="1.6"/>
+<text font-family="Arial" font-size="14" font-weight="normal" fill="#183247" text-anchor="middle"><tspan x="589" y="234">account_id</tspan></text></svg>
