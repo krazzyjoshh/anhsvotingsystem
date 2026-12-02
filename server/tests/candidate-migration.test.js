@@ -25,7 +25,7 @@ test("student-link migration preserves existing candidates and can run again", (
     INSERT INTO candidates VALUES (9, 'Legacy Student', 1, 'Unity', 'Grade 10', 'B', '');
   `);
   original.close();
-  const boot = () => execFileSync(process.execPath, ["-e", "require(process.argv[1]).close()", require.resolve("../src/db")], {
+  const boot = () => execFileSync(process.execPath, [path.join(__dirname, "../scripts/migrate.js"), "--db", file], {
     env: { ...process.env, DB_PATH: file }, stdio: "pipe",
   });
   boot(); boot();

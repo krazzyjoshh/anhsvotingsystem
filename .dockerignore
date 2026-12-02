@@ -9,10 +9,15 @@
 !server/package-lock.json
 !server/src/
 !server/src/**
+!server/migrations/
+!server/migrations/**
 !server/scripts/
 !server/scripts/start-production.js
 !server/scripts/reset-admin.js
 !server/scripts/diagnose.js
+!server/scripts/migrate.js
+!server/scripts/backup.js
+!server/scripts/import-pairings.js
 !web/
 !web/package.json
 !web/package-lock.json

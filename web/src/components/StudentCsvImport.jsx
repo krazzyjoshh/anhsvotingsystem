@@ -7,9 +7,10 @@ import { Msg } from "../ui";
 const fields = [
   ["lrn", "LRN"], ["last_name", "Last name"], ["first_name", "First name"],
   ["given_name", "Middle name"], ["grade", "Grade"], ["section", "Section"], ["sex", "Sex"],
+  ["approved_email", "Approved email"],
   ["full_name", "Full name"], ["grade_section", "Grade and section"],
 ];
-const savedFields = fields.slice(0, 7);
+const savedFields = fields.slice(0, 8);
 async function readCsv(file) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);

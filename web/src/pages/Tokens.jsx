@@ -14,10 +14,12 @@ export default function Tokens() {
   const [g, setG] = useState({ mode: "grade", student_id: "", grade: "", section: "" });
   const [m, setM] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [access, setAccess] = useState({ enabled: false, events: [] });
 
   const load = useCallback(async () => {
     const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
-    setData(await api(`/admin/tokens?${q}`));
+    const [tokens, state] = await Promise.all([api(`/admin/tokens?${q}`), api("/admin/election/email-access")]);
+    setData(tokens); setAccess(state);
   }, [f]);
 
   useEffect(() => {
@@ -46,12 +48,25 @@ export default function Tokens() {
   const printParams = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
   printParams.set("status", "unused");
   const printQuery = printParams.toString();
+  const emailAccess = stats?.accessMode === "email" || data.accessMode === "email";
+  async function toggleAccess(enabled) {
+    if (busy) return;
+    const reason = prompt("Reason for changing email access:", enabled ? "Activate verified email enrollment before voting opens." : "Pause verified email enrollment before voting opens.");
+    if (reason === null) return;
+    setBusy(true);
+    try {
+      await api("/admin/election/email-access", { method: "POST", body: { enabled, reason } });
+      await Promise.all([load(), refresh()]);
+      setM({ type: "ok", text: enabled ? "Email access activated and recorded." : "Email access paused and recorded." });
+    } catch (error) { setM({ type: "err", text: error.message }); }
+    finally { setBusy(false); }
+  }
 
   return (
     <div className="admin-content tokens-page">
       <PageHeading title="Tokens" subtitle="Manage voting tokens. Print and PDF include unused tokens only." icon="key">
-        <TokensPdfButton disabled={busy} getTokens={async () => (await api(`/admin/tokens?${printQuery}`)).tokens} onError={(text) => setM({ type: "err", text })} />
-        <a className="admin-button secondary" href={`/admin/tokens/print?${printQuery}`} target="_blank" rel="noreferrer"><Icon name="ledger" size={16} />Print</a>
+        {!emailAccess && <><TokensPdfButton disabled={busy} getTokens={async () => (await api(`/admin/tokens?${printQuery}`)).tokens} onError={(text) => setM({ type: "err", text })} />
+        <a className="admin-button secondary" href={`/admin/tokens/print?${printQuery}`} target="_blank" rel="noreferrer"><Icon name="ledger" size={16} />Print</a></>}
       </PageHeading>
       <SummaryCards items={[
         {label:"Issued tokens", value:stats?.tokens, detail:"Voting tokens in the system", icon:"key"},
@@ -60,7 +75,12 @@ export default function Tokens() {
       ]} />
       <Msg m={m} />
 
-      <div className="card grid">
+      {emailAccess ? <section className="card"><PanelHeading title="Verified email access" icon="key" /><p>Students register at <a href="/register">/register</a> using the email approved for their LRN. Voting codes are sent only to verified email addresses and cannot be retrieved or printed here.</p><p>Finish verification before opening voting. Previously verified students can request a code for this election from the registration page.</p>
+        <p><strong>Access: {access.enabled ? "Active" : "Paused"}</strong></p>
+        <button disabled={busy || ["open", "closed"].includes(stats?.status)} onClick={() => toggleAccess(!access.enabled)}>{access.enabled ? "Pause email access" : "Activate email access"}</button>
+        <p>Access can change before voting opens. Pausing preserves accounts, credentials and receipts.</p>
+        {!!access.events.length && <details><summary>Recent access changes</summary><ul>{access.events.slice(0, 10).map((event, index) => <li key={index}>{new Date(event.created_at).toLocaleString("en-PH", { timeZone: "Asia/Manila" })} PHT — {event.enabled ? "Active" : "Paused"}: {event.reason}</li>)}</ul></details>}
+      </section> : <div className="card grid">
         <PanelHeading title="Generate tokens" description="Select a grade, section, or individual student." icon="key" />
         <div className="row">
           <select aria-label="Generate mode" value={g.mode} onChange={(e) => setG({ ...g, mode: e.target.value })}>
@@ -89,7 +109,10 @@ export default function Tokens() {
           </button>
         </div>
         <small style={{ color: "#6b7280" }}>One token per student. Tokens cannot be generated after publishing to the blockchain.</small>
-      </div>
+        {!stats?.published && <button className="ghost" disabled={busy} onClick={() => {
+          if (confirm("Enable verified email access for this unpublished election? Printed codes will no longer grant access.")) toggleAccess(true);
+        }}>Enable verified email access</button>}
+      </div>}
 
       <section className="card page-table-panel"><PanelHeading title="Voting token directory" description="Filter tokens by grade, section, and status." icon="ledger"><span className="admin-pill">{data.tokens.length} shown</span></PanelHeading>
       <div className="page-filters">
@@ -117,7 +140,7 @@ export default function Tokens() {
               <td><div className="page-person-cell"><NameAvatar name={`${t.first_name || ""} ${t.last_name || ""}`} /><strong>{t.last_name ? `${t.last_name}, ${t.first_name}` : "—"}</strong></div></td>
               <td>{t.grade}</td><td>{t.section ?? ""}</td>
               <td>{t.student_active === null ? "—" : <span className={`badge ${t.student_active ? "unused" : "used"}`}>{t.student_active ? "Active" : "Inactive"}</span>}</td>
-              <td className="mono">{t.code}</td>
+              <td className="mono">{emailAccess ? `Email ${t.delivery_status}` : t.code}</td>
               <td><span className={`badge ${t.used ? "used" : "unused"}`}>{t.used ? "Used" : "Unused"}</span></td>
             </tr>
           ))}

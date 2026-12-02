@@ -5,7 +5,7 @@ const { parseStudentsCsv, inspectStudentsCsv } = require("../src/student-csv");
 test("student CSV accepts existing format, Excel BOM and friendly header names", () => {
   const csv = '\uFEFFLRN,Last Name,First Name,Middle Name,Grade Level,Section,Gender\r\n001234567890,"Dela Cruz, Jr.",Juan,Santos,Grade 7,Rizal,Male';
   const result = parseStudentsCsv(csv);
-  assert.deepEqual(result.students, [{ lrn: "001234567890", last_name: "Dela Cruz, Jr.", first_name: "Juan", given_name: "Santos", grade: "Grade 7", section: "Rizal", sex: "Male" }]);
+  assert.deepEqual(result.students, [{ lrn: "001234567890", last_name: "Dela Cruz, Jr.", first_name: "Juan", given_name: "Santos", grade: "Grade 7", section: "Rizal", sex: "Male", approved_email: null }]);
   assert.equal(result.skipped, 0);
   assert.equal(parseStudentsCsv("lrn,last_name,first_name,grade,section\n01,Example,Student,Grade 7,A").students[0].sex, "Male");
 });
@@ -37,7 +37,7 @@ test("student CSV gives row diagnostics instead of a successful zero count", () 
 test("full names, combined grade/section, shuffled and Filipino headers normalize in preview", () => {
   const result = inspectStudentsCsv('Kasarian|Pangalan|LRN|Grade & Section|Unused\nf|Juan Santos Dela Cruz|000123456789|7-Rizal|extra\nM|"Reyes, Maria Lopez"|000123456790|Grade 8 / Bonifacio|extra');
   assert.equal(result.delimiter, "|"); assert.equal(result.count, 2);
-  assert.deepEqual(result.students[0], { lrn: "000123456789", last_name: "Dela Cruz", first_name: "Juan Santos", given_name: "", grade: "Grade 7", section: "Rizal", sex: "Female" });
+  assert.deepEqual(result.students[0], { lrn: "000123456789", last_name: "Dela Cruz", first_name: "Juan Santos", given_name: "", grade: "Grade 7", section: "Rizal", sex: "Female", approved_email: null });
   assert.equal(result.students[1].last_name, "Reyes"); assert.equal(result.students[1].first_name, "Maria Lopez");
   assert.equal(result.students[1].section, "Bonifacio");
   assert.ok(result.warnings.some((warning) => warning.includes("Full names")));

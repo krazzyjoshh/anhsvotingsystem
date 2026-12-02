@@ -34,7 +34,9 @@ export default function Blockchain() {
 
   async function publish() {
     if (busy) return;
-    if (!confirm("Publish to the blockchain? Election information, positions, candidates, and tokens cannot be changed afterward.")) return;
+    if (!confirm(d?.publishingIncomplete
+      ? "Resume publishing this election? The system will check Solana and complete only the missing setup."
+      : "Publish to the blockchain? Election information, positions, candidates, and tokens cannot be changed afterward.")) return;
     setBusy(true);
     try {
       await api("/admin/blockchain/publish", { method: "POST" });
@@ -61,7 +63,7 @@ export default function Blockchain() {
   }
 
   async function startNewElection() {
-    if (!confirm("Archive the closed election results and start a new election? Previous results will remain on the blockchain. Token usage and student voting status will be reset so students can vote in the new election.")) return;
+    if (!confirm("Archive the closed election results and start a new election? Previous records will remain available. The new election requires codes sent to verified student emails; students must request a fresh code before voting opens.")) return;
     setBusy(true);
     try {
       const result = await api("/admin/blockchain/new-election", { method: "POST" });
@@ -90,7 +92,7 @@ export default function Blockchain() {
   if (!d) return <div className="admin-content"><PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana Devnet." icon="chain" /><Msg m={m} /><div className="card page-loading" role="status">Loading blockchain information…</div></div>;
   const j = d.job;
   const balanceKnown = d.balance !== null && d.balance !== undefined;
-  const low = balanceKnown && d.balance < d.estimate.publish;
+  const low = balanceKnown && !d.publishingIncomplete && d.balance < d.estimate.publish;
   const balanceLabel = balanceKnown ? `${d.balance} SOL` : "Unavailable";
 
   return (
@@ -98,7 +100,7 @@ export default function Blockchain() {
       <PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana Devnet." icon="chain"><a className="admin-button secondary" href={addr(d.programId)} target="_blank" rel="noreferrer"><Icon name="external" size={16} />Solana Explorer</a></PageHeading>
       <SummaryCards items={[
         {label:"Wallet balance", value:balanceLabel, detail:balanceKnown ? `${d.balanceLamports ?? 0} lamports on Devnet` : "Refresh to retry the balance check", icon:"key"},
-        {label:"Election status", value:d.published ? NAMES[d.chainStatus] : "Pending", detail:d.published ? "Published on the blockchain" : "Not yet published", icon:"ballot"},
+        {label:"Election status", value:d.publishingIncomplete ? "Publishing incomplete" : d.published ? NAMES[d.chainStatus] : "Pending", detail:d.publishingIncomplete ? "Resume to complete the saved election" : d.published ? "Published on the blockchain" : "Not yet published", icon:"ballot"},
         {label:"Registered tokens", value:d.published ? d.tokensRegistered : "—", detail:d.published ? `${d.totalTokens} local voting tokens` : "Publish the election first", icon:"check"},
       ]} />
       <Msg m={m} />
@@ -138,9 +140,10 @@ export default function Blockchain() {
         </form>
       )}
 
-      {!d.published ? (
+      {!d.published || d.publishingIncomplete ? (
         <div className="card">
-          <PanelHeading title="Publish election" description="Review the ballot setup before publishing." icon="chain" />
+          <PanelHeading title={d.publishingIncomplete ? "Resume publishing" : "Publish election"} description={d.publishingIncomplete ? "Check the saved election on Solana and complete the remaining steps." : "Review the ballot setup before publishing."} icon="chain" />
+          {d.publishingIncomplete && <p>Keep this election and its existing records. Already registered positions and tokens will be checked and skipped. Voting stays closed until verification succeeds.</p>}
           <p>Positions: <b>{d.positions}</b> · Unused tokens to register: <b>{d.tokens}</b></p>
           <p>
             Estimated publishing cost: <b>{d.estimate.publish} SOL</b><br />
@@ -161,7 +164,7 @@ export default function Blockchain() {
           {j.error && <div className="msg err">{j.error}</div>}
 
           <button onClick={publish} disabled={busy || j.running || !d.positions || !d.tokens || low || !balanceKnown}>
-            {j.running ? "Publishing..." : "Publish to Blockchain"}
+            {j.running ? "Publishing..." : d.publishingIncomplete ? "Resume publishing" : "Publish to Blockchain"}
           </button>
         </div>
       ) : (

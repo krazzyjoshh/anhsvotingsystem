@@ -7,7 +7,7 @@ import { PageHeading, SummaryCards, PanelHeading, EmptyState, NameAvatar } from 
 import StudentCsvImport from "../components/StudentCsvImport";
 import StudentModal from "../components/StudentModal";
 
-const empty = { lrn: "", last_name: "", first_name: "", given_name: "", grade: "Grade 7", section: "", sex: "Male" };
+const empty = { lrn: "", last_name: "", first_name: "", given_name: "", grade: "Grade 7", section: "", sex: "Male", approved_email: "" };
 
 export default function Students() {
   const { stats, refresh } = useOutletContext();
@@ -81,6 +81,7 @@ export default function Students() {
         {activePanel === "add" && <Msg m={m} />}
         <fieldset disabled={busy} className="page-form-grid" style={{ border: 0, padding: 0, margin: 0 }}>
           <label>LRN<input placeholder="LRN" required value={form.lrn} onChange={setField("lrn")} /></label>
+          <label>School-approved email<input type="email" maxLength={254} placeholder="student@school.example" value={form.approved_email} onChange={setField("approved_email")} /><small>Required for self-registration; must belong to this LRN.</small></label>
           <label>Last name<input placeholder="Last name" required value={form.last_name} onChange={setField("last_name")} /></label>
           <label>First name<input placeholder="First name" required value={form.first_name} onChange={setField("first_name")} /></label>
           <label>Given / Middle name<input placeholder="Given/Middle name" value={form.given_name} onChange={setField("given_name")} /></label>
