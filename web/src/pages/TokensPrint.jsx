@@ -16,15 +16,16 @@ export default function TokensPrint() {
     setTokens([]);
     const q = new URLSearchParams(sp);
     q.set("status", "unused");
+    q.set('export', '1');
     api(`/admin/tokens?${q}`)
-      .then((d) => { if (active) setTokens(d.tokens.filter((t) => !t.used)); })
+      .then((d) => { if (active) setTokens(d.tokens.filter((t) => !t.used && t.code)); })
       .catch((e) => { if (active) setErr(e.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [sp]);
 
   return (
-    <div style={{ padding: 20 }}>
+    <div className="token-print-page" style={{ padding: 20 }}>
       <div className="no-print row">
         <button disabled={loading || !tokens.length} onClick={() => window.print()}>Print</button>
         <TokensPdfButton disabled={loading || !tokens.length} getTokens={() => tokens} onError={setErr} />
@@ -37,7 +38,7 @@ export default function TokensPrint() {
           <div className="ticket" key={t.id}>
             <b>{t.last_name ? `${t.last_name}, ${[t.first_name, t.given_name].filter(Boolean).join(" ")}` : "—"}</b>
             <br /><small>{t.grade} {t.section ?? ""}</small>
-            <div className="code mono">{t.code}</div>
+            <div className="code mono" style={t.code?.length > 8 ? {fontSize: 15} : undefined}>{t.code}</div>
             <small>ANHS Voting System. Single use only. Do not share with others.</small>
           </div>
         ))}

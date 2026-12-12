@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { api, getToken, logout } from "./api";
 import { AdminSession } from "./admin";
@@ -10,10 +10,12 @@ import Candidates from "./pages/Candidates.jsx";
 import Tokens from "./pages/Tokens.jsx";
 import TokensPrint from "./pages/TokensPrint.jsx";
 import Blockchain from "./pages/Blockchain.jsx";
-import Vote from "./pages/Vote.jsx";
+const Vote = lazy(() => import('./pages/Vote.jsx'));
 import Home from "./pages/Home.jsx";
 import Verify from "./pages/Verify.jsx";
 import Ledger from "./pages/Ledger.jsx";
+import EmailConfirmation from './pages/EmailConfirmation.jsx';
+import Privacy from './pages/Privacy.jsx';
 
 function Guard() {
   const [admin, setAdmin] = useState(null);
@@ -38,7 +40,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/verify" element={<Verify />} />
-        <Route path="/vote/*" element={<Vote />} />
+        <Route path="/register/*" element={<Navigate to="/vote" replace />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/vote/confirm" element={<EmailConfirmation />} />
+        <Route path="/vote/*" element={<Suspense fallback={<p role="status">Loading voting...</p>}><Vote /></Suspense>} />
         <Route path="/login" element={<Navigate to="/admin/login" replace />} />
         <Route path="/admin/login" element={<Login />} />
         <Route element={<Guard />}>
@@ -49,6 +54,7 @@ export default function App() {
             <Route path="system" element={<Navigate to="/admin/blockchain" replace />} />
             <Route path="ledger" element={<Ledger />} />
             <Route path="students" element={<Students />} />
+            <Route path="registration" element={<Navigate to="/admin/students" replace />} />
             <Route path="candidates" element={<Candidates />} />
             <Route path="tokens" element={<Tokens />} />
             <Route path="blockchain" element={<Blockchain />} />

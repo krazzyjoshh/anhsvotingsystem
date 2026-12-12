@@ -1,0 +1,167 @@
+ANHS AUTHENTICATION FLOW DELIVERY — 6 December 2026 (Asia/Manila)
+
+1. Findings and stack
+React/Vite frontend (active web/), Express backend on Node 24, SQLite using
+node:sqlite, Solana/Anchor with Phantom/Solflare, Nodemailer SMTP.
+Previously, public Register matched names/LRN/email to the official voter roll,
+verified an email OTP and issued/recovered a token. Optional Google registration
+endpoints also existed. Separate Vote login accepted only a token. Admin already
+had Students, CSV preview/mapping, token generation, Registration management,
+dashboard, candidates, results and blockchain controls. Tokens already belonged
+to individual students through voting_tokens.student_id.
+The active frontend, backend, schemas/migrations, auth/session guards, admin
+operations, CSV handling, wallet proof/reconciliation and contract interactions
+were inspected before implementation. Historical server/web and design copies
+are not the running frontend and remain unchanged.
+
+2. Implementation choices
+Student ID maps to the existing unique students.lrn. Full name reuses the existing
+first/given/last name fields and CSV name-splitting preview; grade_level maps to
+grade and email to school_email. Existing IDs, tokens and election records stay
+intact. Admin can correct split names before import. Student IDs accept the
+existing letters/digits/hyphen format, up to 64 characters.
+CSV was chosen from the requested CSV-or-XLSX options, using the existing import
+dialog with no new dependencies. New/manual records require valid emails.
+Non-Gmail email is allowed with an import warning. Old records without email
+remain intact and cannot complete voting access until an admin supplies email.
+Imports accept student_id,full_name,grade_level,section,email. The existing preview
+shows invalid rows, duplicates and non-Gmail warnings. Import N saves valid rows
+and skips invalid ones. Re-upload upserts by Student ID and warns that existing
+rows will update. Uploads are limited to 2 MB with frontend extension and backend
+text/size validation. Existing column aliases remain supported.
+Tokens already had a student foreign key; no new binding was necessary. Login
+checks the token's owner against the confirmed email challenge. Tokens continue
+to be issued by admin, and the previous token input is reused unchanged.
+Email challenges use 32 random bytes, store SHA-256 hashes, expire after ten
+minutes, and accept Yes or No once. A separate random verificationId belongs to
+the original browser and is never included in the email. Confirmation works on
+another device because the original browser polls every three seconds.
+Email secrets travel in fragments, are removed from history and are submitted
+by JavaScript POST with existing request-origin/custom-header protections. A
+plain HTTP GET by an email scanner does not consume a link. JavaScript is needed
+on the confirmation device. Resend enforces a database-backed 60-second cooldown
+and rotates both link and browser challenge. Start/resend/confirm/poll/token
+endpoints are persistently rate-limited.
+Login atomically consumes a confirmed challenge and creates an email-confirmed
+session. Old sessions lacking that marker must sign in again. Wrong tokens do
+not consume verification. Eligibility is rechecked after asynchronous election
+checks. Existing has_voted is enforced before a new ballot and claimed atomically
+when RPC proof is recorded, alongside existing token/blockchain replay checks.
+Email edits invalidate challenges and sessions. Delete-one/delete-all preserve
+published elections, completed participation and pending blockchain transactions.
+Eligible deletions revoke unused tokens, retaining their unique codes to prevent
+reissue. Delete all is atomic. Candidate names/ballot evidence are preserved.
+The public registration implementation files are deleted; /api/registration/*
+returns 404 and /register/* redirects to /vote. Existing admin-only Registration
+controls remain to preserve the admin UI; they cannot restore the removed APIs.
+Privacy configuration now loads through read-only /api/public/privacy.
+
+3. UI CHANGE REPORT
+a. Removed public registration link/screen; old URL redirects to Vote.
+b. Renamed public Token login to Vote, retaining the existing /vote route.
+c. Reused vote-card/vote-token-card for Student ID, masked email waiting/resend/
+   back, then the original token input/counter/Continue control. No new step
+   indicator or UI library was added. The email callback reuses vote card styles.
+d. Reused Admin > Students, its table, CSV preview/dialog and template link.
+   Added Edit email through StudentModal, Delete per row and Delete all, using
+   existing button classes. Existing email input is required. No new menu/page.
+No CSS/styling files were modified, verified against pre-task file hashes.
+Dashboard, results, candidates and settings components were unchanged. Privacy
+layout/text is unchanged; only its configuration fetch URL changed. Desktop and
+390px browser checks passed without horizontal overflow or JavaScript errors.
+Permitted added/removed controls naturally affect their surrounding geometry;
+no claim of pixel-identical geometry for those controls is made.
+
+4. Environment and email setup
+New optional VOTE_CONFIRMATION_ORIGIN: exact trusted origin for links, e.g.
+https://vote.school.example. Falls back to the first APP_ORIGIN. HTTPS is required
+except loopback development. This PC already uses http://127.0.0.1:4000 as its
+first APP_ORIGIN, so no private environment changes were needed.
+For email opened on another physical device, use a reachable HTTPS hostname;
+that device cannot access this PC using its own 127.0.0.1. Include the same origin
+in APP_ORIGIN, and restart after configuration changes.
+Existing JWT_SECRET, TOKEN_PEPPER, OTP_SECRET and NULLIFIER_SECRET remain required.
+Preserve pepper/nullifier secrets when continuing existing elections.
+Existing SMTP settings remain environment-only; no credentials were hardcoded.
+For Gmail SMTP:
+1. Enable Google 2-Step Verification on an authorized sender account.
+2. Generate an App Password in that account's App passwords settings. Some
+   managed school/work or Advanced Protection accounts do not offer this; use
+   an approved SMTP provider in that case.
+   Official instructions (verified during this task):
+   https://support.google.com/accounts/answer/185833
+3. Set SMTP_HOST=smtp.gmail.com, SMTP_PORT=587, SMTP_SECURE=false,
+   SMTP_USER=the sender address, SMTP_PASSWORD=the App Password, and
+   SMTP_FROM=ANHS Voting <the sender address>. Alternatively use port 465 with
+   SMTP_SECURE=true. TLS certificate verification remains enabled.
+4. Configure the confirmation/browser origins, then restart the server.
+5. Run npm --prefix server run smtp:check, then verify actual inbox delivery
+   with an authorized student's record. No real student email was sent here.
+
+5. Database migration
+server/src/vote-verification-schema.js is additive/idempotent and called by db.js.
+Use the existing ANHS_ENV_FILE and npm --prefix server run db:migrate; startup
+also applies migrations. No existing table/column or election record is dropped.
+Added students.email_verified_at and created_at with a creation trigger. Older
+rows use migration time for created_at because original creation was unrecorded.
+Added voter_sessions.email_confirmed DEFAULT 0. Only sessions completing the new
+email-plus-token login have marker 1.
+Added vote_email_verifications: id, student_id foreign key, election_id, email
+snapshot, confirmation_token_hash UNIQUE, status constrained to pending/confirmed/
+rejected/expired, expires_at, created_at, consumed, and student/time index.
+No candidate choices or signatures are stored in verification rows.
+Legacy OAuth-state table creation remains for existing administrator reset/
+configuration compatibility; no public Google registration route remains.
+A consistent pre-restart SQLite backup is stored privately at
+.runtime/backups/pre-vote-email-flow-2026-12-06.sqlite.
+Do not distribute runtime environments, databases or wallet keys.
+
+6. Validation and limits
+npm test runs backend tests, frontend unit tests and the production build.
+Final results: .runtime/auth-flow-complete-check.log.
+New targeted API suite: server/tests/vote-email-flow.test.js (14 tests), isolated
+SQLite and mocked SMTP/chain responses. Covers full flow, cross-device confirmation,
+hashes, expiry/replay/No, eligibility, wrong/other/used tokens, old sessions,
+cooldowns/rotation/SMTP failure, throttles, admin auth, CSV and deletion safeguards.
+Existing relevant admin/receipt-state/blockchain tests remain. Retired public
+OTP/Google registration tests were replaced by new access-flow coverage; legacy
+login fixtures explicitly create confirmed challenges for their test identities.
+Browser: node web/tests/vote-email-browser.cjs, installed Edge with Playwright,
+1280px and 390px, intercepted API fixtures. Checks sequential card states, masked
+email, cooldown, automatic polling, confirmation/history cleanup, old-URL redirect,
+no overflow and no browser errors. Screenshots: .runtime/auth-flow-browser/.
+Actual Gmail inbox delivery and a new full live Solana vote remain manual checks.
+No real votes/transactions were sent. Running health and devnet genesis checks
+passed. Existing live-cluster deployment/funding requirements still apply.
+Privacy limit: no new student-to-candidate mapping was introduced. Existing
+public wallet transactions expose wallets/ballot instructions and permit operator
+correlation. Authentication-only changes cannot establish cryptographic anonymity
+without changing that architecture. The existing privacy notice explains this;
+this work preserves the design rather than claiming stronger anonymity.
+
+7. Manual test checklist
+[ ] Valid imported student: admin-generated token, Student ID -> real email Yes
+    -> automatic token input -> own token -> unchanged wallet ballot/receipt.
+[ ] Open email Yes on another device with a reachable origin; original browser
+    advances, confirmation device receives no voter session.
+[ ] Unknown/malformed/inactive/blocked ID: generic error and no email. Already
+    voted ID: participation error.
+[ ] Expired and reused Yes/No links fail; consumed verificationId cannot log in.
+[ ] No rejects access; original browser reports rejection.
+[ ] Resend fails inside 60 seconds; after cooldown new link invalidates old link.
+[ ] Wrong, used, revoked and another student's token fail without voter access.
+[ ] Token-only login and direct dashboard/ballot/review access fail without the
+    verified session. Pre-migration sessions must reauthenticate.
+[ ] CSV duplicates/invalid rows are diagnosed and skipped; valid rows import.
+    Existing IDs update; non-Gmail addresses warn; missing/invalid email rejects.
+[ ] Oversized/non-CSV files fail; upload/edit/delete APIs require admin auth.
+[ ] Email edit invalidates old links/sessions. Unused unpublished deletion works;
+    published/completed/pending-transaction records cannot be deleted.
+[ ] /register redirects to Vote; old registration APIs return 404.
+[ ] Compare student/admin views: CSS, branding, fonts, colors and existing ballot,
+    review and receipt layouts unchanged; only permitted controls differ.
+[ ] Verify actual authorized inbox delivery and end-to-end on-chain voting on
+    the intended funded/deployed network before real election use.
+
+Complete changed/new files are in AUTH_FLOW_FULL_CODE.txt, labeled by path.
+Removed files and the unchanged-file inventory are in AUTH_FLOW_FILE_LIST.txt.

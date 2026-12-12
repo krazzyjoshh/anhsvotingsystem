@@ -109,3 +109,6 @@
   .vote-receipt .vote-actions { display: none; }
   .vote-stage-receipt .vote-intro { margin-bottom: 18px; }
 }
+.vote-wallet-panel { margin: 20px 0; padding: 18px; border: 1px solid #d9e2ef; border-radius: 12px; text-align: left; background: #f8fafc; }
+.vote-wallet-panel p { line-height: 1.6; font-size: 13px; }
+.vote-wrap { overflow-wrap: anywhere; word-break: break-word; }

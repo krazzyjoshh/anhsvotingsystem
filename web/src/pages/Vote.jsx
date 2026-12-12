@@ -7,7 +7,7 @@ const read = (k, fb) => {
   try { return JSON.parse(sessionStorage.getItem(k)) ?? fb; } catch { return fb; }
 };
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const clearSession = () => ["voterToken", "selections", "receipt", "submissionStarted"].forEach((k) => sessionStorage.removeItem(k));
+const clearSession = () => ["voterToken", "selections", "receipt", "submissionStarted", "walletIntent"].forEach((k) => sessionStorage.removeItem(k));
 
 function VoteCardHeading({ number, title, detail }) {
   return <div className="vote-card-step"><div><span className="vote-step-number">{number ?? <Icon name="check" size={15} />}</span><strong>{title}</strong></div><span>{detail}</span></div>;
@@ -18,6 +18,41 @@ export default function Vote() {
   const nav = useNavigate();
   const stage = location.pathname.slice(6) || "login";
   const [code, setCode] = useState("");
+  const [studentId,setStudentId] = useState('');
+  const [verification,setVerification] = useState(() => read('voteVerification',null));
+  const [emailConfirmed,setEmailConfirmed] = useState(false);
+  const [clock,setClock] = useState(Date.now());
+  function saveVerification(value) {
+    setVerification(value); setEmailConfirmed(false);
+    if (value) sessionStorage.setItem('voteVerification',JSON.stringify(value));
+    else sessionStorage.removeItem('voteVerification');
+  }
+  useEffect(() => {
+    if (!verification || stage !== 'login') return;
+    let stopped = false;
+    const poll = async () => {
+      setClock(Date.now());
+      try {
+        const result = await vapi('/verification/status',{method:'POST',body:{verificationId:verification.verificationId}});
+        if (stopped) return;
+        setEmailConfirmed(result.status === 'confirmed');
+        if (['expired','rejected'].includes(result.status)) {
+          saveVerification(null); setM({type:'err',text:result.status === 'rejected' ? 'The email request was rejected. Start again if this was you.' : 'The confirmation expired. Enter your Student ID again.'});
+        }
+      } catch (error) { if (!stopped) { setEmailConfirmed(false); setM({type:'err',text:error.message}); if (error.status === 401 || error.status === 400 || error.status === 409) saveVerification(null); } }
+    };
+    poll(); const timer = setInterval(poll,3000);
+    return () => { stopped = true; clearInterval(timer); };
+  },[verification?.verificationId,stage]);
+  async function requestEmail(event,resend = false) {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setM(null);
+    try {
+      const result = await vapi(`/verification/${resend ? 'resend':'start'}`,{method:'POST',body:resend ? {verificationId:verification.verificationId}:{studentId}});
+      saveVerification(result); setClock(Date.now());
+    } catch (error) { setM({type:'err',text:error.message}); }
+    finally { setBusy(false); }
+  }
   const [ballot, setBallot] = useState(null);
   const [me, setMe] = useState(null);
   const [sel, setSel] = useState(() => read("selections", {}));
@@ -49,6 +84,7 @@ export default function Vote() {
   function received(r) {
     setLoading(false);
     sessionStorage.removeItem("voterToken"); sessionStorage.removeItem("selections"); sessionStorage.removeItem("submissionStarted");
+    sessionStorage.removeItem('walletIntent');
     sessionStorage.setItem("receipt", JSON.stringify(r));
     setReceipt(r); setSel({}); setLocked(false); setM(null); nav("/vote/receipt", { replace: true });
   }
@@ -103,7 +139,8 @@ export default function Vote() {
   async function login(e) {
     e.preventDefault(); if (busy) return; setBusy(true); setM(null);
     try {
-      const d = await vapi("/login", { method: "POST", body: { token: code } });
+      const d = await vapi("/login", { method: "POST", body: { token: code, verificationId:verification?.verificationId } });
+      saveVerification(null);
       clearSession(); sessionStorage.setItem("voterToken", d.token);
       setSel({}); setReceipt(null); setLocked(false); nav("/vote/dashboard");
     } catch (err) { setM({ type: "err", text: err.message }); }
@@ -114,18 +151,39 @@ export default function Vote() {
     const next = { ...sel, [posId]: value };
     setSel(next); sessionStorage.setItem("selections", JSON.stringify(next));
   }
-  async function submit() {
-    if (busy || !ballot || ballot.positions.some((p) => !has(sel, p.id))) return;
-    if (!locked && !confirm("Submit your final vote? Your selections cannot be changed afterward.")) return;
-    setBusy(true); setM(null); setLocked(true); sessionStorage.setItem("submissionStarted", "1");
-    try { received(await vapi("/submit", { method: "POST", body: { selections: sel } })); }
-    catch (e) {
-      if (e.status === 401 || e.code === "TOKEN_USED") reset(e.message);
-      else {
-        if (e.status === 400) { setLocked(false); sessionStorage.removeItem("submissionStarted"); }
-        setM({ type: "err", text: e.message });
+  function submissionResult(result) {
+    if(result.receipt){received(result.receipt);return;}
+    if(['expired','failed','idle'].includes(result.state)){
+      setLocked(false);sessionStorage.removeItem('submissionStarted');sessionStorage.removeItem('walletIntent');
+      setM({type:'err',text:'Your previous submission did not complete. Review your selections and submit again.'});
+    }
+  }
+  useEffect(()=>{
+    if(stage!=='review' || !locked || busy || !vToken())return;
+    let active=true;
+    const check=async()=>{try{const result=await vapi('/submission');if(active)submissionResult(result);}catch(error){if(active)setM({type:'err',text:error.message});}};
+    check();const timer=setInterval(check,3000);
+    return()=>{active=false;clearInterval(timer);};
+  },[stage,locked,busy]);
+  async function submit(){
+    if(busy || !ballot || ballot.positions.some(p=>!has(sel,p.id)))return;
+    setBusy(true);setM(null);
+    try{
+      const old=read('walletIntent',null);
+      if(old?.intentId && old.signature){
+        const result=await vapi('/submit',{method:'POST',body:{intentId:old.intentId,signature:old.signature}});
+        setLocked(true);sessionStorage.setItem('submissionStarted','1');submissionResult(result);return;
       }
-    } finally { setBusy(false); }
+      if(locked){submissionResult(await vapi('/submission'));return;}
+      setLocked(true);sessionStorage.setItem('submissionStarted','1');
+      submissionResult(await vapi('/submit',{method:'POST',body:{selections:sel}}));
+    }catch(error){
+      if(error.status===401){await reset(error.message);return;}
+      if(['VOTE_BALLOT','VOTE_INACTIVE','VOTE_CLOSED','VOTE_PROTOCOL','VOTE_FEE','VOTE_FUNDS','VOTE_SETUP','VOTE_NETWORK'].includes(error.code)){
+        setLocked(false);sessionStorage.removeItem('submissionStarted');
+      }
+      setM({type:'err',text:error.message});
+    }finally{setBusy(false);}
   }
 
   const P = ballot?.positions ?? [];
@@ -147,18 +205,31 @@ export default function Vote() {
       {loading && <div className="vote-loading" role="status"><Icon name="refresh" size={20} className="is-spinning" />Please wait...</div>}
 
       {stage === "login" && <>
+        {!verification && <form className="vote-card vote-token-card" onSubmit={requestEmail}>
+          <VoteCardHeading number={1} title="Vote" detail="" />
+          <div className="vote-token-label"><label htmlFor="student-id">Student ID</label></div>
+          <div className="vote-token-input"><Icon name="key" size={21} /><input id="student-id" className="mono" type="text" maxLength={64} pattern="[A-Za-z0-9-]+" required autoFocus autoComplete="off" placeholder="Your Student ID" disabled={busy} value={studentId} onChange={e => setStudentId(e.target.value)} /></div>
+          <button className="vote-button primary vote-full-button" style={{ marginTop: 20 }} type="submit" disabled={busy || !studentId.trim()}>{busy ? 'Please wait…':'Continue'}<Icon name="arrow" size={17} /></button>
+        </form>}
+        {verification && !emailConfirmed && <section className="vote-card vote-token-card">
+          <VoteCardHeading number={1} title="Vote" detail="" />
+          <p className="vote-token-help" role="status">We sent a confirmation to {verification.maskedEmail}. Please click “Yes, it's me” in your email.</p>
+          <button className="vote-button primary vote-full-button" disabled={busy || clock < verification.resendAt} onClick={e => requestEmail(e,true)}>Resend email{clock < verification.resendAt ? ` (${Math.ceil((verification.resendAt-clock)/1000)}s)` : ''}</button>
+          <button className="vote-button text vote-full-button" disabled={busy} onClick={() => saveVerification(null)}>Back</button>
+        </section>}
+        {verification && emailConfirmed &&
         <form className="vote-card vote-token-card" onSubmit={login}>
-          <VoteCardHeading number={1} title="Voter Token Verification" detail="Step 1" />
-          <div className="vote-token-label"><label htmlFor="voter-token">Enter your token</label><span>8-character key</span></div>
+          <VoteCardHeading number={1} title="Vote" detail="" />
+          <div className="vote-token-label"><label htmlFor="voter-token">Enter your token</label><span>8 or 32 characters</span></div>
           <div className="vote-token-input"><Icon name="key" size={21} />
-            <input id="voter-token" className="mono" type="text" maxLength={8} pattern="[A-Za-z0-9]{8}" required autoFocus autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-describedby="voter-token-help" placeholder="8-character token" disabled={busy} value={code}
-              onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8))}
-              onPaste={(e) => { e.preventDefault(); setCode(e.clipboardData.getData("text").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8)); }} />
-            <span className={`vote-token-counter ${code.length === 8 ? "complete" : ""}`} aria-live="polite">{code.length}/8</span>
+            <input id="voter-token" className="mono" type="text" maxLength={32} pattern="([A-Za-z0-9]{8}|[A-Fa-f0-9]{32})" required autoFocus autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-describedby="voter-token-help" placeholder="Your voting token" disabled={busy} value={code}
+              onChange={(e) => setCode(e.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 32))}
+              onPaste={(e) => { e.preventDefault(); setCode(e.clipboardData.getData("text").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 32)); }} />
+            <span className={`vote-token-counter ${[8, 32].includes(code.length) ? "complete" : ""}`} aria-live="polite">{code.length}/{code.length > 8 ? 32 : 8}</span>
           </div>
           <p className="vote-token-help" id="voter-token-help"><Icon name="check" size={14} />This token was issued by the Commission on Elections (COMELEC).</p>
-          <button className="vote-button primary vote-full-button" type="submit" disabled={busy || code.length !== 8}>{busy ? "Checking token…" : "Continue"}<Icon name={busy ? "refresh" : "arrow"} size={17} className={busy ? "is-spinning" : ""} /></button>
-        </form>
+          <button className="vote-button primary vote-full-button" type="submit" disabled={busy || ![8, 32].includes(code.length)}>{busy ? "Checking token…" : "Continue"}<Icon name={busy ? "refresh" : "arrow"} size={17} className={busy ? "is-spinning" : ""} /></button>
+        </form>}
       </>}
 
       {stage === "dashboard" && me && !loading && <section className="vote-card">
@@ -194,18 +265,17 @@ export default function Vote() {
         <VoteCardHeading number={3} title="Ballot review" detail="Before submitting" />
         <p className="vote-election-name">{ballot.title}</p>
         <h2>Review your vote</h2><p className="vote-subtitle">Make sure your selections are correct before continuing.</p>
-        {locked && <p className="vote-message err">Submission has started. Keep your selections and use Submit vote to retry.</p>}
+        {locked && <p className="vote-token-help" role="status">Your vote is being confirmed. Keep this page open; your selections are saved.</p>}
         <div className="vote-review-list">{P.map((p) => { const c = p.candidates.find((x) => x.id === sel[p.id]); return <div className="vote-review-row" key={p.id}><span><Icon name="ballot" size={18} />{p.name}</span><strong>{c ? c.full_name : "Abstain"}</strong></div>; })}</div>
         <div className="vote-privacy"><Icon name="lock" size={17} /><p>Your vote is final once submitted. It cannot be changed.</p></div>
-        <div className="vote-actions"><button className="vote-button primary" disabled={busy} onClick={submit}>{busy ? "Submitting to the blockchain..." : "Submit vote"}<Icon name={busy ? "refresh" : "check"} size={17} className={busy ? "is-spinning" : ""} /></button><button className="vote-button secondary" disabled={busy || locked} onClick={() => nav("/vote/ballot?step=1")}>Edit</button></div>
+        <div className="vote-actions"><button className="vote-button primary" disabled={busy} onClick={submit}>{busy?'Submitting vote...':locked?'Check vote status':'Submit vote'}<Icon name={busy?'refresh':'check'} size={17} className={busy?'is-spinning':''} /></button><button className="vote-button secondary" disabled={busy || locked} onClick={() => nav("/vote/ballot?step=1")}>Edit</button></div>
       </section>}
 
       {stage === "receipt" && receipt && <section className="vote-card vote-receipt">
         <VoteCardHeading number={4} title="Your voting receipt" detail="Completed" />
         <span className="vote-receipt-icon"><Icon name="check" size={34} /></span><h2>Thank you for voting! ✔</h2><p className="vote-subtitle">Your submission is complete. Keep your receipt.</p>
         <div className="vote-receipt-code"><span>Receipt code</span><strong className="mono">{receipt.receiptCode}</strong></div>
-        <div className="vote-receipt-links">{receipt.explorers.length ? receipt.explorers.map((u,i) => <a key={u} href={u} target="_blank" rel="noreferrer"><Icon name="external" size={15} />View on blockchain{receipt.explorers.length > 1 ? ` (${i + 1})` : ""}</a>) : <p>You abstained for all positions, so there is no blockchain transaction.</p>}</div>
-        <p className="vote-subtitle">Save your receipt code and verify it at <Link to="/verify">/verify</Link>. Your selections may be visible in the transaction; share it carefully.</p>
+        <p className="vote-subtitle">Save your receipt code and verify it at <Link to="/verify">/verify</Link>.</p>
         <div className="vote-actions"><button className="vote-button primary" onClick={reset}>Done<Icon name="check" size={17} /></button><button className="vote-button secondary" onClick={() => window.print()}><Icon name="ledger" size={16} />Print</button></div>
       </section>}
     </div>

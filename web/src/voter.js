@@ -5,6 +5,7 @@ export async function vapi(path, { method = "GET", body } = {}) {
     method,
     headers: {
       "Content-Type": "application/json",
+      'X-ANHS-Request': '1',
       ...(vToken() ? { Authorization: `Bearer ${vToken()}` } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,

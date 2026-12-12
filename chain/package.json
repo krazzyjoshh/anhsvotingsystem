@@ -1,11 +1,17 @@
 {
   "license": "ISC",
   "scripts": {
+    "build": "anchor build --arch v0",
+    "test": "anchor test --validator legacy --skip-build",
     "lint:fix": "prettier */*.js \"*/**/*{.js,.ts}\" -w",
     "lint": "prettier */*.js \"*/**/*{.js,.ts}\" --check"
   },
   "dependencies": {
-    "@anchor-lang/core": "^1.1.2"
+    "@anchor-lang/core": "1.2.0"
+  },
+  "resolutions": {
+    "toml": "5.0.1",
+    "jayson": "5.0.0"
   },
   "devDependencies": {
     "chai": "^4.3.4",

@@ -1,0 +1,114 @@
+[
+  {
+    "path": "web/src/admin.css",
+    "sha256": "40848589302aa00f7675ca1555bb9db3d954116ca949c966815bdb992e103c78"
+  },
+  {
+    "path": "web/src/admin.jsx",
+    "sha256": "7eb38fea3312a200c9dbbf7b4513b35ec34196953c0bc1b4adad0ea5488ec247"
+  },
+  {
+    "path": "web/src/api.js",
+    "sha256": "525808385a18f275f739725188c6fe6fb69eeffba9c22e4778f9926c3d6179a6"
+  },
+  {
+    "path": "web/src/App.jsx",
+    "sha256": "9e2667a81ba7020709ee83a74bd454dbc9bda3acbb15e07fa6aee4dfc5226ec2"
+  },
+  {
+    "path": "web/src/components/AdminShell.jsx",
+    "sha256": "8140f3ab38a29852ac3d32d547ae7007f6a0013d02ca5be4cd2c1902c55be572"
+  },
+  {
+    "path": "web/src/components/DashboardCharts.jsx",
+    "sha256": "b08d80e4418063344616413992287acb6be1cb253e7fa359398034dada4c572b"
+  },
+  {
+    "path": "web/src/components/PageUI.jsx",
+    "sha256": "351a9adce08803870f797a3306572279f8bfce8b47d014ce61489ecd1367ad80"
+  },
+  {
+    "path": "web/src/components/PublicHeader.jsx",
+    "sha256": "1b99e60ba32fe2ef68182296306e1fd162930078daa3b7aeb9470635d453b58b"
+  },
+  {
+    "path": "web/src/components/StudentCsvImport.jsx",
+    "sha256": "1b580ef4e8455ddbaf3b1279c26e08a2aa7eee230aa5a970972e791d574c2364"
+  },
+  {
+    "path": "web/src/components/StudentModal.jsx",
+    "sha256": "00088f870549daba3edc10cd3bd603d99f80a7a5ad3aa73d441ac1ab91372937"
+  },
+  {
+    "path": "web/src/main.jsx",
+    "sha256": "ab43d92e1df34165a7b509c355c03cea008b3e8ba9a0de51edaea2e9ecb17ed5"
+  },
+  {
+    "path": "web/src/pages/Blockchain.jsx",
+    "sha256": "d9d1604d32ac001a0f23c82af642fe65bfe081dbc1a8a5f46918eb6da23c0a77"
+  },
+  {
+    "path": "web/src/pages/Candidates.jsx",
+    "sha256": "dcc662fc4afba79dc3bdc250aecd01a58c0e73655133fa417dbd7e5ccf0982a7"
+  },
+  {
+    "path": "web/src/pages/Dashboard.jsx",
+    "sha256": "bc1e6a895f02aa7e7d81d8cb3fe9893c31bacba846cb09812d3b97460f258ac9"
+  },
+  {
+    "path": "web/src/pages/Home.jsx",
+    "sha256": "15e486b62d50558cb7c0b4e9ae503d4df550d409d6d731da1b17fdd52df4f789"
+  },
+  {
+    "path": "web/src/pages/Ledger.jsx",
+    "sha256": "5ed38be7b6b639e5bfdf6205584eabc3cf13f4db3748ee6c8e007cc30ffe25c6"
+  },
+  {
+    "path": "web/src/pages/Login.jsx",
+    "sha256": "7b70fb8f56584cbb53e11892a8616f7e6d0e16cb9a24bbf37591b0a7231da14d"
+  },
+  {
+    "path": "web/src/pages/Students.jsx",
+    "sha256": "5d72f4263e2ffb54fbc18b5d9009421bd9667c0dc47bd524207a42290bb8e388"
+  },
+  {
+    "path": "web/src/pages/Tokens.jsx",
+    "sha256": "e289d2b67bae6e0d955eea9ed6aa2c9b11a109d849c8f4bf603791cd8d9672b7"
+  },
+  {
+    "path": "web/src/pages/TokensPrint.jsx",
+    "sha256": "a87513f905306b64ab351962258733560d618f113aa5e4bc88f2a090f87a20d8"
+  },
+  {
+    "path": "web/src/pages/Verify.jsx",
+    "sha256": "34d2d4a5495ae2e895ad2fbf40c080f69ecad06c22ac112e6d12d7d66593bc76"
+  },
+  {
+    "path": "web/src/pages/Vote.jsx",
+    "sha256": "6f3cd75bcaaf182f80e4e6b7e852b88565b20eca50c92e9f4c06dc92ca52f4d6"
+  },
+  {
+    "path": "web/src/pages.css",
+    "sha256": "5b8b76bd9c5f66014eec1c8d70a6284f49b74c33e2235b0f2ab8570b24203ea1"
+  },
+  {
+    "path": "web/src/public.js",
+    "sha256": "52501f335758c75cb256da872ce31b8a86c3e44d130cd91b50e2f5edfccd5e1d"
+  },
+  {
+    "path": "web/src/styles.css",
+    "sha256": "56aab326fb74c0e11193b2e7338d173af0021d771da06b9384ad9e5b780584f8"
+  },
+  {
+    "path": "web/src/ui.jsx",
+    "sha256": "41f6c5fc0af3cda99b8bc34eebf1970e51b0693fec1d3f67466563e386d80805"
+  },
+  {
+    "path": "web/src/vote.css",
+    "sha256": "c8887bd2da5f32d30ae446a54c586a0a38a5d6af78c5cac242a2dbf43154c14e"
+  },
+  {
+    "path": "web/src/voter.js",
+    "sha256": "a33f4012eb242c9221e712c4e57a5269ff6b2c3af0efcbab321fd71ffa6ddcb3"
+  }
+]

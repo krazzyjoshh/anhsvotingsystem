@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "01-public-results",
+    "title": "Public results · Closed election",
+    "route": "/",
+    "w": 1440,
+    "h": 1100,
+    "note": "Closed-election state. Candidate totals can differ from completed submissions because of abstentions."
+  },
+  {
+    "slug": "02-public-voting-open",
+    "title": "Public election · Counts hidden",
+    "route": "/",
+    "w": 1440,
+    "h": 1100,
+    "note": "Open-election state follows the existing public results visibility rule."
+  },
+  {
+    "slug": "03-voter-token",
+    "title": "Voter · Token verification",
+    "route": "/vote",
+    "w": 1440,
+    "h": 1000,
+    "note": ""
+  },
+  {
+    "slug": "04-voter-welcome",
+    "title": "Voter · Access verified",
+    "route": "/vote/dashboard",
+    "w": 1440,
+    "h": 1000,
+    "note": ""
+  },
+  {
+    "slug": "05-voter-ballot",
+    "title": "Voter · Choose a candidate",
+    "route": "/vote/ballot?step=1",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "06-voter-review",
+    "title": "Voter · Review ballot",
+    "route": "/vote/review",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "07-voter-receipt",
+    "title": "Voter · Voting receipt",
+    "route": "/vote/receipt",
+    "w": 1440,
+    "h": 1100,
+    "note": "Receipt success does not assert a separate blockchain verification. All-abstain variant is documented."
+  },
+  {
+    "slug": "08-verify-receipt",
+    "title": "Public · Verify a receipt",
+    "route": "/verify",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "09-admin-login",
+    "title": "Admin · Sign in",
+    "route": "/admin/login",
+    "w": 1440,
+    "h": 1000,
+    "note": ""
+  },
+  {
+    "slug": "10-admin-dashboard",
+    "title": "Admin · Election dashboard",
+    "route": "/admin",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "11-admin-students",
+    "title": "Admin · Student directory",
+    "route": "/admin/students",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "12-admin-candidates",
+    "title": "Admin · Candidates and positions",
+    "route": "/admin/candidates",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "13-admin-tokens",
+    "title": "Admin · Voting tokens",
+    "route": "/admin/tokens",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "14-admin-blockchain",
+    "title": "Admin · Blockchain setup",
+    "route": "/admin/blockchain",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "15-admin-ledger",
+    "title": "Admin · On-chain ledger",
+    "route": "/admin/ledger",
+    "w": 1440,
+    "h": 1100,
+    "note": ""
+  },
+  {
+    "slug": "16-token-print",
+    "title": "Print · Voting token tickets",
+    "route": "/admin/tokens/print",
+    "w": 794,
+    "h": 1123,
+    "note": ""
+  },
+  {
+    "slug": "17-mobile-token",
+    "title": "Mobile · Token verification",
+    "route": "/vote",
+    "w": 390,
+    "h": 844,
+    "note": ""
+  },
+  {
+    "slug": "18-mobile-ballot",
+    "title": "Mobile · Choose a candidate",
+    "route": "/vote/ballot?step=1",
+    "w": 390,
+    "h": 920,
+    "note": ""
+  },
+  {
+    "slug": "19-overlays-and-states",
+    "title": "Components · Dialogs and feedback",
+    "route": "Component specification",
+    "w": 1440,
+    "h": 1200,
+    "note": ""
+  },
+  {
+    "slug": "20-design-foundations",
+    "title": "Design system · Foundations",
+    "route": "Style guide",
+    "w": 1440,
+    "h": 1200,
+    "note": ""
+  }
+]

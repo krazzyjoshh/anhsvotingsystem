@@ -1,0 +1,227 @@
+{
+  "screens": 20,
+  "sourceErrors": [],
+  "unmatchedAPIRequests": [],
+  "comparisons": [
+    {
+      "slug": "01-public-results",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 2332800,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 128
+    },
+    {
+      "slug": "02-admin-login",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "changedPercent": 0,
+      "maxDelta": 2,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 18
+    },
+    {
+      "slug": "03-admin-dashboard",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 3885120,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 210
+    },
+    {
+      "slug": "04-students",
+      "sameSize": true,
+      "changedPixels": 161,
+      "totalPixels": 1594080,
+      "changedPercent": 0.0101,
+      "maxDelta": 72,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 127
+    },
+    {
+      "slug": "05-add-student",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1594080,
+      "changedPercent": 0,
+      "maxDelta": 1,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 127
+    },
+    {
+      "slug": "06-csv-upload",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1594080,
+      "changedPercent": 0,
+      "maxDelta": 1,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 127
+    },
+    {
+      "slug": "07-candidates",
+      "sameSize": true,
+      "changedPixels": 384,
+      "totalPixels": 1722240,
+      "changedPercent": 0.0223,
+      "maxDelta": 69,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 84
+    },
+    {
+      "slug": "08-add-candidate",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1722240,
+      "changedPercent": 0,
+      "maxDelta": 1,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 107
+    },
+    {
+      "slug": "09-tokens",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1740960,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 106
+    },
+    {
+      "slug": "10-blockchain",
+      "sameSize": true,
+      "changedPixels": 138,
+      "totalPixels": 2060640,
+      "changedPercent": 0.0067,
+      "maxDelta": 79,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 62
+    },
+    {
+      "slug": "11-ledger",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1474560,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 63
+    },
+    {
+      "slug": "12-voter-token",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 10
+    },
+    {
+      "slug": "13-voter-welcome",
+      "sameSize": true,
+      "changedPixels": 73,
+      "totalPixels": 1440000,
+      "changedPercent": 0.00507,
+      "maxDelta": 54,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 11
+    },
+    {
+      "slug": "14-voter-ballot",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1460160,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 19
+    },
+    {
+      "slug": "15-voter-review",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1548000,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 23
+    },
+    {
+      "slug": "16-voter-receipt",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 15
+    },
+    {
+      "slug": "17-verify-receipt",
+      "sameSize": true,
+      "changedPixels": 45,
+      "totalPixels": 1440000,
+      "changedPercent": 0.00313,
+      "maxDelta": 53,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 19
+    },
+    {
+      "slug": "18-token-print",
+      "sameSize": true,
+      "changedPixels": 112,
+      "totalPixels": 891662,
+      "changedPercent": 0.01256,
+      "maxDelta": 53,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 22
+    },
+    {
+      "slug": "19-mobile-token",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 329160,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 10
+    },
+    {
+      "slug": "20-mobile-ballot",
+      "sameSize": true,
+      "changedPixels": 0,
+      "totalPixels": 360360,
+      "changedPercent": 0,
+      "maxDelta": 0,
+      "scripts": 0,
+      "images": true,
+      "textNodes": 19
+    }
+  ]
+}

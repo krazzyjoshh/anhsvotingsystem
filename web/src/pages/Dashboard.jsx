@@ -20,7 +20,7 @@ export default function Dashboard() {
     ["Turnout", s ? `${s.turnout}%` : null, "turnout", "Share of active students", "Participation"],
     ["Positions", s?.positions, "ledger", "Positions on the ballot", "Ballot"],
     ["Candidates", s?.candidates, "candidate", "Current candidates", "Election"],
-    ["Tokens", s?.tokens, "key", "Issued voting tokens", r?.published && s ? `${percent(r.tokensRegistered, s.tokens)}% registered` : "Registration"],
+    ["Tokens", s?.tokens, "key", "Issued voting tokens", r?.published && s?.protocol !== "receipt-v2" && s ? `${percent(r.tokensRegistered, s.tokens)}% registered` : "Registration"],
     ["Used tokens", s?.usedTokens, "shield", "Used to vote", s ? `${percent(s.usedTokens, s.tokens)}% used` : "—"],
   ];
   function download() {
@@ -48,8 +48,8 @@ export default function Dashboard() {
     <div className="admin-election-strip">
       <div><div className="admin-status-line"><span>Election status: <b className={`admin-pill ${status === "open" ? "success" : "neutral"}`}>{statusLabel(status)}</b></span>
         <span className="admin-strip-divider">•</span><span>Blockchain: <b className="admin-pill">{r ? r.published ? "Published" : "Not yet published" : "Checking…"}</b></span></div>
-        <p>Tokens registered on the blockchain: <b className="admin-number-chip">{r?.published ? r.tokensRegistered : "—"}</b></p></div>
-      <div className="admin-chain-summary">{r?.electionAddress && <a href={`https://explorer.solana.com/address/${r.electionAddress}?cluster=devnet`} target="_blank" rel="noreferrer"><Icon name="chain" size={14} />{r.electionAddress.slice(0, 7)}…{r.electionAddress.slice(-7)}<Icon name="external" size={12} /></a>}
+        <p>{s?.protocol === "receipt-v2" ? "Voting tokens are verified privately by the server." : "Tokens registered on the blockchain:"} <b className="admin-number-chip">{r?.published ? r.tokensRegistered : "—"}</b></p></div>
+      <div className="admin-chain-summary">{r?.explorerLinks?.election && <a href={r.explorerLinks.election} target="_blank" rel="noreferrer"><Icon name="chain" size={14} />{r.electionAddress.slice(0, 7)}…{r.electionAddress.slice(-7)}<Icon name="external" size={12} /></a>}
         <span><i className={`admin-status-dot ${error ? "is-warning" : ""}`} />{error ? "Update error" : busy ? "Updating…" : "Automatic updates every 5 seconds"}</span>
         <small>Last updated: <strong>{lastUpdated?.toLocaleTimeString("en-PH") || "Waiting…"}</strong></small></div>
     </div>

@@ -18,6 +18,8 @@ export default function AdminShell() {
   const [menu, setMenu] = useState(false);
   const [notices, setNotices] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
   const profileWrap = useRef(null);
   const profileButton = useRef(null);
   const logoutButton = useRef(null);
@@ -62,9 +64,17 @@ export default function AdminShell() {
     };
   }, [profileOpen]);
   const status = electionStatus(stats, results);
-  const mismatch = stats && results?.published && results.tokensRegistered !== stats.tokens;
+  const mismatch = stats?.protocol !== "receipt-v2" && stats && results?.published && results.tokensRegistered !== stats.tokens;
   const time = lastUpdated?.toLocaleTimeString("en-PH", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  function signOut() { logout(); nav("/admin/login", { replace: true }); }
+  async function signOut() {
+    if (signingOut) return;
+    setSigningOut(true); setSignOutError('');
+    try {
+      await api('/admin/logout', { method: 'POST', body: {} });
+      logout(); nav('/admin/login', { replace: true });
+    } catch { setSignOutError('Unable to log out. Check your connection and try again.'); }
+    finally { setSigningOut(false); }
+  }
   return <div className="admin-shell">
     {menu && <button className="admin-mobile-overlay" aria-label="Close menu" onClick={() => setMenu(false)} />}
     <aside className={`admin-sidebar ${menu ? "is-open" : ""}`}>
@@ -98,7 +108,8 @@ export default function AdminShell() {
             <button type="button" ref={profileButton} className="admin-avatar admin-top-avatar" title={admin.email} aria-label="Admin account options" aria-expanded={profileOpen} aria-controls="admin-profile-panel" onClick={() => { setNotices(false); setProfileOpen(!profileOpen); }}><Icon name="person" size={18} /></button>
             {profileOpen && <div id="admin-profile-panel" className="admin-profile-panel" role="region" aria-label="Admin account">
               <div className="admin-account-info"><div><strong>Election Admin</strong><small title={admin.email}>{admin.email}</small></div></div>
-              <button type="button" ref={logoutButton} className="admin-signout" onClick={signOut}><Icon name="logout" size={18} />Logout</button>
+              {signOutError && <p role="alert">{signOutError}</p>}
+              <button type="button" ref={logoutButton} className="admin-signout" disabled={signingOut} onClick={signOut}><Icon name="logout" size={18} />{signingOut ? 'Logging out...' : 'Logout'}</button>
             </div>}
           </div>
         </div>

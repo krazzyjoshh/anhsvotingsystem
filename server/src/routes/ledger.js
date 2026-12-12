@@ -4,6 +4,7 @@ const election = require("../election");
 const { transactions } = require("../receipts");
 const router = express.Router();
 router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
+router.get('/ledger/audit', (_req,res) => res.json({ actions:db.prepare('SELECT * FROM admin_audit ORDER BY id DESC LIMIT 100').all() }));
 async function summary(fresh = false) {
   const id = election.electionId();
   const result = election.published() ? await election.snapshot({ fresh }) : null;
@@ -13,6 +14,7 @@ async function summary(fresh = false) {
       kind: r.kind, signature: signatures[0] ?? null, explorer: signatures[0] ? chain.explorerTx(signatures[0]) : null,
       transactions: signatures.map((signature) => ({ signature, explorer: chain.explorerTx(signature) })) }; });
   return { electionId: id, address: result?.electionAddress ?? "", status: result ? election.statusName(result.status) : "pending",
+    explorer: result ? chain.explorerTx(result.electionAddress).replace('/tx/', '/address/') : null,
     tokensRegistered: result?.tokensRegistered ?? 0, published: Boolean(result),
     positions: result?.positions.map((p) => ({ index: p.index, name: p.name, totalVotes: p.candidates.reduce((n, c) => n + c.votes, 0) })) ?? [],
     receipts, legacyReceipts: db.prepare("SELECT COUNT(*) AS n FROM receipts WHERE election_id IS NULL").get().n };
@@ -25,8 +27,10 @@ router.post("/ledger/verify", async (_req, res) => {
   const all = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens").get().n;
   const eligible = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens t JOIN students s ON s.id = t.student_id WHERE s.active = 1").get().n;
   const used = db.prepare("SELECT COUNT(*) AS n FROM voting_tokens WHERE used = 1").get().n;
-  add("tokens", !data.published ? "N/A" : data.tokensRegistered === all ? "PASS" : "WARNING",
-    `${data.tokensRegistered} registered on the blockchain; ${all} total tokens; ${eligible} currently eligible. Only active students are registered when publishing.`);
+  const modern = require('../registration-security').modern();
+  add("tokens", modern || !data.published ? "N/A" : data.tokensRegistered === all ? "PASS" : "WARNING",
+    modern ? `${eligible} tokens are eligible off-chain. Receipt voting requires no on-chain token registration.` :
+      `${data.tokensRegistered} registered on the blockchain; ${all} total tokens; ${eligible} currently eligible. Only active students are registered when publishing.`);
   for (const p of data.positions) add(`position:${p.index}`, p.totalVotes <= used ? "PASS" : "FAIL",
     `${p.name}: ${p.totalVotes} votes; ${used} used tokens. Used tokens include all-abstain submissions.`);
   add("receipts", data.receipts.length === used ? "PASS" : "FAIL", `${data.receipts.length} receipts for this election; ${used} used tokens.`);

@@ -19,7 +19,9 @@ async function expectError(p: Promise<any>, expected: string) {
 }
 
 describe("voting-system (token-based)", () => {
-  const provider = anchor.AnchorProvider.env();
+  const configured = anchor.AnchorProvider.env();
+  const provider = new anchor.AnchorProvider(configured.connection, configured.wallet,
+    { commitment: 'confirmed', preflightCommitment: 'confirmed' });
   anchor.setProvider(provider);
   const program = anchor.workspace.votingSystem as Program<VotingSystem>;
   const authority = provider.wallet.publicKey;

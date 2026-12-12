@@ -1,0 +1,22 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { DatabaseSync } = require('node:sqlite');
+test('registration migration preserves legacy students, token codes, election settings and revocations on repeat', () => {
+  const db = new DatabaseSync(':memory:');
+  db.transaction = (fn) => () => { db.exec('BEGIN'); try { const result = fn(); db.exec('COMMIT'); return result; } catch (e) { db.exec('ROLLBACK'); throw e; } };
+  db.exec(`CREATE TABLE students(id INTEGER PRIMARY KEY, has_voted INTEGER);
+    CREATE TABLE voting_tokens(id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, student_id INTEGER, used INTEGER);
+    CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT);
+    INSERT INTO students VALUES(1,1), (2,0);
+    INSERT INTO voting_tokens VALUES(1,'OLD001AA',1,1), (2,'OLD002BB',2,0);
+    INSERT INTO settings VALUES('election_id','101'), ('election_address','saved-address');`);
+  const migrate = require('../src/registration-schema'); migrate(db);
+  assert.equal(db.prepare('SELECT code FROM voting_tokens WHERE id=1').get().code, 'OLD001AA');
+  assert.equal(db.prepare('SELECT state FROM voting_tokens WHERE id=1').get().state, 'USED');
+  assert.equal(db.prepare('SELECT registration_status FROM students WHERE id=1').get().registration_status, 'VOTED');
+  assert.equal(db.prepare('SELECT registration_status FROM students WHERE id=2').get().registration_status, 'VERIFIED');
+  assert.equal(db.prepare("SELECT value FROM settings WHERE key='election_address'").get().value, 'saved-address');
+  db.exec("UPDATE voting_tokens SET state='REVOKED' WHERE id=2"); migrate(db);
+  assert.equal(db.prepare('SELECT state FROM voting_tokens WHERE id=2').get().state, 'REVOKED');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM voting_tokens').get().n, 2); db.close();
+});

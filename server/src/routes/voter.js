@@ -9,6 +9,7 @@ const models = require("../models");
 const { voterReceipt } = require("../receipts");
 const { requireVoter } = require("../auth");
 const { logError } = require("../errors");
+const registration = require('../registration-security');
 const router = express.Router();
 const fail = (status, message, code) => Object.assign(new Error(message), { status, code });
 router.use((_req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
@@ -22,16 +23,18 @@ const recordFail = (ip) => {
 };
 
 function loadToken(tokenId, allowUsed = false) {
-  const row = db.prepare(`SELECT t.*, s.active AS student_active FROM voting_tokens t
+  const row = db.prepare(`SELECT t.*, s.active AS student_active, s.has_voted AS student_voted FROM voting_tokens t
     LEFT JOIN students s ON s.id = t.student_id WHERE t.id = ?`).get(tokenId);
   if (!row) throw fail(401, "Token not found.");
+  if (row.state === 'REVOKED') throw fail(401, 'This token is no longer active.');
   if (row.used && !allowUsed) throw fail(409, "This token has already been used.", "TOKEN_USED");
+  if (row.student_voted && !allowUsed) throw fail(409, 'This student has already voted.', 'TOKEN_USED');
   if (!row.student_id || !row.student_active) throw fail(403, "The student is inactive. Contact COMELEC.");
   return row;
 }
 function sessionElection(req) {
   const id = election.electionId();
-  if (req.voterElectionId !== id) throw fail(401, "This is a different election. Log in again with your token.");
+  if (req.voterElectionId !== id) throw fail(401, "This is a different election. Log in again with your token.", 'VOTE_SESSION');
   return id;
 }
 async function openElection() {
@@ -55,17 +58,31 @@ async function ballotPositions(result) {
 function ownReceipt(row, id) {
   return db.prepare("SELECT * FROM receipts WHERE election_id = ? AND token_hash = ?").get(id, tokenHash(row.code));
 }
-router.post("/login", async (req, res) => {
+router.post("/login", registration.csrf, async (req, res) => {
+  registration.rateLimit(`vote-token:${req.ip}`,30,600000);
+  const verification = require('./vote-verification');
+  const challenge = db.prepare('SELECT student_id FROM vote_email_verifications WHERE id=?').get(String(req.body?.verificationId || '').slice(0,128));
+  if (!challenge) throw fail(401, 'Confirm your email before entering your own voting token.');
+  verification.confirmed(req.body.verificationId, challenge.student_id);
   if (recent(req.ip).length >= 10) throw fail(429, "Too many failed attempts. Please wait one minute.");
   const code = String(req.body?.token ?? "").trim().toUpperCase();
-  const found = /^[A-Z0-9]{8}$/.test(code) ? db.prepare("SELECT id FROM voting_tokens WHERE code = ?").get(code) : null;
+  const found = /^[A-F0-9]{32}$/.test(code) ? db.prepare("SELECT id FROM voting_tokens WHERE token_hash = ?").get(registration.tokenHash(code)) :
+    /^[A-Z0-9]{8}$/.test(code) ? db.prepare("SELECT id FROM voting_tokens WHERE source = 'legacy' AND code = ?").get(code) : null;
   if (!found) { recordFail(req.ip); throw fail(401, "Invalid token. Please check it and try again."); }
-  loadToken(found.id);
+  const owner = loadToken(found.id);
+  if (owner.student_id !== challenge.student_id) { recordFail(req.ip); throw fail(401, 'Invalid token. Please check it and try again.'); }
   const id = election.electionId();
   await openElection();
   if (election.electionId() !== id) throw fail(409, "The election changed. Please try again.");
   loadToken(found.id);
-  const token = voterSessions.create(found.id, id);
+  const token = db.transaction(() => {
+    verification.confirmed(req.body.verificationId, owner.student_id);
+    loadToken(found.id);
+    const session = voterSessions.create(found.id, id, registration.modern() ? registration.nullifier(code, id) : undefined, true);
+    const claimed = db.prepare("UPDATE vote_email_verifications SET consumed=1 WHERE id=? AND consumed=0 AND status='confirmed'").run(req.body.verificationId);
+    if (!claimed.changes) throw fail(401,'Start email verification again.');
+    return session;
+  })();
   res.json({ token });
 });
 router.post("/logout", requireVoter, (req, res) => {
@@ -87,86 +104,71 @@ router.get("/ballot", requireVoter, async (req, res) => {
 router.get("/receipt", requireVoter, (req, res) => {
   const id = sessionElection(req);
   const row = loadToken(req.tokenId, true);
-  const receipt = ownReceipt(row, id);
+  const receipt = registration.modern() ? require('../wallet-voting').receipt(id, req.voterNullifier) : ownReceipt(row, id);
   if (!receipt) throw fail(404, "No completed receipt yet.");
   res.json(voterReceipt(receipt));
 });
 
-const inflight = new Set();
-router.post("/submit", requireVoter, async (req, res, next) => {
-  const id = sessionElection(req);
-  const tokenId = req.tokenId;
-  const key = `${id}:${tokenId}`;
-  if (inflight.has(key)) throw fail(423, "Your vote is still being processed. Please wait.");
-  inflight.add(key);
+const wallet = require('../wallet-voting');
+router.use('/wallet', registration.csrf);
+function walletAction(handler) {
+  return async (req, res, next) => {
+    try {
+      sessionElection(req);
+      registration.rateLimit('wallet:' + req.voterElectionId + ':' + req.tokenId, 90, 60000);
+      const result = await wallet.exclusive(req, () => handler(req));
+      res.json(result);
+    } catch (error) { next(wallet.safe(error)); }
+  };
+}
+router.get('/wallet/balance', requireVoter, walletAction(req => wallet.info(req.query.wallet)));
+router.post('/wallet/prepare', requireVoter, walletAction(async req => {
+  if (registration.modern()) throw fail(410,'Voting is funded by the school. Submit your ballot without connecting a wallet.','VOTE_SPONSORED');
+  const row = loadToken(req.tokenId, true);
+  if (!election.published()) throw fail(403, 'The election is not published.');
+  const snapshot = await election.snapshot({ fresh: true });
+  return wallet.prepare(req, row, await ballotPositions(snapshot), snapshot.status);
+}));
+router.post('/wallet/broadcast', requireVoter, walletAction(wallet.broadcast));
+router.get('/wallet/intents/:id', requireVoter, walletAction(req => wallet.status(req, req.params.id)));
+// Previously signed wallet intents may finish; new votes are signed and funded
+// by the configured school relayer, after the same verified voter session.
+router.post('/submit', requireVoter, registration.csrf, async (req,res,next)=>{
+  if(req.body?.intentId)return walletAction(wallet.confirm)(req,res,next);
+  const sponsored=require('../sponsored-voting');
+  try{
+    sessionElection(req);
+    registration.rateLimit(`sponsored-submit:${req.voterElectionId}:${req.tokenId}`,15,60000);
+    if(!registration.modern())throw fail(409,'This election does not support school-funded voting.','VOTE_PROTOCOL');
+    if(!req.body || typeof req.body!=='object' || Array.isArray(req.body) || !req.body.selections || typeof req.body.selections!=='object' || Array.isArray(req.body.selections) || Object.keys(req.body).some(key=>key!=='selections'))
+      throw fail(400,'Submit a completed ballot.','VOTE_BALLOT');
+    const snapshot=await election.snapshot({fresh:true});
+    res.json(await sponsored.submit(req,await ballotPositions(snapshot),snapshot.status));
+  }catch(error){next(sponsored.safe(error));}
+});
+router.get('/submission',requireVoter,async(req,res,next)=>{
+  const sponsored=require('../sponsored-voting');
+  try{sessionElection(req);registration.rateLimit(`sponsored-status:${req.voterElectionId}:${req.tokenId}`,90,60000);res.json(await sponsored.status(req));}
+  catch(error){next(sponsored.safe(error));}
+});
+// This constrained read proxy keeps dedicated RPC credentials on the server.
+// Signed transactions use /wallet/broadcast, which checks the exact intent.
+router.post('/wallet/rpc', requireVoter, async (req, res, next) => {
   try {
-    const row = loadToken(tokenId, true);
-    const previousReceipt = ownReceipt(row, id);
-    if (previousReceipt) return res.json(voterReceipt(previousReceipt)); // Lost-response recovery.
-    if (row.used) throw fail(409, "This token has already been used.", "TOKEN_USED");
-    if (!election.published()) throw fail(403, "The election has not been published yet.");
-    const result = await election.snapshot({ fresh: true });
-    const positions = await ballotPositions(result);
-    if (!positions.length) throw fail(400, "There are no positions on the ballot.");
-    const sel = req.body?.selections;
-    if (!sel || typeof sel !== "object" || Array.isArray(sel)) throw fail(400, "Please complete the ballot.");
-    const indexed = positions.map((p) => {
-      if (!Object.prototype.hasOwnProperty.call(sel, String(p.id))) throw fail(400, `No selection for ${p.name}.`);
-      if (sel[p.id] === null) return null;
-      const candidateIndex = p.candidates.findIndex((c) => c.id === sel[p.id]);
-      if (candidateIndex < 0) throw fail(400, "Invalid candidate.");
-      return { positionIndex: p.index, candidateIndex };
+    registration.rateLimit('wallet-rpc:' + req.tokenId, 90, 60000);
+    const body = req.body;
+    const methods = ['getVersion','getGenesisHash','getSlot','getBalance','getBlockHeight','getLatestBlockhash','getSignatureStatuses','getFeeForMessage','isBlockhashValid'];
+    if (!body || body.jsonrpc !== '2.0' || !methods.includes(body.method) || !Array.isArray(body.params || []) || JSON.stringify(body).length > 4096)
+      throw fail(400, 'Unsupported wallet RPC request.');
+    const network = require('../solana-network');
+    const rpc = await require('../rpc-fetch').createRpcFetch()(network.config().endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
-    const completed = [];
-    // Fixed position groups keep retries stable even when some positions are abstentions.
-    for (let batchIndex = 0; batchIndex * 6 < indexed.length; batchIndex++) {
-      const batch = indexed.slice(batchIndex * 6, batchIndex * 6 + 6).filter(Boolean);
-      const saved = db.prepare("SELECT * FROM submission_batches WHERE election_id = ? AND token_id = ? AND batch_index = ?").get(id, tokenId, batchIndex);
-      if (saved) {
-        const [state] = await chain.signatureStatuses([saved.signature]);
-        if (state && !state.err && ["confirmed", "finalized"].includes(state.confirmationStatus)) {
-          if (!await chain.matchesVoteTransaction(saved.signature, id, row.code, batch))
-            throw fail(409, "The ballot does not match the submitted batch. Keep your original selections and contact COMELEC.", "BALLOT_LOCKED");
-          db.prepare("UPDATE submission_batches SET state = 'confirmed' WHERE election_id = ? AND token_id = ? AND batch_index = ?").run(id, tokenId, batchIndex);
-          completed.push({ batchIndex, signature: saved.signature });
-          continue;
-        }
-        if (saved.state === "confirmed" || state && !state.err || !state && await chain.blockHeight() <= saved.last_valid_block_height)
-          throw fail(503, "Waiting for confirmation of the previous transaction. Please try again later.");
-        // A missing signature after expiry is uncertain: check vote records before any resend.
-        if (!state && await chain.hasVoteRecords(id, row.code, batchIndex * 6, Math.min(6, indexed.length - batchIndex * 6)))
-          throw fail(503, "A batch was recorded on the blockchain, but its signature history is incomplete. Contact COMELEC.");
-      }
-      if (!batch.length) continue;
-      if (result.status !== 1) throw fail(403, "Voting is closed. Contact COMELEC if a batch is pending.");
-      const sent = await chain.vote(id, row.code, batch, ({ signature, lastValidBlockHeight }) => {
-        db.prepare(`INSERT INTO submission_batches (election_id, token_id, batch_index, signature, last_valid_block_height, state)
-          VALUES (?, ?, ?, ?, ?, 'prepared') ON CONFLICT(election_id, token_id, batch_index)
-          DO UPDATE SET signature = excluded.signature, last_valid_block_height = excluded.last_valid_block_height, state = 'prepared'`)
-          .run(id, tokenId, batchIndex, signature, lastValidBlockHeight);
-      });
-      db.prepare("UPDATE submission_batches SET state = 'confirmed' WHERE election_id = ? AND token_id = ? AND batch_index = ?").run(id, tokenId, batchIndex);
-      completed.push({ batchIndex, signature: sent.signature });
-    }
-    if (!completed.length && result.status !== 1) throw fail(403, "Voting is closed.");
-    if (election.electionId() !== id) throw fail(409, "The election changed during processing. Contact COMELEC.");
-    const receiptCode = makeCode();
-    db.transaction(() => {
-      db.prepare("UPDATE voting_tokens SET used = 1, used_at = datetime('now') WHERE id = ?").run(tokenId);
-      db.prepare("UPDATE students SET has_voted = 1, voted_at = datetime('now') WHERE id = ?").run(row.student_id);
-      const receipt = db.prepare("INSERT INTO receipts (receipt_code, token_hash, solana_signature, election_id, kind) VALUES (?, ?, ?, ?, ?)")
-        .run(receiptCode, tokenHash(row.code), completed[0]?.signature ?? null, id, completed.length ? "onchain" : "abstain");
-      for (const t of completed) db.prepare("INSERT INTO receipt_transactions (receipt_id, signature, batch_index) VALUES (?, ?, ?)")
-        .run(receipt.lastInsertRowid, t.signature, t.batchIndex);
-    })();
-    election.invalidate();
-    res.json(voterReceipt(ownReceipt(row, id)));
-  } catch (error) {
-    if (!error.status || [402, 502].includes(error.status)) {
-      logError("voter_submission_failed", error);
-      return next(fail(503, "The system is temporarily unavailable. Please try again later or contact COMELEC."));
-    }
-    next(error);
-  } finally { inflight.delete(key); }
+    if (!rpc.ok) throw fail(503, 'Solana RPC is unavailable.');
+    const result = await rpc.json();
+    if (result.error) return res.json({ jsonrpc: '2.0', id: body.id, error: { code: -32603, message: 'Solana RPC rejected the request.' } });
+    if (!Object.hasOwn(result,'result')) throw fail(503,'Solana RPC returned an invalid response.');
+    res.json({ jsonrpc: '2.0', id: body.id, result: result.result });
+  } catch (error) { next(wallet.safe(error)); }
 });
 module.exports = router;

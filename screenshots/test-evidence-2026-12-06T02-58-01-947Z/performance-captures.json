@@ -1,0 +1,37 @@
+[
+  {
+    "id": "P-01-student-login",
+    "file": "P-01-student-login.png",
+    "note": "Actual Chrome Network panel, browser cache disabled; fifth load; localhost production build"
+  },
+  {
+    "id": "P-01-admin-login",
+    "file": "P-01-admin-login.png",
+    "note": "Actual Chrome Network panel, browser cache disabled; fifth load; localhost production build"
+  },
+  {
+    "id": "P-01-receipt-verification",
+    "file": "P-01-receipt-verification.png",
+    "note": "Actual Chrome Network panel, browser cache disabled; fifth load; localhost production build"
+  },
+  {
+    "id": "P-02-status-and-duration",
+    "file": "P-02-status-and-duration.png",
+    "note": "Actual Chrome Network table: five request names, HTTP 200 statuses and durations; no headers or payloads"
+  },
+  {
+    "id": "P-02-api-timing",
+    "file": "P-02-api-timing.png",
+    "note": "Actual request name, status and Timing tab; no headers or payloads displayed"
+  },
+  {
+    "id": "P-05-status-and-duration",
+    "file": "P-05-status-and-duration.png",
+    "note": "Actual Chrome Network table: five request names, HTTP 200 statuses and durations; no headers or payloads"
+  },
+  {
+    "id": "P-05-api-timing",
+    "file": "P-05-api-timing.png",
+    "note": "Actual request name, status and Timing tab; no headers or payloads displayed"
+  }
+]

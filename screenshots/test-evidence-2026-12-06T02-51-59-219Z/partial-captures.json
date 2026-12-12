@@ -1,0 +1,167 @@
+[
+  {
+    "id": "F-18-candidate-saved",
+    "file": "F-18-candidate-saved.png",
+    "note": "Dummy candidate; saved through the actual candidate form"
+  },
+  {
+    "id": "F-19-voter-management",
+    "file": "F-19-voter-management.png",
+    "note": "Safe action on a dummy record; identifying columns masked"
+  },
+  {
+    "id": "F-20-saved-election-settings",
+    "file": "F-20-saved-election-settings.png",
+    "note": "Isolated test settings only; dates are informational"
+  },
+  {
+    "id": "F-13-starting-totals",
+    "file": "F-13-starting-totals.png",
+    "note": "Actual local-chain totals: Candidate A 0, Candidate B 0"
+  },
+  {
+    "id": "F-14-participation-before",
+    "file": "F-14-participation-before.png",
+    "note": "0 of 7 active dummy voters; 0% turnout"
+  },
+  {
+    "id": "F-16-admin-dashboard",
+    "file": "F-16-admin-dashboard.png",
+    "note": "Real admin session; no credentials or student records shown"
+  },
+  {
+    "id": "S-01-ballot-without-login",
+    "file": "S-01-ballot-without-login.png",
+    "note": "Actual protected-page redirect; safe current URL shown in caption"
+  },
+  {
+    "id": "U-01-student-login",
+    "file": "U-01-student-login.png",
+    "note": "Empty Student ID form; no autofill or real account"
+  },
+  {
+    "id": "U-02-email-stage",
+    "file": "U-02-email-stage.png",
+    "note": "Email address masked; email transport captured in memory for this fixture"
+  },
+  {
+    "id": "S-03-incomplete-authentication",
+    "file": "S-03-incomplete-authentication.png",
+    "note": "Email confirmation and token authentication remain incomplete"
+  },
+  {
+    "id": "F-17-empty-token",
+    "file": "F-17-empty-token.png",
+    "note": "Token input empty; Continue disabled. No in-page error is implemented."
+  },
+  {
+    "id": "U-02-token-stage",
+    "file": "U-02-token-stage.png",
+    "note": "Empty token field after email confirmation; no token values shown"
+  },
+  {
+    "id": "S-02-student-blocked-from-admin",
+    "file": "S-02-student-blocked-from-admin.png",
+    "note": "Authenticated student cannot enter administrator pages"
+  },
+  {
+    "id": "S-05-logout",
+    "file": "S-05-logout.png",
+    "note": "Student session revoked through the actual logout endpoint"
+  },
+  {
+    "id": "S-05-protected-after-logout",
+    "file": "S-05-protected-after-logout.png",
+    "note": "Direct protected-page access redirects to login after logout"
+  },
+  {
+    "id": "S-06-expired-session",
+    "file": "S-06-expired-session.png",
+    "note": "Fixture session expiry advanced in isolated SQLite; actual session guard rejected access"
+  },
+  {
+    "id": "F-15-open-voting",
+    "file": "F-15-open-voting.png",
+    "note": "On-chain OPEN permits ballot access. Configured dates are past: automatic date enforcement is absent."
+  },
+  {
+    "id": "U-03-candidate-information",
+    "file": "U-03-candidate-information.png",
+    "note": "Only dummy candidate information"
+  },
+  {
+    "id": "U-04-ballot-review",
+    "file": "U-04-ballot-review.png",
+    "note": "Dummy selections only; no student identity or credentials"
+  },
+  {
+    "id": "S-04-first-submission",
+    "file": "S-04-first-submission.png",
+    "note": "Confirmed receipt; receipt code masked to avoid linking this report copy to the controlled log"
+  },
+  {
+    "id": "P-03-successful-submission",
+    "file": "P-03-successful-submission.png",
+    "note": "Representative successful UI confirmation; five separate dummy accounts measured"
+  },
+  {
+    "id": "S-04-second-attempt-rejected",
+    "file": "S-04-second-attempt-rejected.png",
+    "note": "Real second login rejected before another ballot can be submitted"
+  },
+  {
+    "id": "S-10-no-normal-vote-edit",
+    "file": "S-10-no-normal-vote-edit.png",
+    "note": "Completed voter session cannot reopen the ballot review; no edit endpoint is provided"
+  },
+  {
+    "id": "F-13-final-totals",
+    "file": "F-13-final-totals.png",
+    "note": "Actual local-chain totals: Candidate A 2, Candidate B 2; one all-abstain receipt"
+  },
+  {
+    "id": "F-14-participation-after",
+    "file": "F-14-participation-after.png",
+    "note": "5 of 7 active dummy voters; displayed turnout is rounded"
+  },
+  {
+    "id": "F-21-admin-results",
+    "file": "F-21-admin-results.png",
+    "note": "Aggregate results only; no individual ballots or voter identities"
+  },
+  {
+    "id": "U-05-mobile-login",
+    "file": "U-05-mobile-login.png",
+    "note": "Actual iPhone 13 browser emulation; 390 x 664 CSS viewport"
+  },
+  {
+    "id": "U-05-mobile-candidates-ballot",
+    "file": "U-05-mobile-candidates-ballot.png",
+    "note": "Actual iPhone 13 preset; dummy candidate records; no voter identity"
+  },
+  {
+    "id": "F-15-closed-voting",
+    "file": "F-15-closed-voting.png",
+    "note": "Administrator closed only the isolated election; actual guard blocks ballot access"
+  },
+  {
+    "id": "S-08-local-application-verification",
+    "file": "S-08-local-application-verification.png",
+    "note": "Receipt exists in actual isolated SQLite. Matching Devnet proof must be captured separately."
+  },
+  {
+    "id": "P-01-student-login",
+    "file": "P-01-student-login.png",
+    "note": "Actual Chrome DevTools Network; Disable cache checked; fifth load"
+  },
+  {
+    "id": "P-01-admin-login",
+    "file": "P-01-admin-login.png",
+    "note": "Actual Chrome DevTools Network; Disable cache checked; fifth load"
+  },
+  {
+    "id": "P-01-public-home",
+    "file": "P-01-public-home.png",
+    "note": "Actual Chrome DevTools Network; Disable cache checked; fifth load"
+  }
+]

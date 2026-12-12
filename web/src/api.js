@@ -6,6 +6,7 @@ export async function api(path, { method = "GET", body, redirectOnUnauthorized =
     method,
     headers: {
       "Content-Type": "application/json",
+      'X-ANHS-Request': '1',
       ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,

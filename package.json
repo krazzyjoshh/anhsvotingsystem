@@ -7,8 +7,10 @@
     "doc": "docs"
   },
   "scripts": {
+    "screenshots": "npm --prefix web run build && node scripts/capture-pages.cjs",
+    "build": "npm --prefix web run build",
     "start": "node server/scripts/start-production.js",
-    "test": "npm --prefix server test && npm --prefix web run build",
+    "test": "npm --prefix server test && npm --prefix web test && npm --prefix web run build",
     "dev": "node scripts/check-dev-ports.js && concurrently --kill-others \"npm --prefix server run dev\" \"npm --prefix web run dev\""
   },
   "keywords": [],

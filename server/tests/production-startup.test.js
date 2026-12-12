@@ -6,14 +6,15 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "../scripts/start-production.js"), "utf8");
 
-function fixture(mountinfo, storage = "/data") {
+function fixture(mountinfo, storage = "/data", overrides = {}) {
   const module = { exports: {} };
   vm.runInNewContext(source, {
     module,
     process: { env: {
-      JWT_SECRET: "test-secret", ADMIN_EMAIL: "test@example.invalid", ADMIN_PASSWORD: "test-password",
-      TOKEN_PEPPER: "test-pepper", RPC_URL: "https://example.invalid", DB_PATH: `${storage}/data.sqlite`,
+      JWT_SECRET: "t".repeat(32), ADMIN_EMAIL: "test@example.invalid", ADMIN_PASSWORD: "test-password",
+      TOKEN_PEPPER: "p".repeat(32), RPC_URL: "https://example.invalid", DB_PATH: `${storage}/data.sqlite`,
       STORAGE_PATH: storage, REQUIRE_PERSISTENT_STORAGE: "true",
+      ...overrides,
     } },
     require: (name) => {
       if (name === "node:path") return path.posix;
@@ -47,4 +48,11 @@ test("a volume at the configured storage path passes the mount check", () => {
 test("mount checks decode Linux escaped spaces in destination paths", () => {
   const prepare = fixture("2 1 0:2 / /persistent\\040data rw - ext4 /dev/test rw\n", "/persistent data");
   assert.throws(prepare, /Set WALLET_JSON as a private secret/);
+});
+
+test('production rejects weak or unchanged example secrets before accessing storage', () => {
+  for (const key of ['JWT_SECRET', 'TOKEN_PEPPER']) {
+    for (const value of ['short', 'replace-with-a-private-random-secret-before-use'])
+      assert.throws(fixture('', '/data', { [key]: value }), new RegExp(`${key} must contain at least 32`));
+  }
 });

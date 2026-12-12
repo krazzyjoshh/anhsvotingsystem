@@ -1,0 +1,102 @@
+[
+  {
+    "name": "01-public-results.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "02-public-voting-open.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "03-voter-token.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "04-voter-welcome.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "05-voter-ballot.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "06-voter-review.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "07-voter-receipt.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "08-verify-receipt.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "09-admin-login.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "10-admin-dashboard.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "11-admin-students.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "12-admin-candidates.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "13-admin-tokens.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "14-admin-blockchain.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "15-admin-ledger.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "16-token-print.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "17-mobile-token.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "18-mobile-ballot.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "19-overlays-and-states.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  },
+  {
+    "name": "20-design-foundations.svg",
+    "xmlValid": true,
+    "textOutsideCanvas": []
+  }
+]

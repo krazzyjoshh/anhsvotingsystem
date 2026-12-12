@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1200" viewBox="0 0 1440 1200" role="img" aria-label="Components · Dialogs and feedback"><title>Components · Dialogs and feedback</title><desc>ANHS Vote design concept. All people, codes, counts, and dates are fictional sample data.</desc>
+<rect x="0" y="0" width="1440" height="1200" rx="0" fill="#F5F7FC" stroke="none" stroke-width="1"/>
+<text x="48" y="67" font-family="Arial, sans-serif" font-size="32" fill="#14213D" font-weight="700" text-anchor="start">Decisions, feedback, and safe recovery</text>
+<text x="48" y="101" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Support states for the existing voter and admin flows. All content is fictional.</text>
+<rect x="48" y="144" width="640" height="398" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="72" y="168" width="252" height="28" rx="14" fill="#FFF5DF" stroke="none" stroke-width="1"/>
+<text x="84" y="186" font-family="Arial, sans-serif" font-size="11" fill="#8A520C" font-weight="700" text-anchor="start">VOTER / FINAL CONFIRMATION</text>
+<text x="72" y="238" font-family="Arial, sans-serif" font-size="24" fill="#14213D" font-weight="700" text-anchor="start">Submit your final vote?</text>
+<text x="72" y="276" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Your selections cannot be changed after submission.</text>
+<text x="72" y="303" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Return to your ballot if you need to edit a choice.</text>
+<rect x="72" y="350" width="592" height="76" rx="12" fill="#FFF5DF" stroke="none" stroke-width="1"/>
+<g transform="translate(90 374) scale(1)" fill="none" stroke="#8A520C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></g>
+<text x="128" y="379" font-family="Arial, sans-serif" font-size="13" fill="#8A520C" font-weight="700" text-anchor="start">Ready to submit?</text>
+<text x="128" y="402" font-family="Arial, sans-serif" font-size="12" fill="#8A520C" font-weight="400" text-anchor="start">Wait for your receipt before leaving the page.</text>
+<g id="Button Keep reviewing-1">
+<rect x="72" y="460" width="244" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="194" y="490" font-family="Arial, sans-serif" font-size="13" fill="#14213D" font-weight="700" text-anchor="middle">Keep reviewing</text>
+</g>
+<g id="Button Submit final vote-2">
+<rect x="332" y="460" width="332" height="48" rx="10" fill="#245AE8" stroke="none" stroke-width="1"/>
+<g transform="translate(348 474) scale(0.8333333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></g>
+<text x="378" y="490" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Submit final vote</text>
+</g>
+<rect x="720" y="144" width="672" height="398" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="744" y="168" width="228" height="28" rx="14" fill="#FFF0F2" stroke="none" stroke-width="1"/>
+<text x="756" y="186" font-family="Arial, sans-serif" font-size="11" fill="#B42336" font-weight="700" text-anchor="start">ADMIN / CLOSE ELECTION</text>
+<text x="744" y="238" font-family="Arial, sans-serif" font-size="24" fill="#14213D" font-weight="700" text-anchor="start">Close voting for this election?</text>
+<text x="744" y="276" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Students will no longer be able to submit votes.</text>
+<text x="744" y="303" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">This election cannot be reopened after it is closed.</text>
+<rect x="744" y="350" width="624" height="76" rx="12" fill="#FFF5DF" stroke="none" stroke-width="1"/>
+<g transform="translate(762 374) scale(1)" fill="none" stroke="#8A520C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></g>
+<text x="800" y="379" font-family="Arial, sans-serif" font-size="13" fill="#8A520C" font-weight="700" text-anchor="start">Status only moves forward.</text>
+<text x="800" y="402" font-family="Arial, sans-serif" font-size="12" fill="#8A520C" font-weight="400" text-anchor="start">Pending → Open → Closed. Confirm before continuing.</text>
+<g id="Button Keep voting open-3">
+<rect x="744" y="460" width="252" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="870" y="490" font-family="Arial, sans-serif" font-size="13" fill="#14213D" font-weight="700" text-anchor="middle">Keep voting open</text>
+</g>
+<g id="Button Close voting-4">
+<rect x="1012" y="460" width="356" height="48" rx="10" fill="#B42336" stroke="none" stroke-width="1"/>
+<g transform="translate(1028 474) scale(0.8333333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></g>
+<text x="1058" y="490" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Close voting</text>
+</g>
+<rect x="48" y="574" width="640" height="278" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="72" y="609" font-family="Arial, sans-serif" font-size="18" fill="#14213D" font-weight="700" text-anchor="start">Token could not be verified</text>
+<text x="72" y="633" font-family="Arial, sans-serif" font-size="12" fill="#64748B" font-weight="400" text-anchor="start">Error state · Keep the entered value so the student can correct it.</text>
+<g id="Field Voting token-5">
+<text x="72" y="677" font-family="Arial, sans-serif" font-size="12" fill="#14213D" font-weight="700" text-anchor="start">Voting token</text>
+<rect x="72" y="689" width="592" height="48" rx="10" fill="#FFFFFF" stroke="#B42336" stroke-width="1"/>
+<text x="87" y="719" font-family="Consolas, monospace" font-size="14" fill="#14213D" font-weight="400" text-anchor="start">A7B2C9D4</text>
+</g>
+<text x="72" y="765" font-family="Arial, sans-serif" font-size="12" fill="#B42336" font-weight="400" text-anchor="start">This token cannot be used. Check it or contact COMELEC.</text>
+<g id="Button Try again-6">
+<rect x="72" y="782" width="592" height="48" rx="10" fill="#245AE8" stroke="none" stroke-width="1"/>
+<g transform="translate(88 796) scale(0.8333333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5M5 8a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></g>
+<text x="118" y="812" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Try again</text>
+</g>
+<rect x="720" y="574" width="672" height="278" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="744" y="609" font-family="Arial, sans-serif" font-size="18" fill="#14213D" font-weight="700" text-anchor="start">Submission is incomplete</text>
+<text x="744" y="633" font-family="Arial, sans-serif" font-size="12" fill="#64748B" font-weight="400" text-anchor="start">Recovery state · Disable ballot editing after submission begins.</text>
+<text x="744" y="678" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Keep your selections and use Submit vote to retry.</text>
+<text x="744" y="706" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Show the server’s response and preserve the locked state.</text>
+<text x="744" y="734" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">If you leave, you may need help from COMELEC.</text>
+<g id="Button Retry submission-7">
+<rect x="744" y="782" width="624" height="48" rx="10" fill="#245AE8" stroke="none" stroke-width="1"/>
+<g transform="translate(760 796) scale(0.8333333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5M5 8a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></g>
+<text x="790" y="812" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Retry submission</text>
+</g>
+<rect x="48" y="884" width="640" height="236" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="72" y="919" font-family="Arial, sans-serif" font-size="18" fill="#14213D" font-weight="700" text-anchor="start">Receipt not found</text>
+<text x="72" y="960" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Check your 12-character receipt code and try again.</text>
+<text x="72" y="987" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Do not reuse your 8-character voter token here.</text>
+<g id="Button Check another receipt-8">
+<rect x="72" y="1044" width="592" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<g transform="translate(88 1058) scale(0.8333333333333334)" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></g>
+<text x="118" y="1074" font-family="Arial, sans-serif" font-size="13" fill="#14213D" font-weight="700" text-anchor="start">Check another receipt</text>
+</g>
+<rect x="720" y="884" width="672" height="236" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="744" y="919" font-family="Arial, sans-serif" font-size="18" fill="#14213D" font-weight="700" text-anchor="start">No records yet</text>
+<text x="744" y="960" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Your directory is empty. Add a student or import a CSV.</text>
+<text x="744" y="987" font-family="Arial, sans-serif" font-size="14" fill="#64748B" font-weight="400" text-anchor="start">Show a loading state first while the request is pending.</text>
+<g id="Button Add student-9">
+<rect x="744" y="1044" width="300" height="48" rx="10" fill="#245AE8" stroke="none" stroke-width="1"/>
+<g transform="translate(760 1058) scale(0.8333333333333334)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></g>
+<text x="790" y="1074" font-family="Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="start">Add student</text>
+</g>
+<g id="Button CSV upload-10">
+<rect x="1060" y="1044" width="308" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<g transform="translate(1076 1058) scale(0.8333333333333334)" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></g>
+<text x="1106" y="1074" font-family="Arial, sans-serif" font-size="13" fill="#14213D" font-weight="700" text-anchor="start">CSV upload</text>
+</g>
+</svg>

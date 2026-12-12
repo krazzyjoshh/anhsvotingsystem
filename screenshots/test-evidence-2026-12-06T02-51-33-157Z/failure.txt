@@ -1,0 +1,7 @@
+locator.waitFor: Error: strict mode violation: getByText('Student marked inactive; voting is blocked.', { exact: true }) resolved to 3 elements:
+    1) <div class="msg ok">Student marked inactive; voting is blocked.</div> aka getByText('Student marked inactive;').first()
+    2) <div class="msg ok">Student marked inactive; voting is blocked.</div> aka getByLabel('Email settings').getByText('Student marked inactive;')
+    3) <div class="msg ok">Student marked inactive; voting is blocked.</div> aka getByLabel('Edit email').getByText('Student marked inactive;')
+
+Call log:
+[2m  - waiting for getByText('Student marked inactive; voting is blocked.', { exact: true }) to be visible[22m

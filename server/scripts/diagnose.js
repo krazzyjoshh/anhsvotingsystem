@@ -1,15 +1,15 @@
 const path = require("node:path");
-require("dotenv").config({ path: path.join(__dirname, "../.env"), quiet: true });
+const loaded = require("dotenv").config({ path: process.env.ANHS_ENV_FILE || path.join(__dirname, "../.env"), quiet: true });
+if (process.env.ANHS_ENV_FILE && loaded.error) throw new Error('ANHS_ENV_FILE could not be read.');
 const anchor = require("@anchor-lang/core");
 const chain = require("../src/chain");
 const db = require("../src/db");
 const election = require("../src/election");
 
 async function main() {
-  const connection = new anchor.web3.Connection(process.env.RPC_URL || "https://api.devnet.solana.com", {
-    commitment: "confirmed", disableRetryOnRateLimit: true,
-    fetch: (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(10000) }),
-  });
+  const network = require('../src/solana-network');
+  await network.check({ log:true });
+  const connection = network.connection();
   const electionId = Number(db.prepare("SELECT value FROM settings WHERE key = 'election_id'").get()?.value);
   const published = election.published();
   const unpublished = { skipped: true, reason: "The election has not been published yet." };
@@ -42,6 +42,10 @@ async function main() {
         authorityMatches: result.authority === chain.authority.toBase58() };
     }],
   ];
+  if (require('../src/settings').get('voting_protocol') === 'receipt-v2') checks.push(['Receipt relay readiness', async () => {
+    if (!published) return unpublished;
+    return require('../src/receipt-chain').assertReady(electionId);
+  }]);
   for (const [name, check] of checks) {
     try { console.log(JSON.stringify({ check: name, ok: true, result: await check() })); }
     catch (error) {

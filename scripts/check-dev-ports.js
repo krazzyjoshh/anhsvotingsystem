@@ -2,7 +2,7 @@ const net = require("node:net");
 const path = require("node:path");
 
 require("../server/node_modules/dotenv").config({
-  path: path.join(__dirname, "../server/.env"),
+  path: process.env.ANHS_ENV_FILE || path.join(__dirname, "../server/.env"),
   quiet: true,
 });
 

@@ -21,6 +21,8 @@ const report = [];
       if (url.pathname === "/api/admin/login") {
         const credentials = request.postDataJSON(); loggedIn = credentials.email === "admin@school.test" && credentials.password === "test-only-password";
         if (loggedIn) body = { token: "test-only-admin-session" }; else { status = 401; body = { error: "Incorrect email or password." }; }
+      } else if (url.pathname === "/api/admin/logout") {
+        loggedIn = false; body = { ok: true };
       } else if (url.pathname === "/api/admin/me") {
         if (loggedIn && request.headers().authorization === "Bearer test-only-admin-session") body = { id: 1, email: "admin@school.test" };
         else { status = 401; body = { error: "Invalid admin session" }; }
@@ -53,7 +55,10 @@ const report = [];
     assert.equal(await page.locator(".admin-position-result").count(), 2);
     assert.equal(await page.getByText("Tied votes", { exact: true }).count(), 1);
     assert.equal(await page.getByText("Leading", { exact: true }).count(), 1);
+    await page.getByRole("button", { name: "Admin account options", exact: true }).click();
+    await page.getByText("admin@school.test", { exact: true }).waitFor();
     assert.ok(await page.getByText("admin@school.test", { exact: true }).count());
+    await page.getByRole("button", { name: "Admin account options", exact: true }).click();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await page.screenshot({ path: "docs/ui-reference/admin-dashboard-preview.png", fullPage: true });
     report.push("Successful login, verified session, seven actual-data cards, leading and tie badges");
@@ -84,6 +89,9 @@ const report = [];
     await page.setViewportSize({ width: 390, height: 844 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await page.getByRole("button", { name: "Open menu" }).click(); await page.getByRole("link", { name: "Students", exact: true }).waitFor();
+    await page.getByRole("link", { name: "Students", exact: true }).click();
+    await page.getByRole("heading", { name: "Students", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Admin account options", exact: true }).click();
     await page.getByRole("button", { name: "Logout", exact: true }).click(); await page.waitForURL("**/admin/login");
     assert.equal(await page.evaluate(() => localStorage.getItem("adminToken")), null);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

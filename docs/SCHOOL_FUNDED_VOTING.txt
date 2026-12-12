@@ -1,0 +1,55 @@
+School-funded voting
+
+Student flow: Student ID -> email confirmation -> assigned token -> ballot ->
+Review -> Submit vote -> verified blockchain receipt. Students do not connect
+a wallet, hold SOL, or make a separate treasury payment.
+
+The existing FEE_PAYER_SECRET_KEY is the school relayer configured on-chain.
+Its SOL pays the RPC-quoted network fee and the new vote-receipt account's rent.
+WALLET_PATH remains the administration/authority wallet. Funding that authority
+alone does not fund voting: the separate relayer must retain sufficient SOL.
+No keys, private environment values, contract code, or election accounts were
+changed for this feature. Existing students, tokens and receipts are retained.
+
+Durability and verification
+- sponsored_vote_intents is an additive SQLite table. The signed transaction,
+  signature, ballot digest and network identity are saved before broadcast.
+- Retries and the startup worker only resend those same signed bytes until a
+  definitive failure or finalized expiry permits another submission.
+- An existing on-chain receipt prevents an uncertain expired submission from
+  being replaced. Legacy wallet intents and historical receipts are retained.
+- Voted status requires confirmed/finalized RPC proof, the exact signed message,
+  actual relayer debit (fee plus receipt rent), and the on-chain receipt.
+- New wallet-payment preparation is retired. Previously signed wallet intents
+  can still finish through their existing recovery endpoints.
+
+Validation commands
+  npm.cmd --prefix server test
+  npm.cmd --prefix web test
+  npm.cmd --prefix web run build
+  node web/tests/sponsored-browser.cjs
+
+Real-chain integration uses ONLY a fresh loopback validator and temporary DB:
+  LOCAL_SOLANA_RPC_URL=http://127.0.0.1:<isolated-rpc-port>
+  npm --prefix server run test:sponsored
+It requires the existing program loaded into that isolated validator. Public
+RPC endpoints are refused. It tests actual SOL debits, candidate/all-abstain
+votes, receipts, email/token access and idempotency without live school ballots.
+
+Before this change, a consistent operator SQLite backup was saved under
+.runtime/backups/pre-sponsored-voting-*.sqlite. Pre-change source and CSS hashes
+are under .runtime/sponsored-voting-before/. CSS and the remaining page layout
+are preserved; only the student wallet/payment controls were removed.
+
+Validation completed on December 6, 2026 (Asia/Manila):
+- 179 backend tests and 9 frontend tests passed; production build passed.
+- Desktop/mobile browser checks passed for submission, receipts, timeout/reload
+  recovery, existing email/token login and relocated administration features.
+- Two real isolated local-chain votes passed. Each debited the school payer
+  5,000 fee lamports plus 953,520 receipt-rent lamports on that test ledger.
+  Actual public-network amounts are always read from RPC, never hardcoded.
+- Live devnet diagnostic passed: deployed program, saved election, authority,
+  RPC identity and receipt-relay readiness. Relayer balance was 0.24994 SOL.
+- Live student/token/receipt counts matched the pre-change backup; zero live
+  sponsored submissions were created. All five checked CSS files matched their
+  pre-change hashes. The updated application is running on port 4000.

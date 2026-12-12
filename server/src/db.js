@@ -19,6 +19,7 @@ if (typeof db.transaction !== "function") {
 
 db.exec("PRAGMA journal_mode = WAL;");
 db.exec("PRAGMA foreign_keys = ON;");
+db.exec('PRAGMA busy_timeout = 5000;');
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS admins (
@@ -154,4 +155,8 @@ SELECT id, solana_signature, 0 FROM receipts
 WHERE solana_signature IS NOT NULL AND solana_signature != '';
 `);
 
+require("./registration-schema")(db);
+require("./wallet-schema")(db);
+require("./vote-verification-schema")(db);
+require('./sponsored-schema')(db);
 module.exports = db;

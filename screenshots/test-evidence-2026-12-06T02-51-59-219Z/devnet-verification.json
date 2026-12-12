@@ -1,0 +1,13 @@
+{
+  "source": "Existing operator Devnet transaction; read-only verification, not a new test ballot",
+  "network": "devnet",
+  "genesisVerified": true,
+  "applicationSignatureMatches": true,
+  "confirmationStatus": "finalized",
+  "executionError": null,
+  "slot": 529873180,
+  "publicProgramInstructionCount": 1,
+  "publicTransactionIdentifiersMasked": true,
+  "caveat": "The visible overview does not independently prove absence of all personal data or voting anonymity. Decoded ballot choices may be public. No student identity was accessed for these screenshots.",
+  "P04": "PENDING by user instruction: no new Devnet test transaction and no historical timing inferred."
+}

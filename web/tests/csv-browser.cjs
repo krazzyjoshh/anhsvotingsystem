@@ -29,6 +29,7 @@ const origin = process.env.BROWSER_BASE_URL || 'http://127.0.0.1:5173';
     const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
     await page.addInitScript(()=>localStorage.setItem('adminToken','fixture-admin'));
     await page.goto(origin+'/admin/students');await page.getByRole('heading',{name:'Students',exact:true}).waitFor();
+    await page.getByRole('button',{name:'CSV upload',exact:true}).click();
     const chooseFile=async (csv,encoding='utf8')=>page.getByLabel('Student CSV file',{exact:true}).setInputFiles({name:'different-format.csv',mimeType:'text/csv',buffer:encoding==='utf16le'?Buffer.concat([Buffer.from([255,254]),Buffer.from(csv,'utf16le')]):Buffer.from(csv,encoding)});
     const update=page.getByRole('button',{name:'Update preview',exact:true});
     const importButton=(count)=>page.getByRole('button',{name:`Import ${count} student(s)`,exact:true});

@@ -1,0 +1,5 @@
+F-19. Administrator voter management. Actual safe action on an isolated dummy record using the current UI; Edit email is absent. Identifying columns are masked.
+
+Figure 3.3. Solana Devnet Transaction Evidence. Actual Devnet Explorer view of an existing application voting transaction, with successful execution and finalized confirmation. Transaction and account identifiers are masked. This is a new screenshot of an existing transaction, not a newly submitted test ballot.
+
+P-04 remains pending: the separate Devnet test authority and test relayer both have zero SOL. An existing Explorer result cannot provide a newly measured submission-to-confirmation duration. No school funds were transferred and no new live or test vote was submitted for this capture.

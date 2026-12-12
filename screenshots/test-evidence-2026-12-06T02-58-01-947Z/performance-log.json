@@ -1,0 +1,257 @@
+[
+  {
+    "id": "P-01",
+    "operation": "/vote",
+    "trial": 1,
+    "navigationMs": 429.1000000014901,
+    "domContentLoadedMs": 428.3999999985099,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/vote",
+    "trial": 2,
+    "navigationMs": 456.29999999701977,
+    "domContentLoadedMs": 456.1000000014901,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/vote",
+    "trial": 3,
+    "navigationMs": 343.30000000447035,
+    "domContentLoadedMs": 343,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/vote",
+    "trial": 4,
+    "navigationMs": 280.30000000447035,
+    "domContentLoadedMs": 279.8999999985099,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/vote",
+    "trial": 5,
+    "navigationMs": 283.20000000298023,
+    "domContentLoadedMs": 282.70000000298023,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/admin/login",
+    "trial": 1,
+    "navigationMs": 320,
+    "domContentLoadedMs": 319.69999999552965,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/admin/login",
+    "trial": 2,
+    "navigationMs": 369.5,
+    "domContentLoadedMs": 369.29999999701977,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/admin/login",
+    "trial": 3,
+    "navigationMs": 553.3999999985099,
+    "domContentLoadedMs": 553.1000000014901,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/admin/login",
+    "trial": 4,
+    "navigationMs": 631,
+    "domContentLoadedMs": 630.7999999970198,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/admin/login",
+    "trial": 5,
+    "navigationMs": 997.3999999985099,
+    "domContentLoadedMs": 997.1000000014901,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/verify",
+    "trial": 1,
+    "navigationMs": 723.6000000014901,
+    "domContentLoadedMs": 723.1999999955297,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/verify",
+    "trial": 2,
+    "navigationMs": 300.6000000014901,
+    "domContentLoadedMs": 300.29999999701977,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/verify",
+    "trial": 3,
+    "navigationMs": 538.8999999985099,
+    "domContentLoadedMs": 537.8000000044703,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/verify",
+    "trial": 4,
+    "navigationMs": 441.70000000298023,
+    "domContentLoadedMs": 441.5,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-01",
+    "operation": "/verify",
+    "trial": 5,
+    "navigationMs": 401.3999999985099,
+    "domContentLoadedMs": 400.8999999985099,
+    "unit": "ms",
+    "environment": "production build on localhost; configured Devnet; read-only public/login page",
+    "cache": "Chrome Disable cache enabled",
+    "browser": "158.0.8127.108"
+  },
+  {
+    "id": "P-02",
+    "operation": "GET /api/public/status",
+    "trial": 1,
+    "durationMs": 267,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-02",
+    "operation": "GET /api/public/status",
+    "trial": 2,
+    "durationMs": 8.699999995529652,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-02",
+    "operation": "GET /api/public/status",
+    "trial": 3,
+    "durationMs": 14.399999998509884,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-02",
+    "operation": "GET /api/public/status",
+    "trial": 4,
+    "durationMs": 8,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-02",
+    "operation": "GET /api/public/status",
+    "trial": 5,
+    "durationMs": 8.799999997019768,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-05",
+    "operation": "GET /api/public/results",
+    "trial": 1,
+    "durationMs": 9.799999997019768,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-05",
+    "operation": "GET /api/public/results",
+    "trial": 2,
+    "durationMs": 9.700000002980232,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-05",
+    "operation": "GET /api/public/results",
+    "trial": 3,
+    "durationMs": 9.799999997019768,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-05",
+    "operation": "GET /api/public/results",
+    "trial": 4,
+    "durationMs": 9.399999998509884,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  },
+  {
+    "id": "P-05",
+    "operation": "GET /api/public/results",
+    "trial": 5,
+    "durationMs": 11.899999998509884,
+    "status": 200,
+    "unit": "ms",
+    "environment": "localhost production application; Devnet reads; existing application cache retained"
+  }
+]

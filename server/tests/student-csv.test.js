@@ -1,6 +1,36 @@
-const { test } = require("node:test");
+const { test, after } = require("node:test");
 const assert = require("node:assert/strict");
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'anhs-csv-'));
+process.env.DB_PATH=path.join(temp,'csv-test.sqlite');
+after(()=>{
+  const loaded=require.cache[require.resolve('../src/db')];
+  loaded?.exports.close();
+  if(path.dirname(temp)!==os.tmpdir() || !path.basename(temp).startsWith('anhs-csv-'))throw Error('Unsafe CSV test cleanup path');
+  fs.rmSync(temp,{recursive:true,force:true});
+});
 const { parseStudentsCsv, inspectStudentsCsv } = require("../src/student-csv");
+
+test('voter-roll imports retain Sex, Gender and Kasarian columns and normalize their values',()=>{
+  for(const label of ['Sex','Gender','Kasarian']){
+    for(const [value,expected] of [['M','Male'],['f','Female'],['Male','Male'],['FEMALE','Female'],['Lalaki','Male'],['babae','Female']]){
+      const csv=`student_id,full_name,grade_level,section,email,${label}\n000000000101,Ana Cruz,7,A,ana@gmail.com,${value}`;
+      const result=parseStudentsCsv(csv,{voterRoll:true});
+      assert.equal(result.mapping.sex,5);assert.equal(result.students[0].sex,expected);
+    }
+  }
+});
+
+test('voter-roll preview defaults round-trip without inventing sex; explicit corrections persist',()=>{
+  const csv='student_id,full_name,grade_level,section,email\n000000000101,Ana Cruz,7,A,ana@gmail.com';
+  const preview=inspectStudentsCsv(csv,{voterRoll:true});
+  assert.equal(preview.defaults.sex,'');assert.equal(preview.students[0].sex,'');
+  assert.equal(parseStudentsCsv(csv,{voterRoll:true,mapping:preview.mapping,defaults:preview.defaults}).students[0].sex,'');
+  assert.equal(parseStudentsCsv(csv,{voterRoll:true,rowOverrides:{2:{sex:'F'}}}).students[0].sex,'Female');
+  assert.equal(parseStudentsCsv(csv,{voterRoll:true,defaults:{sex:'M'}}).students[0].sex,'Male');
+  const invalid=inspectStudentsCsv(csv,{voterRoll:true,rowOverrides:{2:{sex:'unknown'}}});
+  assert.equal(invalid.count,0);assert.match(invalid.details[0].error,/valid sex/);
+});
 
 test("student CSV accepts existing format, Excel BOM and friendly header names", () => {
   const csv = '\uFEFFLRN,Last Name,First Name,Middle Name,Grade Level,Section,Gender\r\n001234567890,"Dela Cruz, Jr.",Juan,Santos,Grade 7,Rizal,Male';

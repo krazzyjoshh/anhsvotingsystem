@@ -1,0 +1,349 @@
+F-13
+Automated vote counting
+
+Screenshot instructions
+Capture the starting totals, if available.
+Capture the final test totals.
+Hide any student identity or personal ballot record.
+Evidence limit: The screenshot proves the displayed totals. Keep the test ballot plan and count log as supporting evidence.
+
+
+F-14
+Voter participation monitoring
+
+Screenshot instructions
+Capture the participation display before and after the test.
+Hide student names, IDs, email addresses, and other personal details.
+
+INSERT PIC HERE
+
+
+F-15
+Voting schedule control
+
+Screenshot instructions
+Capture the permitted-time result.
+Capture the closed-period result.
+Hide account details and do not change a real election schedule.
+
+INSERT PIC HERE
+
+
+F-16
+Administrator login and functions
+
+Screenshot instructions
+Capture the administrator dashboard.
+Hide usernames, email addresses, password fields, student lists, and sensitive settings.
+
+INSERT PIC HERE
+
+
+F-17
+Empty voting token validation
+
+Screenshot instructions
+Capture the empty token field and the validation response.
+Do not show a valid token or student information.
+
+INSERT PIC HERE
+
+
+F-18
+Administrator candidate management, if implemented
+
+Screenshot instructions
+Capture the candidate management page after saving.
+Show the saved test candidate row or confirmation.
+Hide any personal data that is not part of the dummy candidate record
+
+INSERT PIC HERE
+
+
+F-19
+Administrator voter management, if implemented
+
+Screenshot instructions
+Capture the voter management page and the result of the safe test action.
+Cover the Student ID, name, email address, and other personal details
+
+INSERT PIC HERE
+
+
+F-20
+Administrator election configuration, if implemented
+
+Screenshot instructions
+Capture the saved test election settings.
+Hide real election details, credentials, and unrelated data.
+
+INSERT PIC HERE
+
+
+F-21
+Administrator election result viewing
+
+Screenshot instructions
+Capture the test election results page.
+Show the candidate totals.
+Hide voter identities and individual ballot choices.
+
+INSERT PIC HERE
+
+
+S-01
+Block ballot access without login
+
+Screenshot instructions
+Capture the blocked page or redirect result.
+Keep the address bar visible if it does not contain a secret.
+Hide personal details and tokens.
+
+INSERT PIC HERE
+
+
+S-02
+Block student access to administrator pages
+
+Screenshot instructions
+Capture the blocked page or access-denied message.
+Hide account details and all administrator data.
+
+INSERT PIC HERE
+
+
+S-03
+Block ballot access when authentication is incomplete
+
+Screenshot instructions
+Capture the blocked page or authentication message.
+Hide all student details and authentication data.
+
+INSERT PIC HERE
+
+S-04
+Prevent a second ballot from the same student
+
+Screenshot instructions
+Capture the first submission confirmation.
+Capture the second-attempt rejection.
+Hide student details, ballot selections, and tokens.
+
+INSERT PIC HERE
+
+
+S-05
+Check protected-page access after logout
+
+Screenshot instructions
+Capture the logout result.
+Capture the response after browser Back or direct page access.
+Hide account details and session data.
+
+INSERT PIC HERE
+
+
+S-06
+Check session expiry, if implemented
+
+Screenshot instructions
+Capture the expiry message or login page.
+Do not show session cookies, tokens, or private details.
+
+
+S-07
+Verify a submitted Solana Devnet transaction
+
+Screenshot instructions
+Capture the Devnet Explorer result.
+Show the network label and transaction status.
+Hide wallet secrets and any data that links a voter to a ballot choice.
+Mask the transaction signature in the report copy if it could be linked to a test user.
+
+INSERT PIC HERE
+
+
+S-08
+Check consistency of application and blockchain records
+
+Screenshot instructions
+Capture the application verification result.
+Capture the matching Devnet Explorer result.
+Hide identifying student information and secret values
+
+INSERT PIC HERE
+
+S-09
+Check personal information in public blockchain records
+
+Screenshot instructions
+Capture the public transaction view.
+Mask personal data in the screenshot copy.
+Keep enough context to identify the public field that caused the concern.
+Never show a private key or seed phrase.
+
+INSERT PIC HERE
+
+
+S-10
+Check normal application controls against vote changes
+
+Screenshot instructions
+Capture the normal interface and its response.
+Hide personal data, ballot choices, tokens, cookies, and keys.
+
+INSERT PIC HERE
+
+
+U-01
+Inspect student login labels, fields, and instructions
+
+Screenshot instructions
+Capture the full login form.
+Hide any account value, browser autofill entry, or private information.
+
+INSERT PIC HERE
+
+
+U-02
+Inspect navigation between authentication stages
+
+Screenshot instructions
+Capture the Student ID, email, and token stages.
+Hide all credentials and codes.
+
+INSERT PIC HERE
+
+
+
+
+U-03
+Inspect readability of candidate information
+
+Screenshot instructions
+Capture the candidate information page.
+Use dummy candidate information or hide unrelated personal details.
+
+INSERT PIC HERE
+
+
+U-04
+Inspect ballot review and confirmation interface
+
+Screenshot instructions
+Capture the ballot review screen with dummy data.
+Do not show a real student identity with a ballot choice.
+
+INSERT PIC HERE
+
+
+
+U-05
+Inspect the mobile-sized interface
+
+Screenshot instructions
+Capture the mobile login page.
+Capture the candidate page and ballot page if required.
+Show the device preset.
+Hide personal data and account information.
+
+INSERT PIC HERE
+
+
+P-01
+Measure page-load times for selected pages
+
+Test steps
+Open Chrome Developer Tools by pressing F12.
+Select the Network tab.
+Select Disable cache.
+Reload the login page.
+Wait until the page finishes loading.
+Record the page load or navigation timing that Chrome displays.
+Repeat the same page load five times.
+Repeat for each selected page.
+Record all values in milliseconds.
+
+Screenshot instructions
+Capture the Network or Performance panel with the page load timing visible.
+Capture one screenshot for each page type.
+Hide request headers, cookies, personal data, and tokens.
+
+INSERT PIC HERE
+
+
+P-02
+Measure API response times and status codes
+
+Test steps
+Open Chrome Developer Tools.
+Select Network.
+Select Fetch/XHR.
+Clear the existing request list.
+Perform one operation in the application.
+Select the related request.
+Open the Timing tab.
+Record the request duration and HTTP status.
+Repeat the same operation five times under the same conditions.
+Record each value in milliseconds.
+
+Screenshot instructions
+Capture the selected request and its Timing tab.
+Show the request name, status, and duration.
+Hide request headers, payload values, cookies, authorization headers, and tokens.
+
+INSERT PIC HERE
+
+
+P-03
+Measure ballot-submission response time
+
+Test steps
+Open the ballot with the first dummy account.
+Prepare the planned test ballot.
+Start a timer when you select Submit.
+Stop the timer when the application displays the final confirmation.
+Record the elapsed time in seconds.
+Repeat with a new dummy account for each attempt.
+Record all five values.
+Do not try to reuse an account that has already submitted a ballot.
+
+Screenshot instructions
+Capture the confirmation screen for one representative successful attempt.
+Keep the timing log for all five attempts.
+Hide student details, ballot choices, tokens, and transaction secrets.
+
+INSERT PIC HERE
+
+
+P-04
+Measure Solana Devnet transaction confirmation time
+
+Test steps
+Prepare a test transaction in the test election.
+Start the timer when the application submits the transaction.
+Stop the timer when the application reports the confirmation state that it uses.
+Record the transaction signature in the controlled test log.
+Open the transaction in Solana Devnet Explorer.
+Record the explorer status.
+Repeat with separate test accounts if more trials are required.
+Keep each application confirmation time separate from the explorer display.
+
+Screenshot instructions
+Capture the application confirmation result.
+Capture the matching Devnet Explorer status.
+Hide wallet secrets, personal information, and any link between student identity and a ballot choice.
+INSERT PIC HERE
+
+
+P-05
+Measure repeated normal-operation timing
+
+Screenshot instructions
+Capture one representative Network timing result.
+Keep the five-value measurement log.
+Hide personal data and secret request values.
+
+INSERT PIC HERE
+
+

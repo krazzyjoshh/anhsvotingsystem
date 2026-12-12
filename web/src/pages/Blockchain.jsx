@@ -5,8 +5,8 @@ import { Icon } from "../admin";
 import { PageHeading, SummaryCards, PanelHeading } from "../components/PageUI";
 
 const NAMES = ["Pending", "Open", "Closed"];
-const addr = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 const short = (s) => (s ? s.slice(0, 6) + "…" + s.slice(-6) : "");
+const sol = (value) => Number.isFinite(value) ? `${value} SOL` : 'Unavailable';
 
 export default function Blockchain() {
   const [d, setD] = useState(null);
@@ -28,19 +28,34 @@ export default function Blockchain() {
   const informationLocked = Boolean(metadata?.published || d?.published || running);
   useEffect(() => {
     if (!running) return;
-    const t = setInterval(() => load().catch(() => {}), 2000);
-    return () => clearInterval(t);
+    let cancelled = false;
+    let timer;
+    async function poll() {
+      try {
+        const progress = await api("/admin/blockchain/job");
+        if (cancelled) return;
+        setD((current) => ({ ...current, ...progress }));
+        if (!progress.job.running) { await load(true); return; }
+      } catch (error) {
+        if (!cancelled) setM({ type: "err", text: `Unable to refresh publishing progress. ${error.message}` });
+      }
+      if (!cancelled) timer = setTimeout(poll, 2000);
+    }
+    timer = setTimeout(poll, 2000);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [running, load]);
 
   async function publish() {
     if (busy) return;
-    if (!confirm("Publish to the blockchain? Election information, positions, candidates, and tokens cannot be changed afterward.")) return;
+    if (!confirm(d?.publishingIncomplete
+      ? "Resume publishing this election? The system will check Solana and complete only the missing setup."
+      : "Publish to the blockchain? Election information, positions, candidates, and tokens cannot be changed afterward.")) return;
     setBusy(true);
     try {
-      await api("/admin/blockchain/publish", { method: "POST" });
+      const result = await api("/admin/blockchain/publish", { method: "POST" });
+      setD((current) => ({ ...current, publishingIncomplete: true, job: result.job }));
       setMetadata((current) => current ? { ...current, published: true } : current);
       setM(null);
-      await load(true);
     } catch (e) {
       setM({ type: "err", text: e.message });
     } finally { setBusy(false); }
@@ -87,26 +102,45 @@ export default function Blockchain() {
     } finally { setBusy(false); }
   }
 
-  if (!d) return <div className="admin-content"><PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana Devnet." icon="chain" /><Msg m={m} /><div className="card page-loading" role="status">Loading blockchain information…</div></div>;
+  async function enableReceiptProtocol(){
+    if(busy || d?.published || running)return;
+    setBusy(true);
+    try{await api('/admin/voters/protocol',{method:'POST',body:{protocol:'receipt-v2'}});await load();setM({type:'ok',text:'Wallet voting enabled for this unpublished election. Publish after checking the program and relayer.'});}
+    catch(error){setM({type:'err',text:error.message});}
+    finally{setBusy(false);}
+  }
+
+  if (!d) return <div className="admin-content"><PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana." icon="chain" /><Msg m={m} /><div className="card page-loading" role="status">Loading blockchain information…</div></div>;
   const j = d.job;
-  const balanceKnown = d.balance !== null && d.balance !== undefined;
-  const low = balanceKnown && d.balance < d.estimate.publish;
-  const balanceLabel = balanceKnown ? `${d.balance} SOL` : "Unavailable";
+  const balanceKnown = Number.isFinite(d.balance);
+  const estimateKnown = Number.isFinite(d.estimate?.publish);
+  const low = balanceKnown && estimateKnown && !d.publishingIncomplete && d.balance < d.estimate.publish;
+  const balanceLabel = sol(d.balance);
+  const relayerWarning = d.feePayer?.error || (d.feePayer && (
+    !Number.isFinite(d.feePayer.balance) ? "Relayer balance could not be checked." :
+      d.feePayer.balance <= 0 ? "School relayer needs funding." : ""
+  ));
 
   return (
     <div className="admin-content blockchain-page">
-      <PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana Devnet." icon="chain"><a className="admin-button secondary" href={addr(d.programId)} target="_blank" rel="noreferrer"><Icon name="external" size={16} />Solana Explorer</a></PageHeading>
+      <PageHeading title="Blockchain" subtitle="Election setup and transactions on Solana." icon="chain">{d.explorerLinks?.program && <a className="admin-button secondary" href={d.explorerLinks.program} target="_blank" rel="noreferrer"><Icon name="external" size={16} />Solana Explorer</a>}</PageHeading>
       <SummaryCards items={[
-        {label:"Wallet balance", value:balanceLabel, detail:balanceKnown ? `${d.balanceLamports ?? 0} lamports on Devnet` : "Refresh to retry the balance check", icon:"key"},
-        {label:"Election status", value:d.published ? NAMES[d.chainStatus] : "Pending", detail:d.published ? "Published on the blockchain" : "Not yet published", icon:"ballot"},
+        {label:"Wallet balance", value:balanceLabel, detail:Number.isFinite(d.balanceLamports) ? `${d.balanceLamports} lamports` : "Refresh to retry the balance check", icon:"key"},
+        {label:"Election status", value:d.publishingIncomplete ? "Publishing incomplete" : d.published ? NAMES[d.chainStatus] || 'Unavailable' : "Pending", detail:d.publishingIncomplete ? "Resume to complete the saved election" : d.published ? "Published on the blockchain" : "Not yet published", icon:"ballot"},
         {label:"Registered tokens", value:d.published ? d.tokensRegistered : "—", detail:d.published ? `${d.totalTokens} local voting tokens` : "Publish the election first", icon:"check"},
       ]} />
       <Msg m={m} />
 
       <div className="card">
-        <PanelHeading title="Wallet and Program (Solana Devnet)" description="Public addresses and wallet balance for the election setup." icon="chain" />
-        <p>Wallet: <a href={addr(d.wallet)} target="_blank" rel="noreferrer" className="mono">{short(d.wallet)}</a> · Balance: <b>{balanceLabel}</b> {balanceKnown && <span className="muted">({d.balanceLamports ?? 0} lamports)</span>}</p>
-        <p>Program: <a href={addr(d.programId)} target="_blank" rel="noreferrer" className="mono">{short(d.programId)}</a></p>
+        <PanelHeading title="Wallet and program" description="Public addresses and wallet balance for the election setup." icon="chain" />
+        <p>Network: <b>{d.cluster || 'Unavailable'}</b></p>
+        <p>Wallet: {d.explorerLinks?.wallet ? <a href={d.explorerLinks.wallet} target="_blank" rel="noreferrer" className="mono">{short(d.wallet)}</a> : <span className="mono">{short(d.wallet) || 'Unavailable'}</span>} · Balance: <b>{balanceLabel}</b> {Number.isFinite(d.balanceLamports) && <span className="muted">({d.balanceLamports} lamports)</span>}</p>
+        <p>Program: {d.explorerLinks?.program ? <a href={d.explorerLinks.program} target="_blank" rel="noreferrer" className="mono">{short(d.programId)}</a> : <span className="mono">{short(d.programId) || 'Unavailable'}</span>}</p>
+        {d.programError && <p className="msg err" role="alert">{d.programError}</p>}
+        {d.feePayer && <p>School relayer (voting fees): <span className="mono">{d.feePayer.address}</span> / {d.feePayer.balance ?? "Unavailable"} SOL{relayerWarning && <strong className="msg err"> {relayerWarning}</strong>}</p>}
+        {d.balanceError && <div className="msg err">Wallet balance could not be refreshed: {d.balanceError}</div>}
+        {d.chainError && <div className="msg err">Election status could not be refreshed: {d.chainError}</div>}
+        {d.protocol!=='receipt-v2' && !d.published && <div className="page-form-actions"><button disabled={busy || running} onClick={enableReceiptProtocol}>Enable wallet voting</button></div>}
       </div>
 
       {metadata && (
@@ -138,15 +172,16 @@ export default function Blockchain() {
         </form>
       )}
 
-      {!d.published ? (
+      {!d.published || d.publishingIncomplete ? (
         <div className="card">
-          <PanelHeading title="Publish election" description="Review the ballot setup before publishing." icon="chain" />
-          <p>Positions: <b>{d.positions}</b> · Unused tokens to register: <b>{d.tokens}</b></p>
+          <PanelHeading title={d.publishingIncomplete ? "Resume publishing" : "Publish election"} description={d.publishingIncomplete ? "Check the saved election on Solana and complete the remaining steps." : "Review the ballot setup before publishing."} icon="chain" />
+          {d.publishingIncomplete && <p>Keep this election and its existing records. Already registered positions and tokens will be checked and skipped. Voting stays closed until verification succeeds.</p>}
+          <p>Positions: <b>{d.positions}</b> · {d.protocol === "receipt-v2" ? "Tokens are checked off-chain. The school relayer funds each vote." : <>Unused tokens to register: <b>{d.tokens}</b></>}</p>
           <p>
-            Estimated publishing cost: <b>{d.estimate.publish} SOL</b><br />
-            Voting reserve (if everyone votes): <b>{d.estimate.allVoters} SOL</b> (≈ {d.estimate.perVoter} SOL per voter)
+            Estimated publishing cost: <b>{sol(d.estimate?.publish)}</b><br />
+            Voting reserve (if everyone votes): <b>{sol(d.estimate?.allVoters)}</b> (≈ {sol(d.estimate?.perVoter)} per voter)
           </p>
-          {low && <div className="msg err">The wallet has insufficient SOL to publish. Get SOL at faucet.solana.com.</div>}
+          {low && <div className="msg err">The wallet has insufficient SOL to publish. Fund it on the configured network.{d.cluster === 'devnet' && <> Devnet SOL is available at faucet.solana.com.</>}</div>}
           <p style={{ color: "#6b7280", fontSize: 14 }}>
             Make sure election information, positions, candidates, and tokens are complete. They cannot be changed after publishing.
             Do not save files on the server while publishing.
@@ -158,26 +193,29 @@ export default function Blockchain() {
               <progress value={j.done} max={j.total || 1} style={{ width: "100%" }} />
             </>
           )}
-          {j.error && <div className="msg err">{j.error}</div>}
+          {j.error && <div className="msg err">{j.step && <>Publishing stopped at {j.step}. </>}{j.error}{j.errorCode && <> Code: {j.errorCode}.</>}</div>}
 
-          <button onClick={publish} disabled={busy || j.running || !d.positions || !d.tokens || low || !balanceKnown}>
-            {j.running ? "Publishing..." : "Publish to Blockchain"}
+          <button onClick={publish} disabled={busy || j.running || !d.positions || d.programExecutable === false || !!d.programError || (d.protocol !== "receipt-v2" && !d.tokens) || (d.protocol === "receipt-v2" && (d.feePayer?.balance == null || d.feePayer.balance <= 0)) || low || !balanceKnown || !estimateKnown}>
+            {j.running ? "Publishing..." : d.publishingIncomplete ? "Resume publishing" : "Publish to Blockchain"}
           </button>
         </div>
       ) : (
         <div className="card">
           <PanelHeading title="Published ✔" description="Manage the current election’s status." icon="check" />
-          <p>Election: <a href={addr(d.electionAddress)} target="_blank" rel="noreferrer" className="mono">{short(d.electionAddress)}</a></p>
-          <p>Blockchain status: <b>{NAMES[d.chainStatus]}</b></p>
+          <p>Election: {d.explorerLinks?.election ? <a href={d.explorerLinks.election} target="_blank" rel="noreferrer" className="mono">{short(d.electionAddress)}</a> : <span className="mono">{short(d.electionAddress)}</span>}</p>
+          <p>Blockchain status: <b>{NAMES[d.chainStatus] || 'Unavailable'}</b></p>
+          {d.protocol === 'receipt-v2' && d.receiptReadiness?.ready !== true && <div className="msg err" role="alert">
+            Receipt voting setup is incomplete. {d.receiptReadiness?.blockers?.map(item => item.message).join(' ') || 'Refresh to verify readiness before opening voting.'}
+          </div>}
           {j.error && <div className="msg err">{j.error}</div>}
-          {Number.isInteger(d.tokensRegistered) && d.tokensRegistered !== d.totalTokens && (
+          {d.protocol !== "receipt-v2" && Number.isInteger(d.tokensRegistered) && d.tokensRegistered !== d.totalTokens && (
             <div className="msg err">
               {d.tokensRegistered} of {d.totalTokens} tokens are registered on the blockchain. Unregistered tokens cannot be used to vote.
               {d.chainStatus === 1 && " Close this election on the blockchain before starting a new election and registering tokens."}
             </div>
           )}
           <div className="row">
-            <button disabled={busy || d.chainStatus !== 0 || d.tokensRegistered !== d.totalTokens} onClick={() => setStatus("open")}>Open voting</button>
+            <button disabled={busy || d.chainStatus !== 0 || (d.protocol === 'receipt-v2' ? d.receiptReadiness?.ready !== true : d.tokensRegistered !== d.totalTokens)} onClick={() => setStatus("open")}>Open voting</button>
             <button className="danger" disabled={busy || d.chainStatus === 2} onClick={() => setStatus("closed")}>Close voting</button>
           </div>
           {d.chainStatus === 2 && (

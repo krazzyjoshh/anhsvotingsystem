@@ -44,6 +44,10 @@ th { background: #f9fafb; color: #6b7280; }
 .ticket { border: 1px dashed #6b7280; border-radius: 8px; padding: 12px; background: #fff; break-inside: avoid; }
 .ticket .code { font-size: 26px; text-align: center; margin: 8px 0; }
 .ticket small { color: #6b7280; }
+@media screen and (max-width: 760px) {
+  .token-print-page .print-grid { grid-template-columns: minmax(0, 1fr); }
+  .token-print-page .ticket { min-width: 0; overflow-wrap: anywhere; }
+}
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }

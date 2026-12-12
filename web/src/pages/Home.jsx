@@ -4,7 +4,6 @@ import { Icon } from "../admin";
 import PublicHeader from "../components/PublicHeader";
 import { PageHeading, SummaryCards, PanelHeading, EmptyState, NameAvatar } from "../components/PageUI";
 const LABELS = { pending: "Pending", open: "Open", closed: "Closed" };
-const addr = (address) => `https://explorer.solana.com/address/${address}?cluster=devnet`;
 export default function Home() {
   const [status, setStatus] = useState(null);
   const [results, setResults] = useState(null);
@@ -65,7 +64,7 @@ export default function Home() {
     <aside className="public-board-aside" aria-label="Election information"><article className="card"><PanelHeading title="Participation overview" description="Completed submissions for the current election." icon="turnout" /><div className="page-participation"><strong>{status?.turnoutPercent ?? "—"}<small>%</small></strong><p><b>{status?.votesCast ?? "—"}</b> completed submissions / <b>{status?.activeStudents ?? "—"}</b> active students</p></div><progress aria-label="Turnout" max={100} value={Math.min(100, status?.turnoutPercent ?? 0)} /><p className="page-helper">Includes all-abstain submissions.</p></article>
       <article className="card announcement"><PanelHeading title="COMELEC announcements" description="Election announcements and schedule." icon="bell" /><p>{status?.announcement || "No new announcements yet."}</p>{status?.periodStart && <p className="page-schedule">Start: <strong>{new Date(status.periodStart).toLocaleString("en-PH")}</strong></p>}{status?.periodEnd && <p className="page-schedule">End: <strong>{new Date(status.periodEnd).toLocaleString("en-PH")}</strong></p>}</article></aside>
     </div>
-    <div className="admin-ledger-footer"><span className="admin-footer-icon"><Icon name="chain" size={22} /></span><div><strong>Public blockchain records</strong><p>View the election and program on Solana Explorer.</p></div><div className="public-explorer-links">{results?.electionAddress && <a className="admin-button secondary" href={addr(results.electionAddress)} target="_blank" rel="noreferrer">Election on Explorer <Icon name="external" size={14} /></a>}{results?.programId && <a className="admin-button secondary" href={addr(results.programId)} target="_blank" rel="noreferrer">Program on Explorer <Icon name="external" size={14} /></a>}</div></div>
+    <div className="admin-ledger-footer"><span className="admin-footer-icon"><Icon name="chain" size={22} /></span><div><strong>Public blockchain records</strong><p>View the election and program on Solana Explorer.</p></div><div className="public-explorer-links">{results?.explorerLinks?.election && <a className="admin-button secondary" href={results.explorerLinks.election} target="_blank" rel="noreferrer">Election on Explorer <Icon name="external" size={14} /></a>}{results?.explorerLinks?.program && <a className="admin-button secondary" href={results.explorerLinks.program} target="_blank" rel="noreferrer">Program on Explorer <Icon name="external" size={14} /></a>}</div></div>
     <footer className="public-footer"><span>Agusan National High School • ANHS Vote</span></footer>
     </div>
   </main></div>;

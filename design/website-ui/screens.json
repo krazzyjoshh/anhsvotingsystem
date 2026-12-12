@@ -1,0 +1,2443 @@
+[
+  {
+    "slug": "01-public-results",
+    "route": "/",
+    "label": "Public results",
+    "heading": "SSLG Election 2026",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1620
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/01-public-results.html",
+    "reference": "references/01-public-results.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "40794cbf49f6672efbb735cc49d77b4b0df5a80c572f86c860e780e928d027c9"
+  },
+  {
+    "slug": "02-admin-login",
+    "route": "/admin/login",
+    "label": "Admin login",
+    "heading": "Welcome back, Admin",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1000
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/02-admin-login.html",
+    "reference": "references/02-admin-login.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "00e71d6634f44aab6730a73d11c63e74c5646780f742ad7c83b4e704f60b7df6"
+  },
+  {
+    "slug": "03-admin-dashboard",
+    "route": "/admin",
+    "label": "Admin dashboard",
+    "heading": "Dashboard",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 2698
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/03-admin-dashboard.html",
+    "reference": "references/03-admin-dashboard.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "a3aa6518762beb1fde972e22f649f6e1373b5f67b5fb825d716a3898b991e051"
+  },
+  {
+    "slug": "04-students",
+    "route": "/admin/students",
+    "label": "Students",
+    "heading": "Students",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1107
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/04-students.html",
+    "reference": "references/04-students.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "431df0f56bd1c0536f7b2fd6ffc5d189c3747f1eaf074d4f826ea159f228a3fd"
+  },
+  {
+    "slug": "05-add-student",
+    "route": "/admin/students",
+    "label": "Add student dialog",
+    "heading": "Students",
+    "action": "add-student",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1107
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/05-add-student.html",
+    "reference": "references/05-add-student.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "47cacae16004eaae09397cf5d69cbe4d13989007da4abbbac294d6ce00e60014"
+  },
+  {
+    "slug": "06-csv-upload",
+    "route": "/admin/students",
+    "label": "CSV upload dialog",
+    "heading": "Students",
+    "action": "csv",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1107
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/06-csv-upload.html",
+    "reference": "references/06-csv-upload.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "2cef78aae31924b7da0daef2f44669f6d70377cca0da3cdd9dec0f8175543c73"
+  },
+  {
+    "slug": "07-candidates",
+    "route": "/admin/candidates",
+    "label": "Candidates and positions",
+    "heading": "Candidates and Positions",
+    "draft": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1196
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/07-candidates.html",
+    "reference": "references/07-candidates.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "b3aa070233318a16aa910fd331ce5dc88671e9511bc2244e01ed813cccc747f5"
+  },
+  {
+    "slug": "08-add-candidate",
+    "route": "/admin/candidates",
+    "label": "Add candidate dialog",
+    "heading": "Candidates and Positions",
+    "draft": true,
+    "action": "add-candidate",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1196
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/08-add-candidate.html",
+    "reference": "references/08-add-candidate.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "9957ea607c55ba089429391bb781d3315430f0f6de9db3981cbc34b736ae5382"
+  },
+  {
+    "slug": "09-tokens",
+    "route": "/admin/tokens",
+    "label": "Voting tokens",
+    "heading": "Tokens",
+    "draft": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1209
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/09-tokens.html",
+    "reference": "references/09-tokens.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "4278234267924ca7ead1c0e15fb5f0aad247ce41719f5a010d5e9bd237aaf722"
+  },
+  {
+    "slug": "10-blockchain",
+    "route": "/admin/blockchain",
+    "label": "Blockchain setup",
+    "heading": "Blockchain",
+    "draft": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1431
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/10-blockchain.html",
+    "reference": "references/10-blockchain.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "13acd6257e453b9028ccb901198514235c67a3dfb42d0a0f18803fbff3b56469"
+  },
+  {
+    "slug": "11-ledger",
+    "route": "/admin/ledger",
+    "label": "On-chain ledger",
+    "heading": "On-chain Ledger",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1024
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/11-ledger.html",
+    "reference": "references/11-ledger.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "a6067e14b2fe6f4b9396a13f96a45e63390d41f2c36e73bcce2b337003080668"
+  },
+  {
+    "slug": "12-voter-token",
+    "route": "/vote",
+    "label": "Voter token login",
+    "heading": "ANHS Blockchain Voting",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1000
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/12-voter-token.html",
+    "reference": "references/12-voter-token.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "fce6da60118730cbdca9760187715569b05f610651ada913f27515a91fe09cf9"
+  },
+  {
+    "slug": "13-voter-welcome",
+    "route": "/vote/dashboard",
+    "label": "Voter dashboard",
+    "heading": "Welcome, Alex Dela Cruz",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1000
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/13-voter-welcome.html",
+    "reference": "references/13-voter-welcome.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "e04e161647500f5a0e0ff6622102e1976e4fa6c5b3da12e64a2a7ef563a9c2ba"
+  },
+  {
+    "slug": "14-voter-ballot",
+    "route": "/vote/ballot?step=1",
+    "label": "Voter ballot",
+    "heading": "ANHS Blockchain Voting",
+    "ready": ".vote-option",
+    "action": "choose",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1014
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/14-voter-ballot.html",
+    "reference": "references/14-voter-ballot.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "da301dc10762843158918984365b9944c6f49d786bc0c725878e274d6c965d73"
+  },
+  {
+    "slug": "15-voter-review",
+    "route": "/vote/review",
+    "label": "Ballot review",
+    "heading": "Review your vote",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1075
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/15-voter-review.html",
+    "reference": "references/15-voter-review.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "81b14f8fa537669c11827659d73e438bd293a6437eb1e9d9d1f99c63706bdd76"
+  },
+  {
+    "slug": "16-voter-receipt",
+    "route": "/vote/receipt",
+    "label": "Voting receipt",
+    "heading": "Your submission is complete.",
+    "ready": ".vote-receipt",
+    "receipt": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1000
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/16-voter-receipt.html",
+    "reference": "references/16-voter-receipt.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "856fd7495d1cfb2c41a215f50f553fb28c8de68a7d51adb4c87106750fe6b2c5"
+  },
+  {
+    "slug": "17-verify-receipt",
+    "route": "/verify",
+    "label": "Receipt verification",
+    "heading": "Verify receipt",
+    "action": "verify",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rendered": {
+      "width": 1440,
+      "height": 1000
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/17-verify-receipt.html",
+    "reference": "references/17-verify-receipt.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "8274fa19836a3a3ccc6e291758959c5e6dfdd3790c822f40986d9114bec85cc4"
+  },
+  {
+    "slug": "18-token-print",
+    "route": "/admin/tokens/print",
+    "label": "Print voting tokens",
+    "ready": ".ticket",
+    "width": 794,
+    "height": 1123,
+    "media": "print",
+    "viewport": {
+      "width": 794,
+      "height": 1123
+    },
+    "rendered": {
+      "width": 794,
+      "height": 1123
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      }
+    ],
+    "productFont": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/18-token-print.html",
+    "reference": "references/18-token-print.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "6441e58148ccb810613eb5f7e313cc6390baffa1febb7851ca9424c4420153dc"
+  },
+  {
+    "slug": "19-mobile-token",
+    "route": "/vote",
+    "label": "Mobile token login",
+    "heading": "ANHS Blockchain Voting",
+    "width": 390,
+    "height": 844,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rendered": {
+      "width": 390,
+      "height": 844
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/19-mobile-token.html",
+    "reference": "references/19-mobile-token.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "fce6da60118730cbdca9760187715569b05f610651ada913f27515a91fe09cf9"
+  },
+  {
+    "slug": "20-mobile-ballot",
+    "route": "/vote/ballot?step=1",
+    "label": "Mobile ballot",
+    "heading": "ANHS Blockchain Voting",
+    "ready": ".vote-option",
+    "action": "choose",
+    "width": 390,
+    "height": 844,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rendered": {
+      "width": 390,
+      "height": 924
+    },
+    "fonts": [
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "unloaded"
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "weight": "800",
+        "status": "loaded"
+      }
+    ],
+    "productFont": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
+    "html": "screens/20-mobile-ballot.html",
+    "reference": "references/20-mobile-ballot.png",
+    "source": "Actual unmodified web/src React application, fixture API only",
+    "sha256": "da301dc10762843158918984365b9944c6f49d786bc0c725878e274d6c965d73"
+  }
+]

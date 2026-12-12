@@ -1,5 +1,5 @@
 {
-  "address": "3qbabjuWYpbyWFaHfmW1qmjLWkWMJkDxZUbUVzRE8VXX",
+  "address": "6Bc1ffmXTpmTyhnKpjQbPNzZ6z5sgcZwEQvepgFAM5zV",
   "metadata": {
     "name": "voting_system",
     "version": "0.1.0",
@@ -39,6 +39,30 @@
         {
           "name": "system_program",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "relay_guard",
+          "docs": [
+            "makes its data nonempty and permanently blocks further ballot additions."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  108,
+                  97,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "election"
+              }
+            ]
+          }
         }
       ],
       "args": [
@@ -51,6 +75,100 @@
           "type": {
             "vec": "string"
           }
+        }
+      ]
+    },
+    {
+      "name": "cast_ballot",
+      "discriminator": [
+        43,
+        147,
+        64,
+        196,
+        22,
+        104,
+        194,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "election"
+        },
+        {
+          "name": "relay_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  108,
+                  97,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "election"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vote_receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "election"
+              },
+              {
+                "kind": "arg",
+                "path": "nullifier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "relayer",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "relay_config"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nullifier",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "choices",
+          "type": "bytes"
         }
       ]
     },
@@ -151,6 +269,64 @@
         {
           "name": "candidate_index",
           "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "configure_relay",
+      "discriminator": [
+        60,
+        155,
+        39,
+        112,
+        254,
+        207,
+        254,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "election"
+        },
+        {
+          "name": "relay_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  108,
+                  97,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "election"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "election"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "relayer",
+          "type": "pubkey"
         }
       ]
     },
@@ -267,6 +443,30 @@
         {
           "name": "system_program",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "relay_guard",
+          "docs": [
+            "before any legacy token is registered; a configured relay seals the ballot."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  108,
+                  97,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "election"
+              }
+            ]
+          }
         }
       ],
       "args": [
@@ -342,6 +542,19 @@
       ]
     },
     {
+      "name": "RelayConfig",
+      "discriminator": [
+        163,
+        165,
+        104,
+        8,
+        223,
+        149,
+        171,
+        7
+      ]
+    },
+    {
       "name": "TokenRecord",
       "discriminator": [
         27,
@@ -352,6 +565,19 @@
         253,
         104,
         242
+      ]
+    },
+    {
+      "name": "VoteReceipt",
+      "discriminator": [
+        104,
+        20,
+        204,
+        252,
+        45,
+        84,
+        37,
+        195
       ]
     },
     {
@@ -398,6 +624,16 @@
       "code": 6005,
       "name": "BadCandidateCount",
       "msg": "Candidates must be between 1 and 10"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidRelayer",
+      "msg": "Invalid relayer"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidBallot",
+      "msg": "Invalid ballot or position accounts"
     }
   ],
   "types": [
@@ -462,12 +698,40 @@
       }
     },
     {
+      "name": "RelayConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "election",
+            "type": "pubkey"
+          },
+          {
+            "name": "relayer",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
       "name": "TokenRecord",
       "type": {
         "kind": "struct",
         "fields": [
           {
             "name": "votes_cast",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoteReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "placeholder",
             "type": "u8"
           }
         ]

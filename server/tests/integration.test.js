@@ -6,7 +6,10 @@ const path = require("node:path");
 const jwt = require("jsonwebtoken");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "anhs-tests-"));
 Object.assign(process.env, { DB_PATH: path.join(temp, "test.sqlite"), JWT_SECRET: "test-only-jwt",
-  ADMIN_EMAIL: "test@example.invalid", ADMIN_PASSWORD: "test-only-password", TOKEN_PEPPER: "test-only-pepper", PUBLIC_LIVE_RESULTS: "true" });
+  ADMIN_EMAIL: "test@example.invalid", ADMIN_PASSWORD: "test-only-password", TOKEN_PEPPER: "test-only-pepper", PUBLIC_LIVE_RESULTS: "true",
+  // Wallet route throttling requires its own secret even for rejected legacy
+  // requests. Unit tests must not inherit the operator's private .env values.
+  OTP_SECRET: require("node:crypto").randomBytes(32).toString("hex") });
 let positions, chainStatus, registered, reads, sendCalls, nextFailure;
 const confirmed = new Map();
 const votes = new Map();
@@ -47,18 +50,30 @@ let ready = new Promise((resolve) => server.once("listening", resolve));
 const admin = jwt.sign({ sub: 1, role: "admin" }, process.env.JWT_SECRET);
 const voter = (id = 1, electionId = 101) => {
   const session = db.prepare("SELECT session_id FROM voter_sessions WHERE token_id = ?").get(id);
-  if (!session) return voterSessions.create(id, electionId);
+  if (!session) return voterSessions.create(id, electionId, undefined, true);
   return jwt.sign({ sub: id, role: "voter", electionId, sid: session.session_id }, process.env.JWT_SECRET);
 };
 async function request(url, { token, method = "GET", body } = {}) {
   await ready;
+  if (url === '/admin/students' && method === 'POST' && body && body.school_email === undefined) body={...body,school_email:String(body.lrn || 'fixture')+'@gmail.com'};
+  if (url === '/vote/login' && body?.token) {
+    const row=db.prepare('SELECT student_id FROM voting_tokens WHERE code=?').get(body.token);
+    if (row) {
+      const id=require('node:crypto').randomBytes(32).toString('hex');
+      const email='fixture'+row.student_id+'@gmail.com';
+      db.prepare('UPDATE students SET school_email=? WHERE id=?').run(email,row.student_id);
+      db.prepare("INSERT INTO vote_email_verifications(id,student_id,election_id,email,confirmation_token_hash,status,expires_at,created_at) VALUES (?,?,?,?,?,'confirmed',?,?)")
+        .run(id,row.student_id,Number(settings.get('election_id')),email,id,Date.now()+600000,Date.now());
+      body={...body,verificationId:id};
+    }
+  }
   const response = await fetch(`http://127.0.0.1:${server.address().port}/api${url}`, { method,
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    headers: { "Content-Type": "application/json", "X-ANHS-Request": "1", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: body ? JSON.stringify(body) : undefined });
   return { status: response.status, data: await response.json(), cache: response.headers.get("cache-control") };
 }
 function fixture(count = 2) {
-  for (const table of ["receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "students", "candidates", "positions", "settings", "election_archive"])
+  for (const table of ["vote_email_verifications", "registration_limits", "receipt_transactions", "submission_batches", "receipts", "voter_sessions", "voting_tokens", "students", "candidates", "positions", "settings", "election_archive"])
     db.prepare(`DELETE FROM ${table}`).run();
   positions = [];
   for (let i = 1; i <= count; i++) {
@@ -78,6 +93,22 @@ function fixture(count = 2) {
 }
 const selections = () => Object.fromEntries(positions.map((_, i) => [i + 1, (i + 1) * 10 + 1]));
 const submit = (body = selections()) => request("/vote/submit", { token: voter(), method: "POST", body: { selections: body } });
+
+// Explicit historical database/RPC fixtures for read-side migration tests.
+// They do not call the live vote endpoint or represent real transaction proof.
+function historicalReceipt(batches = 1) {
+  const code='HISTORY00001';
+  db.prepare("UPDATE voting_tokens SET used=1,state='USED' WHERE id=1").run();
+  db.prepare('UPDATE students SET has_voted=1 WHERE id=1').run();
+  const hash=require('node:crypto').createHmac('sha256',process.env.TOKEN_PEPPER).update('ABCDEF01').digest('hex');
+  const added=db.prepare("INSERT INTO receipts(receipt_code,token_hash,solana_signature,election_id,kind) VALUES (?,?,'historical-signature-0',101,'onchain')").run(code,hash);
+  for(let i=0;i<batches;i++) {
+    const signature='historical-signature-'+i;
+    db.prepare('INSERT INTO receipt_transactions(receipt_id,signature,batch_index) VALUES (?,?,?)').run(added.lastInsertRowid,signature,i);
+    confirmed.set(signature,{err:null,confirmationStatus:'confirmed'});
+  }
+  return {status:200,data:require('../src/receipts').voterReceipt(db.prepare('SELECT * FROM receipts WHERE id=?').get(added.lastInsertRowid))};
+}
 after(async () => { await new Promise((resolve) => server.close(resolve)); db.close(); fs.rmSync(temp, { recursive: true, force: true }); });
 
 test("admin login verifies the password and admin pages reject voter and invalid sessions", async () => {
@@ -162,7 +193,7 @@ test("landing turnout uses active students and counts only completed submissions
   fixture();
   await request("/admin/students", { token: admin, method: "POST", body: {
     lrn: "PUBLIC-EXTRA-STUDENT", first_name: "Extra", last_name: "Student", grade: "Grade 8", section: "B" } });
-  assert.equal((await submit()).status, 200);
+  assert.equal(historicalReceipt().status, 200);
   const status = (await request("/public/status")).data;
   const snapshotReads = reads;
   assert.equal(status.students, 3); assert.equal(status.activeStudents, 3);
@@ -178,7 +209,7 @@ test("landing turnout uses active students and counts only completed submissions
 });
 
 test("landing registration totals and metadata remain available during blockchain outages", async () => {
-  fixture(); assert.equal((await submit()).status, 200);
+  fixture(); assert.equal(historicalReceipt().status, 200);
   settings.set("announcement", "Voting is open.");
   const original = fakeChain.results;
   fakeChain.results = async () => { throw Object.assign(new Error("PRIVATE RPC PAYLOAD"), { status: 502 }); };
@@ -398,12 +429,99 @@ test("blockchain information survives balance RPC failures and retains election 
     const response = await request("/admin/blockchain", { token: admin });
     assert.equal(response.status, 200); assert.equal(response.data.balance, null);
     assert.equal(response.data.tokensRegistered, 2);
-    assert.equal(response.data.job.error, "Unable to get a response from the blockchain.");
+    assert.equal(response.data.balanceError, "Unable to get a response from the blockchain.");
   } finally { fakeChain.balance = original; }
 });
 
+async function waitForPublishing() {
+  for (let i = 0; i < 50; i++) {
+    const response = await request("/admin/blockchain", { token: admin });
+    if (!response.data.job.running) return response.data;
+  }
+  assert.fail("Publishing did not finish");
+}
+
+test("an interrupted legacy publishing job resumes with its saved ID and preserves election records", async () => {
+  fixture();
+  settings.set("status", "pending"); settings.set("election_address", ""); settings.set("publishing", "1");
+  settings.set("expected_token_count", 2); models.saveChainMap(); chainStatus = 0;
+  const before = db.prepare("SELECT * FROM voting_tokens ORDER BY id").all();
+  const originalResults = fakeChain.results;
+  const calls = [];
+  fakeChain.createElection = async (id) => { calls.push(id); return "public-election-address"; };
+  fakeChain.registerTokens = async (_id, tokens, progress) => { progress(tokens.length); return tokens.length; };
+  fakeChain.results = async () => ({ ...await originalResults(), authority: fakeChain.authority.toBase58() });
+  try {
+    const state = await request("/admin/blockchain", { token: admin });
+    assert.equal(state.data.publishingIncomplete, true);
+    assert.match(state.data.job.error, /interrupted/);
+    const response = await request("/admin/blockchain/publish", { token: admin, method: "POST" });
+    assert.equal(response.status, 202);
+    const completed = await waitForPublishing();
+    assert.equal(completed.publishingIncomplete, false); assert.equal(completed.job.error, "");
+    assert.equal(settings.get("status"), "published"); assert.equal(settings.get("election_id"), "101");
+    assert.deepEqual(calls, [101]); assert.deepEqual(db.prepare("SELECT * FROM voting_tokens ORDER BY id").all(), before);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM election_archive").get().n, 0);
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  } finally { fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
+test("failed publication remains recoverable and blocks concurrent publish, eligibility changes and opening voting", async () => {
+  fixture(); settings.set("status", "pending"); settings.set("election_address", ""); chainStatus = 0;
+  const originalResults = fakeChain.results;
+  let release;
+  let started;
+  const begun = new Promise((resolve) => { started = resolve; });
+  fakeChain.createElection = async () => { started(); await new Promise((resolve) => { release = resolve; }); return "public-election-address"; };
+  fakeChain.registerTokens = async () => { throw Object.assign(new Error("PRIVATE RPC PAYLOAD"), { status: 502 }); };
+  fakeChain.results = async () => ({ ...await originalResults(), authority: fakeChain.authority.toBase58() });
+  try {
+    assert.equal((await request("/admin/blockchain/publish", { method: "POST" })).status, 401);
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    await begun;
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+    assert.equal((await request("/admin/students/1/active", { token: admin, method: "PATCH", body: { active: false } })).status, 409);
+    assert.equal((await request("/admin/status", { token: admin, method: "POST", body: { status: "open" } })).status, 409);
+    release();
+    const failed = await waitForPublishing();
+    assert.equal(failed.publishingIncomplete, true); assert.equal(settings.get("publishing"), "1");
+    assert.equal(settings.get("publishing_error"), "Unable to get a response from the blockchain.");
+    assert.ok(!JSON.stringify(failed).includes("PRIVATE RPC PAYLOAD"));
+    assert.equal((await request("/admin/status", { token: admin, method: "POST", body: { status: "open" } })).status, 409);
+    const plan = settings.get("publishing_plan");
+    fakeChain.createElection = async () => "public-election-address";
+    fakeChain.registerTokens = async (_id, tokens) => tokens.length;
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    const completed = await waitForPublishing();
+    assert.equal(completed.publishingIncomplete, false); assert.equal(completed.job.error, "");
+    assert.equal(settings.get("publishing_plan"), plan);
+  } finally { release?.(); fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
+test("recovery refuses changed rosters or ballots and keeps the lock when final verification fails", async () => {
+  fixture(); settings.set("status", "pending"); settings.set("election_address", ""); settings.set("publishing", "1");
+  settings.set("expected_token_count", 2); models.saveChainMap(); chainStatus = 0;
+  db.prepare("UPDATE students SET active = 0 WHERE id = 2").run();
+  assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  db.prepare("UPDATE students SET active = 1 WHERE id = 2").run();
+  db.prepare("UPDATE candidates SET full_name = 'Changed' WHERE id = 11").run();
+  assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 409);
+  db.prepare("UPDATE candidates SET full_name = 'Ana 1' WHERE id = 11").run();
+  const originalResults = fakeChain.results;
+  fakeChain.createElection = async () => "public-election-address";
+  fakeChain.registerTokens = async (_id, tokens) => tokens.length;
+  fakeChain.results = async () => ({ ...await originalResults(), authority: "wrong-authority" });
+  try {
+    assert.equal((await request("/admin/blockchain/publish", { token: admin, method: "POST" })).status, 202);
+    const failed = await waitForPublishing();
+    assert.equal(failed.publishingIncomplete, true); assert.match(failed.job.error, /does not match Solana/);
+    assert.match(settings.get("publishing_error"), /does not match Solana/);
+    assert.equal(settings.get("publishing"), "1");
+  } finally { fakeChain.results = originalResults; delete fakeChain.createElection; delete fakeChain.registerTokens; }
+});
+
 test("closed elections archive results and prepare a new election without losing receipts", async () => {
-  fixture(); const receipt = await submit(); chainStatus = 2; election.invalidate();
+  fixture(); const receipt = historicalReceipt(); chainStatus = 2; election.invalidate();
   const response = await request("/admin/blockchain/new-election", { token: admin, method: "POST" });
   assert.equal(response.status, 200); assert.equal(response.data.archivedElectionId, 101);
   assert.equal(settings.get("election_address"), ""); assert.equal(settings.get("status"), "pending");
@@ -421,7 +539,7 @@ test("CSV upload imports friendly headers, reports invalid rows and preserves vo
   fixture(); settings.set("election_address", ""); settings.set("status", "pending");
   db.prepare("UPDATE students SET active = 0, has_voted = 1 WHERE id = 1").run();
   const upload = (csv, token = admin) => request("/admin/students/upload", { token, method: "POST", body: { csv } });
-  const response = await upload("LRN;Last Name;First Name;Grade Level;Section\nLRN1;Changed;Student;Grade 8;B\n000000000003;Example;New;Grade 7;A\n000000000004;Missing;;Grade 7;A");
+  const response = await upload("LRN;Last Name;First Name;Grade Level;Section;Email\nLRN1;Changed;Student;Grade 8;B;lrn1@gmail.com\n000000000003;Example;New;Grade 7;A;new@gmail.com\n000000000004;Missing;;Grade 7;A;missing@gmail.com");
   assert.equal(response.status, 200);
   assert.deepEqual(response.data, { count: 2, inserted: 1, updated: 1, skipped: 1, details: [{ row: 4, error: "Missing first_name." }] });
   const existing = db.prepare("SELECT * FROM students WHERE lrn = 'LRN1'").get();
@@ -437,8 +555,8 @@ test("CSV upload imports friendly headers, reports invalid rows and preserves vo
 });
 test("CSV preview writes nothing and mapped row corrections produce the same imported records", async () => {
   fixture(); settings.set("election_address", ""); settings.set("status", "pending");
-  const csv = "Identifier|Label|Group\n000000000010|Santos Juan|A\n000000000011|Reyes Ana|B";
-  const options = { delimiter: "|", hasHeader: true, headerRow: 1, mapping: { lrn: 0, full_name: 1, section: 2 }, defaults: { grade: "7" }, nameOrder: "last-first", rowOverrides: { 3: { first_name: "Ana Maria" } } };
+  const csv = "Identifier|Label|Group|Email\n000000000010|Santos Juan|A|juan@gmail.com\n000000000011|Reyes Ana|B|ana@gmail.com";
+  const options = { delimiter: "|", hasHeader: true, headerRow: 1, mapping: { lrn: 0, full_name: 1, section: 2, school_email:3 }, defaults: { grade: "7" }, nameOrder: "last-first", rowOverrides: { 3: { first_name: "Ana Maria" } } };
   const preview = await request("/admin/students/preview", { token: admin, method: "POST", body: { csv, options } });
   assert.equal(preview.status, 200); assert.equal(preview.data.count, 2); assert.ok(!("students" in preview.data));
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM students").get().n, 2);
@@ -529,7 +647,7 @@ test("invalid, used, inactive and closed-election logins never claim a session",
   assert.equal((await loginVoter()).data.code, "TOKEN_USED");
   db.prepare("UPDATE voting_tokens SET used = 0 WHERE id = 1").run();
   db.prepare("UPDATE students SET active = 0 WHERE id = 1").run();
-  assert.equal((await loginVoter()).status, 403);
+  assert.equal((await loginVoter()).status, 400);
   db.prepare("UPDATE students SET active = 1 WHERE id = 1").run();
   chainStatus = 2; election.invalidate();
   assert.equal((await loginVoter()).status, 403);
@@ -561,57 +679,35 @@ test("models preserve ordering and validate published candidate snapshot", async
   db.prepare("UPDATE candidates SET full_name = 'Changed' WHERE id = 11").run();
   assert.equal((await request("/vote/ballot", { token: voter() })).status, 503);
 });
-test("all-abstain creates one receipt without broadcasting and signature check is N/A", async () => {
-  fixture(); const response = await submit({ 1: null, 2: null }); assert.equal(response.status, 200);
-  assert.equal(sendCalls, 0); assert.equal(response.data.kind, "abstain"); assert.deepEqual(response.data.signatures, []);
-  assert.equal((await request(`/public/receipt/${response.data.receiptCode}`)).data.valid, true);
-  const report = await request("/admin/ledger/verify", { token: admin, method: "POST" });
-  assert.ok(report.data.checks.some((c) => c.id.startsWith("receipt:") && c.status === "N/A"));
-  assert.equal(report.data.consistent, true);
+test("legacy all-abstain submissions are rejected without wallet proof and never mark participation", async () => {
+  fixture(); const r=await submit(Object.fromEntries(positions.map((_,i)=>[i+1,null])));
+  assert.equal(r.status,409); assert.equal(sendCalls,0);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM receipts').get().n,0);
+  assert.equal(db.prepare('SELECT has_voted FROM students WHERE id=1').get().has_voted,0);
 });
-test("multi-batch receipts persist every signature and recover a lost response idempotently", async () => {
-  fixture(7); const response = await submit(); assert.equal(response.status, 200); assert.equal(sendCalls, 2);
-  assert.equal(response.data.signatures.length, 2); assert.equal(db.prepare("SELECT COUNT(*) AS n FROM receipt_transactions").get().n, 2);
-  const repeated = await submit(); assert.equal(repeated.status, 200); assert.deepEqual(repeated.data, response.data); assert.equal(sendCalls, 2);
-  const pub = await request(`/public/receipt/${response.data.receiptCode}`);
-  assert.equal(pub.data.signatures.length, 2); assert.ok(!("token_hash" in pub.data));
-  const ledger = await request("/admin/ledger", { token: admin }); assert.ok(!JSON.stringify(ledger.data).includes("token_hash"));
-  const report = await request("/admin/ledger/verify", { token: admin, method: "POST" });
-  assert.equal(report.data.checks.filter((c) => c.id.startsWith("signature:") && c.status === "PASS").length, 2);
+test("historical multi-batch receipts retain every signature and public proof links", async () => {
+  fixture(7); const r=historicalReceipt(2);
+  const pub=await request('/public/receipt/'+r.data.receiptCode);
+  assert.equal(pub.data.signatures.length,2); assert.ok(!('token_hash' in pub.data));
+  const report=await request('/admin/ledger/verify',{token:admin,method:'POST'});
+  assert.equal(report.data.checks.filter(c=>c.id.startsWith('signature:')&&c.status==='PASS').length,2);
 });
-test("partial submission resumes using SQLite metadata without resending a confirmed batch", async () => {
-  fixture(7); nextFailure = 2;
-  const token = (await loginVoter()).data.token;
-  assert.equal((await submit()).status, 503);
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM receipts").get().n, 0);
-  assert.equal(db.prepare("SELECT used FROM voting_tokens WHERE id = 1").get().used, 0);
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM submission_batches").get().n, 2);
-  // A fresh router has no shared in-memory inflight set or batch progress.
-  delete require.cache[require.resolve("../src/routes/voter")];
-  delete require.cache[require.resolve("../src/index")];
-  await new Promise((resolve) => server.close(resolve));
-  server = require("../src/index").listen(0, "127.0.0.1");
-  ready = new Promise((resolve) => server.once("listening", resolve));
-  assert.equal((await loginVoter()).status, 409);
-  assert.equal((await request("/vote/me", { token })).status, 200);
-  nextFailure = null;
-  const resumed = await submit(); assert.equal(resumed.status, 200); assert.equal(sendCalls, 3);
-  assert.equal(resumed.data.signatures.length, 2);
+test("repeated unsigned legacy requests cannot create a vote or a receipt", async () => {
+  fixture(); for(let i=0;i<3;i++) assert.equal((await submit()).status,409);
+  assert.equal(db.prepare('SELECT used FROM voting_tokens WHERE id=1').get().used,0);
+  assert.equal(sendCalls,0);
 });
-test("pending signatures cannot be resent before expiry", async () => {
-  fixture(); nextFailure = 1; assert.equal((await submit()).status, 503);
-  fakeChain.blockHeight = async () => 100;
-  assert.equal((await submit()).status, 503); assert.equal(sendCalls, 1);
-  fakeChain.blockHeight = async () => 500;
+test("a frontend success flag cannot replace a verified wallet signature", async () => {
+  fixture(); const r=await request('/vote/submit',{token:voter(),method:'POST',body:{success:true,signature:'fake-signature',selections:selections()}});
+  assert.equal(r.status,409); assert.equal(db.prepare('SELECT count(*) AS n FROM receipts').get().n,0);
 });
-test("changing a confirmed partial batch is rejected instead of silently accepted", async () => {
-  fixture(7); nextFailure = 2; await submit();
-  const changed = selections(); changed[1] = 12;
-  const response = await submit(changed); assert.equal(response.status, 409); assert.equal(response.data.code, "BALLOT_LOCKED");
-  assert.equal(sendCalls, 2); assert.equal(db.prepare("SELECT COUNT(*) AS n FROM receipts").get().n, 0);
+test("legacy wallet preparation is rejected instead of silently using a server signer", async () => {
+  fixture(); const r=await request('/vote/wallet/prepare',{token:voter(),method:'POST',body:{wallet:'invalid',selections:selections()}});
+  assert.equal(r.status,409); assert.equal(sendCalls,0);
 });
+
 test("RPC uncertainty and chain errors are reported as WARNING or FAIL", async () => {
-  fixture(); const response = await submit(); confirmed.delete(response.data.signatures[0]);
+  fixture(); const response = historicalReceipt(); confirmed.delete(response.data.signatures[0]);
   let report = await request("/admin/ledger/verify", { token: admin, method: "POST" });
   assert.ok(report.data.checks.some((c) => c.id.startsWith("signature:") && c.status === "WARNING"));
   confirmed.set(response.data.signatures[0], { err: { custom: 1 }, confirmationStatus: "finalized" });
@@ -622,7 +718,7 @@ test("RPC uncertainty and chain errors are reported as WARNING or FAIL", async (
   assert.ok(report.data.checks.some((c) => c.id === "rpc" && c.status === "WARNING")); fakeChain.signatureStatuses = original;
 });
 test("new-election counts exclude old receipts but verification preserves them", async () => {
-  fixture(); const first = await submit();
+  fixture(); const first = historicalReceipt();
   settings.set("election_id", 102); settings.set("chain_map", "");
   db.prepare("UPDATE voting_tokens SET used = 0").run(); election.invalidate();
   assert.equal((await request("/public/status")).data.votesCast, 0);

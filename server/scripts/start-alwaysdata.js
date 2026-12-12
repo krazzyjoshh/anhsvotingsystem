@@ -36,14 +36,17 @@ function configureAlwaysdata(binding = { host: process.env.IP || process.env.HOS
 function startAlwaysdata() {
   // Capture the platform binding before loading a privately uploaded local config.
   const binding = { host: process.env.IP || process.env.HOST, port: process.env.PORT };
-  require("dotenv").config({ path: path.join(__dirname, "../.env"), quiet: true });
+  const loaded = require("dotenv").config({ path: process.env.ANHS_ENV_FILE || path.join(__dirname, "../.env"), quiet: true });
+  if (process.env.ANHS_ENV_FILE && loaded?.error) throw new Error('ANHS_ENV_FILE could not be read.');
   configureAlwaysdata(binding);
   return startProduction();
 }
 
 if (require.main === module) {
   process.on("exit", cleanWallet);
-  try { startAlwaysdata(); }
+  try { Promise.resolve(startAlwaysdata()).catch(error => {
+    console.error(`alwaysdata startup failed: ${error.message}`); process.exitCode = 1;
+  }); }
   catch (error) {
     console.error(`alwaysdata startup failed: ${error.message}`);
     process.exitCode = 1;

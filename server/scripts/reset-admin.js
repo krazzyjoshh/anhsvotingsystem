@@ -6,6 +6,7 @@ const { Writable } = require("node:stream");
 const { parseArgs } = require("node:util");
 const { DatabaseSync } = require("node:sqlite");
 const bcrypt = require("bcryptjs");
+const { randomUUID } = require('node:crypto');
 
 function resetAdmin(database, email, password) {
   email = String(email || "").trim().toLowerCase();
@@ -20,6 +21,7 @@ function resetAdmin(database, email, password) {
   const db = new DatabaseSync(database);
   try {
     db.exec("PRAGMA busy_timeout = 5000;");
+    db.exec('BEGIN IMMEDIATE');
     const admins = db.prepare("SELECT id, email FROM admins ORDER BY id").all();
     const target = admins.find((admin) => admin.email.trim().toLowerCase() === email) ||
       (admins.length === 1 ? admins[0] : undefined);
@@ -27,7 +29,14 @@ function resetAdmin(database, email, password) {
     const hash = bcrypt.hashSync(password, 10);
     const result = db.prepare("UPDATE admins SET email = ?, password_hash = ? WHERE id = ?").run(email, hash, target.id);
     if (result.changes !== 1) throw new Error("The selected admin account was not updated.");
+    db.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)');
+    db.prepare('INSERT INTO settings(key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+      .run(`admin_session_version:${target.id}`, randomUUID());
+    db.exec('COMMIT');
     return { id: target.id, email };
+  } catch (error) {
+    try { db.exec('ROLLBACK'); } catch { /* No transaction to roll back. */ }
+    throw error;
   } finally {
     db.close();
   }

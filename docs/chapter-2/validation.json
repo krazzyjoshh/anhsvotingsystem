@@ -1,0 +1,62 @@
+{
+  "figures": [
+    {
+      "figure": "development-model",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "admin-flow",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "voter-flow",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "dfd-context",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "dfd-level1-a",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "dfd-level1-b",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "dfd-level1-c",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "dfd-level1-d",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "use-case-a",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "use-case-b",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "use-case-c",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "use-case-d",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "erd",
+      "textOutsideCanvas": []
+    },
+    {
+      "figure": "gantt",
+      "textOutsideCanvas": []
+    }
+  ],
+  "blocks": 55,
+  "wordCount": 2215
+}

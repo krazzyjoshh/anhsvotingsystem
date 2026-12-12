@@ -1,4 +1,5 @@
 [toolchain]
+anchor_version = "1.2.0"
 package_manager = "yarn"
 
 [features]
@@ -6,7 +7,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-voting_system = "3qbabjuWYpbyWFaHfmW1qmjLWkWMJkDxZUbUVzRE8VXX"
+voting_system = "6Bc1ffmXTpmTyhnKpjQbPNzZ6z5sgcZwEQvepgFAM5zV"
+
+[programs.devnet]
+voting_system = "6Bc1ffmXTpmTyhnKpjQbPNzZ6z5sgcZwEQvepgFAM5zV"
 
 [provider]
 cluster = "localnet"

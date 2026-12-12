@@ -1,0 +1,48 @@
+{
+  "colors": {
+    "bg": "#F5F7FC",
+    "white": "#FFFFFF",
+    "ink": "#14213D",
+    "muted": "#64748B",
+    "line": "#E2E8F0",
+    "blue": "#245AE8",
+    "pale": "#EDF2FF",
+    "navy": "#112443",
+    "green": "#137558",
+    "mint": "#E7F6EE",
+    "amber": "#8A520C",
+    "sand": "#FFF5DF",
+    "red": "#B42336",
+    "rose": "#FFF0F2"
+  },
+  "typography": {
+    "family": "Arial",
+    "display": 48,
+    "page": 30,
+    "section": 20,
+    "body": 14,
+    "label": 12
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius": {
+    "control": 10,
+    "card": 16
+  },
+  "viewport": {
+    "desktop": 1440,
+    "mobile": 390
+  },
+  "controls": {
+    "height": 48,
+    "minimumTarget": 44
+  }
+}

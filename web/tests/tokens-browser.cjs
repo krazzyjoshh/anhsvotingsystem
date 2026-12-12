@@ -65,7 +65,7 @@ const origin = process.env.BROWSER_BASE_URL || 'http://127.0.0.1:5173';
     await page.getByLabel('Filter token student status', { exact: true }).selectOption('1');
     await page.getByText('1 shown', { exact: true }).waitFor();
     await download(1);
-    assert.deepEqual(Object.fromEntries(lastQuery), { grade: 'Grade 7', section: 'A', status: 'unused', active: '1' });
+    assert.deepEqual(Object.fromEntries(lastQuery), { grade: 'Grade 7', section: 'A', status: 'unused', active: '1', export: '1' });
 
     failTokens = true;
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();

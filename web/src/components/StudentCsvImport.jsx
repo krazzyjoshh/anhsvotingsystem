@@ -6,10 +6,10 @@ import { Msg } from "../ui";
 
 const fields = [
   ["lrn", "LRN"], ["last_name", "Last name"], ["first_name", "First name"],
-  ["given_name", "Middle name"], ["grade", "Grade"], ["section", "Section"], ["sex", "Sex"],
+  ["given_name", "Middle name"], ["grade", "Grade"], ["section", "Section"], ["sex", "Sex"], ["school_email", "Email"],
   ["full_name", "Full name"], ["grade_section", "Grade and section"],
 ];
-const savedFields = fields.slice(0, 7);
+const savedFields = fields.slice(0, 8);
 async function readCsv(file) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
@@ -48,6 +48,7 @@ export default function StudentCsvImport({ onImported, onMessage, onClose, onBus
     if (!file || busy || disabled) return;
     setBusy(true); setPreview(null); setOptions({}); setDetails([]); setDirty(true); onMessage(null);
     try {
+      if (!/\.csv$/i.test(file.name) || file.size > 2 * 1024 * 1024) throw new Error('Choose a CSV file no larger than 2 MB.');
       const content = await readCsv(file);
       setCsv(content); setFileName(file.name);
       await inspect(content);
@@ -85,8 +86,9 @@ export default function StudentCsvImport({ onImported, onMessage, onClose, onBus
     <Msg m={message} />
     {disabled && <p className="page-helper">CSV updates are locked for the published election. Start the next election to import or update student lists.</p>}
     <div className="page-upload-zone"><span className="page-upload-icon"><Icon name="download" size={30} /></span><h3>Upload student list</h3><p>{busy ? "Processing CSV…" : "Select a file to preview it before saving."}</p><label className="page-file-label">Student CSV file<input type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" disabled={busy || disabled} onChange={upload} /></label></div>
-    <p className="page-helper">Common headers, separators, full names, and grade/section fields are detected automatically. Use column mapping for other formats. A valid LRN, name, grade, and section are required.</p>
-    <a className="csv-template-link" href="/student-template.csv" download><Icon name="download" size={16} />Download CSV template</a>
+    <p className="page-helper">Include a valid email address for every student. Use an Email, Gmail, Mail, or SchoolEmail column; Gmail and other email providers are accepted according to your email settings. Confirmation emails are sent to these saved addresses. Common headers, separators, full names, and grade/section fields are detected automatically. Importing does not issue tokens.</p>
+    <a className="csv-template-link" href="/student-template.csv" download><Icon name="download" size={16} />Download student CSV template</a>
+    <a className="csv-template-link" href="/voter-roll-template.csv" download>Download voter-roll CSV template</a>
     {csv && <div className="csv-review">
       <h3>Review CSV</h3><p className="page-helper">{fileName}</p>
       <fieldset className="csv-controls" disabled={busy || disabled}>
@@ -101,7 +103,7 @@ export default function StudentCsvImport({ onImported, onMessage, onClose, onBus
         <p className="csv-counts" role="status"><strong>{preview.count}</strong> ready to import · <strong>{preview.skipped}</strong> incomplete or skipped · {preview.total} total records</p>
         {!!preview.warnings.length && <div className="csv-notice">{preview.warnings.map((warning) => <p key={warning}>{warning}</p>)}</div>}
         <fieldset className="csv-controls" disabled={busy || disabled}>
-          <legend>Map columns</legend><p className="page-helper">Select the CSV column for each field. Separate first and last name columns are optional if a full name column is available.</p>
+          <legend>Map columns</legend><p className="page-helper">Select the CSV column for each field, including the required Email field. Separate first and last name columns are optional if a full name column is available.</p>
           <div className="page-form-grid">{fields.map(([field, label]) => <label key={field}>{label}<select aria-label={`CSV column for ${label}`} value={options.mapping?.[field] ?? ""} onChange={(e) => mapColumn(field, e.target.value)}><option value="">No column</option>{preview.columns.map((column) => <option key={column.index} value={column.index}>{column.index + 1}. {column.label}</option>)}</select>{options.mapping?.[field] != null && <small className="csv-samples">Example: {preview.columns[options.mapping[field]]?.samples.filter(Boolean).slice(0, 2).join(" · ")}</small>}</label>)}</div>
           {options.mapping?.full_name != null && <label className="csv-name-order">Full name order<select aria-label="Full name order" value={options.nameOrder || "first-last"} onChange={(e) => change({ ...options, nameOrder: e.target.value })}><option value="first-last">First name → Last name (Juan Dela Cruz)</option><option value="last-first">Last name → First name (Santos Juan)</option></select><small>Names containing a comma are read as Last name, First name. Correct any incorrectly split names in the preview.</small></label>}
           <h4 className="csv-default-heading">Defaults for rows without a grade or section</h4>

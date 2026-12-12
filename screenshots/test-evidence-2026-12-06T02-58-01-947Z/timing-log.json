@@ -1,0 +1,42 @@
+[
+  {
+    "id": "P-03",
+    "operation": "Submit click to final UI confirmation",
+    "trial": 1,
+    "durationSeconds": 5.064090499999998,
+    "unit": "s",
+    "network": "isolated localnet"
+  },
+  {
+    "id": "P-03",
+    "operation": "Submit click to final UI confirmation",
+    "trial": 2,
+    "durationSeconds": 3.950917499999996,
+    "unit": "s",
+    "network": "isolated localnet"
+  },
+  {
+    "id": "P-03",
+    "operation": "Submit click to final UI confirmation",
+    "trial": 3,
+    "durationSeconds": 3.981366399999999,
+    "unit": "s",
+    "network": "isolated localnet"
+  },
+  {
+    "id": "P-03",
+    "operation": "Submit click to final UI confirmation",
+    "trial": 4,
+    "durationSeconds": 3.407910100000008,
+    "unit": "s",
+    "network": "isolated localnet"
+  },
+  {
+    "id": "P-03",
+    "operation": "Submit click to final UI confirmation",
+    "trial": 5,
+    "durationSeconds": 3.442801999999996,
+    "unit": "s",
+    "network": "isolated localnet"
+  }
+]

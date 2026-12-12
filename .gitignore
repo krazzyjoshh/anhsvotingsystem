@@ -1,4 +1,5 @@
 node_modules
+.npm-cache/
 .env
 .env.*
 !.env.example
@@ -31,3 +32,4 @@ web/dist
 .browser-tools/
 server/backups/
 deployment/
+.runtime/

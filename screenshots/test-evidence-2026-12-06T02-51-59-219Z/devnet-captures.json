@@ -1,0 +1,22 @@
+[
+  {
+    "id": "S-08-devnet-application-verification",
+    "file": "S-08-devnet-application-verification.png",
+    "note": "Existing Devnet receipt lookup; code masked; no student details read or displayed"
+  },
+  {
+    "id": "S-07-devnet-explorer-confirmed",
+    "file": "S-07-devnet-explorer-confirmed.png",
+    "note": "Actual Devnet Explorer; existing transaction; public identifiers masked in report copy"
+  },
+  {
+    "id": "S-08-matching-devnet-explorer",
+    "file": "S-08-matching-devnet-explorer.png",
+    "note": "Same transaction as application receipt; equality verified privately against RPC; signature masked"
+  },
+  {
+    "id": "S-09-public-transaction-overview",
+    "file": "S-09-public-transaction-overview.png",
+    "note": "Public chain exposes signatures/account identifiers; report masks identifiers. This overview alone does not prove ballot privacy."
+  }
+]
